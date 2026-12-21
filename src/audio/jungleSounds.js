@@ -51,23 +51,112 @@ function strike(start, duration, frequency, partials, strength = 1) {
 const shimmer = [[1, 1, 6], [2.01, 0.18, 15], [2.84, 0.07, 31]];
 const dryScales = [[1, 1, 32], [1.83, 0.3, 41], [2.72, 0.14, 53]];
 
-// Original illustrative foley. The animals' movements and calls each get their own timbre and rhythm.
+// Original illustrative foley, with a distinct timbre and rhythm for each reaction.
+const bamboo = [[1, 1, 9], [2.72, .21, 21], [4.1, .09, 32]];
+
 const foley = {
+  elephant: {
+    duration: 1.65,
+    sounds: [call(.06, .77, 245, {glide: 310, reed: .75, vibrato: .8, flutter: 9, breath: .35, attack: .12}),
+      call(.86, .61, 510, {glide: -280, reed: .64, vibrato: .5, breath: .34, attack: .035, strength: .75})],
+  },
+  hippo: {
+    duration: 1.55,
+    sounds: [call(.07, .35, 116, {glide: -34, reed: .65, flutter: 20, breath: .8, attack: .06}),
+      call(.49, .26, 142, {glide: -48, reed: .6, flutter: 25, breath: .65, strength: .85}),
+      call(.89, .49, 98, {glide: -26, reed: .65, flutter: 14, breath: .71, strength: .72})],
+  },
+  dragonfly: {
+    duration: 1.4,
+    sounds: [rustle(.04, .59, {weight: .2, flutter: 39, attack: .08, damping: 2}),
+      call(.17, .93, 78, {glide: 27, reed: .29, flutter: 44, breath: .5, attack: .15, strength: .62}),
+      rustle(.8, .53, {weight: .2, flutter: 34, attack: .12, damping: 2, strength: .7})],
+  },
+  tiger: {
+    duration: 1.65,
+    sounds: [call(.08, .93, 122, {glide: -44, reed: .78, flutter: 16, breath: 1.3, vibrato: .9, attack: .16}),
+      call(1.08, .44, 96, {glide: -28, reed: .6, flutter: 21, breath: .77, strength: .55})],
+  },
+  leopard: {
+    duration: 1.5,
+    sounds: [call(.06, .32, 142, {glide: 48, reed: .53, flutter: 22, breath: .7, attack: .06}),
+      call(.46, .44, 180, {glide: -78, reed: .52, flutter: 17, breath: .81, attack: .11}),
+      call(1.02, .37, 126, {glide: -37, reed: .39, flutter: 12, breath: .6, strength: .68})],
+  },
+  gorilla: {
+    duration: 1.48,
+    sounds: [rustle(.04, .2, {weight: 2.5, damping: 13}),
+      strike(.24, .21, 137, dryScales), strike(.48, .22, 120, dryScales, .85),
+      call(.75, .57, 168, {glide: -65, reed: .42, flutter: 18, breath: .7, attack: .13, strength: .8})],
+  },
+  orangutan: {
+    duration: 1.58,
+    sounds: [call(.07, .45, 216, {glide: 108, reed: .38, vibrato: .5, breath: .46, attack: .11}),
+      call(.55, .32, 321, {glide: -132, reed: .3, breath: .55, attack: .08}),
+      rustle(1.03, .44, {weight: 1.6, flutter: 11, strength: .72})],
+  },
+  jungleOwl: {
+    duration: 1.6,
+    sounds: [call(.08, .49, 325, {glide: -45, reed: .09, attack: .12, vibrato: .16}),
+      call(.68, .27, 390, {glide: -70, reed: .07, attack: .07, strength: .84}),
+      call(1.02, .5, 312, {glide: -63, reed: .08, attack: .1, strength: .85})],
+  },
+  fruitBat: {
+    duration: 1.45,
+    sounds: [rustle(.07, .77, {weight: .9, flutter: 9, attack: .1, damping: 2}),
+      call(.43, .18, 1050, {glide: -250, reed: .15, breath: .1, attack: .015}),
+      call(.73, .17, 1220, {glide: -300, reed: .15, attack: .015, strength: .75}),
+      rustle(.92, .43, {weight: .7, flutter: 7, attack: .08, damping: 2.8})],
+  },
+  chameleon: {
+    duration: 1.6,
+    sounds: [rustle(.06, .53, {weight: .6, flutter: 14, attack: .06, damping: 3.2}),
+      strike(.27, .55, 659.25, shimmer, .7), strike(.57, .6, 880, shimmer, .65),
+      rustle(.95, .57, {weight: .4, flutter: 12, attack: .08, damping: 3.5, strength: .55})],
+  },
+  snake: {
+    duration: 1.48,
+    sounds: [rustle(.05, .88, {weight: .12, flutter: 4, attack: .15, damping: 2.2}),
+      rustle(.72, .66, {weight: .08, flutter: 3, attack: .08, damping: 3, strength: .82})],
+  },
+  cockatoo: {
+    duration: 1.55,
+    sounds: [call(.07, .25, 930, {glide: 240, reed: .39, vibrato: .7, attack: .025}),
+      call(.39, .31, 1170, {glide: -410, reed: .44, flutter: 13, breath: .4, attack: .025}),
+      call(.88, .4, 870, {glide: -280, reed: .35, breath: .24, strength: .7})],
+  },
+  peacock: {
+    duration: 1.65,
+    sounds: [call(.07, .55, 680, {glide: 490, reed: .38, vibrato: .5, breath: .2, attack: .07}),
+      call(.73, .47, 1080, {glide: -460, reed: .41, vibrato: .52, breath: .29, attack: .05}),
+      rustle(1.22, .35, {flutter: 6, strength: .6})],
+  },
+  waterwheel: {
+    duration: 1.7,
+    sounds: [.08,.37,.67,.97,1.27].flatMap((start,index)=>[
+      strike(start, .22, 200 + index%2*37, bamboo, .85-index*.09),
+      splash(start+.08, .25, 260+index*15, .65-index*.07),
+    ]),
+  },
+  vineSwing: {
+    duration: 1.6,
+    sounds: [rustle(.07, .59, {weight: 1.5, flutter: 3, attack: .14, damping: 2.9}),
+      call(.16, .35, 145, {glide: 88, reed: .57, flutter: 15, breath: .7, attack: .11, strength: .5}),
+      rustle(.76, .72, {weight: 1.3, flutter: 3, attack: .15, damping: 3.1}),
+      call(.95, .3, 205, {glide: -82, reed: .42, breath: .6, attack: .09, strength: .45})],
+  },
+  bambooChimes: {
+    duration: 1.8,
+    sounds: [strike(.06, .62, 392, bamboo), strike(.27, .67, 523.25, bamboo, .8),
+      strike(.58, .58, 440, bamboo, .8), strike(.88, .55, 349.23, bamboo, .6),
+      strike(1.2, .54, 523.25, bamboo, .47)],
+  },
   macaw: {
     duration: 1.38,
     sounds: [
       call(0.045, 0.36, 720, {glide: -330, vibrato: 0.8, flutter: 18, reed: 0.52, breath: 0.45}),
       call(0.54, 0.29, 860, {glide: -360, vibrato: 0.72, flutter: 19, reed: 0.46, breath: 0.38, strength: 0.85}),
       rustle(0.93, 0.36, {flutter: 10, strength: 0.46}),
-    ],
-  },
-  tapir: {
-    duration: 1.63,
-    sounds: [
-      rustle(0.04, 0.31, {weight: 1.7, damping: 13}),
-      rustle(0.31, 0.27, {weight: 1.4, damping: 12, strength: 0.74}),
-      call(0.66, 0.55, 192, {glide: 72, vibrato: 0.18, reed: 0.4, breath: 0.48, attack: 0.09, strength: 0.65}),
-      rustle(1.22, 0.28, {weight: 1.9, damping: 5, strength: 0.7, attack: 0.055}),
     ],
   },
   toucan: {
@@ -92,14 +181,6 @@ const foley = {
       splash(0.39, 0.26, 715, 0.64),
       splash(0.72, 0.31, 855, 0.48),
       rustle(0.43, 0.69, {weight: 1.15, attack: 0.1, damping: 3, strength: 0.26}),
-    ],
-  },
-  heron: {
-    duration: 1.5,
-    sounds: [
-      call(0.09, 0.49, 338, {glide: -140, vibrato: 1, flutter: 26, reed: 0.48, breath: 1.1, attack: 0.082}),
-      call(0.65, 0.27, 295, {glide: -110, vibrato: 0.72, flutter: 27, reed: 0.4, breath: 0.76, strength: 0.68}),
-      rustle(0.99, 0.38, {weight: 0.75, flutter: 4, strength: 0.48}),
     ],
   },
   crocodile: {
@@ -144,14 +225,6 @@ const foley = {
       call(0.89, 0.28, 1010, {glide: -410, vibrato: 0.32, flutter: 44, reed: 0.17, attack: 0.016, strength: 0.79}),
     ],
   },
-  kinkajou: {
-    duration: 1.42,
-    sounds: [
-      call(0.09, 0.32, 630, {glide: 210, vibrato: 0.42, reed: 0.25, attack: 0.075}),
-      call(0.5, 0.43, 865, {glide: -520, vibrato: 0.51, reed: 0.28, breath: 0.2, attack: 0.067, strength: 0.81}),
-      rustle(1.01, 0.27, {weight: 0.45, flutter: 15, strength: 0.54}),
-    ],
-  },
   firefly: {
     duration: 1.35,
     sounds: [
@@ -168,16 +241,6 @@ const foley = {
       rustle(0.64, 0.59, {weight: 0.21, flutter: 2, attack: 0.085, damping: 4, strength: 0.77}),
     ],
   },
-  pangolin: {
-    duration: 1.53,
-    sounds: [
-      strike(0.07, 0.17, 320, dryScales),
-      strike(0.31, 0.17, 387, dryScales, 0.68),
-      strike(0.43, 0.17, 305, dryScales, 0.9),
-      strike(0.73, 0.18, 340, dryScales, 0.73),
-      rustle(0.44, 0.84, {weight: 1.2, flutter: 12, attack: 0.07, damping: 2.8, strength: 0.45}),
-    ],
-  },
   hummingbird: {
     duration: 1.42,
     sounds: [
@@ -185,73 +248,6 @@ const foley = {
       call(0.42, 0.13, 1500, {glide: 690, reed: 0.05, attack: 0.016, strength: 0.38}),
       call(0.76, 0.57, 64, {glide: -16, flutter: 47, reed: 0.64, breath: 0.54, attack: 0.065, strength: 0.65}),
     ],
-  },
-  basilisk: {
-    duration: 1.25,
-    sounds: [splash(.07, .22, 180), splash(.24, .24, 243, .83), splash(.43, .27, 290, .67),
-      rustle(.7, .45, {weight: .8, flutter: 18, strength: .56})],
-  },
-  kingfisher: {
-    duration: 1.2,
-    sounds: [.08, .26, .44, .73].map((start, index) =>
-      call(start, .15, 1570 + index * 130, {glide: 820, flutter: 30, reed: .28, attack: .016})),
-  },
-  coati: {
-    duration: 1.33,
-    sounds: [rustle(.09, .27, {weight: 1.8, flutter: 23}),
-      call(.35, .27, 380, {glide: 290, vibrato: .62, breath: .6, reed: .4}),
-      call(.72, .38, 645, {glide: -340, vibrato: .72, breath: .48, strength: .78})],
-  },
-  orchidMantis: {
-    duration: 1.14,
-    sounds: [rustle(.08, .46, {flutter: 32, attack: .05, damping: 3}),
-      strike(.32, .19, 480, dryScales, .72), strike(.59, .19, 590, dryScales),
-      rustle(.64, .43, {flutter: 10, damping: 3, strength: .68})],
-  },
-  potoo: {
-    duration: 1.66,
-    sounds: [call(.09, .46, 590, {glide: -110, reed: .08, breath: .29, attack: .09}),
-      call(.59, .44, 440, {glide: -95, reed: .08, breath: .22, attack: .08, strength: .85}),
-      call(1.08, .48, 340, {glide: -105, reed: .1, breath: .28, attack: .08, strength: .65})],
-  },
-  ocelot: {
-    duration: 1.47,
-    sounds: [call(.06, .54, 205, {glide: 160, vibrato: .6, flutter: 24, reed: .57, breath: .23}),
-      call(.62, .71, 365, {glide: -230, vibrato: .84, flutter: 13, reed: .53, breath: .28, strength: .73})],
-  },
-  tarsier: {
-    duration: 1.23,
-    sounds: [call(.07, .19, 1660, {glide: -430, vibrato: .3, reed: .16, attack: .024}),
-      call(.38, .23, 1480, {glide: 500, vibrato: .5, reed: .1, attack: .042}),
-      call(.78, .21, 1930, {glide: -630, reed: .14, attack: .03, strength: .76})],
-  },
-  agouti: {
-    duration: 1.3,
-    sounds: [.06, .17, .37, .72, .87].map((start, index) =>
-      rustle(start, .2, {weight: 2, flutter: 13 + index * 5, attack: .025, damping: 7})),
-  },
-  colugo: {
-    duration: 1.37,
-    sounds: [rustle(.07, .91, {weight: 1.1, flutter: 3, attack: .22, damping: 2.1}),
-      call(.75, .44, 575, {glide: 200, vibrato: .7, reed: .23, breath: .58, strength: .5})],
-  },
-  motmot: {
-    duration: 1.44,
-    sounds: [call(.08, .28, 466, {glide: -65, reed: .15, attack: .054}),
-      call(.36, .35, 398, {glide: -77, reed: .12, attack: .055}),
-      call(.92, .39, 432, {glide: -104, reed: .16, attack: .054, strength: .83})],
-  },
-  peccary: {
-    duration: 1.31,
-    sounds: [call(.08, .39, 143, {glide: 29, reed: .65, flutter: 26, breath: .5}),
-      call(.52, .31, 166, {glide: -45, reed: .72, flutter: 32, breath: .49, strength: .82}),
-      rustle(.88, .36, {weight: 1.45, flutter: 16, damping: 5})],
-  },
-  quetzal: {
-    duration: 1.42,
-    sounds: [call(.06, .32, 820, {glide: 67, reed: .12, attack: .041}),
-      call(.46, .26, 1030, {glide: 210, reed: .09, attack: .03, strength: .86}),
-      call(.84, .42, 1150, {glide: -310, reed: .06, attack: .055, strength: .76})],
   },
 };
 

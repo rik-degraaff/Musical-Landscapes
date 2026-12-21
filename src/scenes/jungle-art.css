@@ -1,23 +1,14 @@
 .scene [data-sound] .reacting:has(.jungle-animal-art) {
-  animation: jungleAnimalResponse 1.5s linear;
+  animation: jungleAnimalResponse 1.8s linear;
 }
 
 .scene [data-sound='treeFrog'] .reacting:has(.jungle-animal-art) {
   animation: jungleFrogHop 1.5s ease-in-out;
 }
 
-.scene :is([data-sound='hummingbird'], [data-sound='morpho'], [data-sound='firefly'], [data-sound='colugo'], [data-sound='kingfisher']) .reacting:has(.jungle-animal-art) {
+.scene :is([data-sound='hummingbird'], [data-sound='morpho'], [data-sound='firefly'], [data-sound='dragonfly']) .reacting:has(.jungle-animal-art) {
   animation: jungleHover 1.5s ease-in-out;
   transform-origin: center;
-}
-
-.scene :is([data-sound='basilisk'], [data-sound='coati'], [data-sound='agouti'], [data-sound='tarsier']) .reacting:has(.jungle-animal-art) {
-  animation: jungleFrogHop 1.5s ease-in-out;
-}
-
-.scene :is([data-sound='potoo'], [data-sound='ocelot'], [data-sound='peccary'], [data-sound='orchidMantis'], [data-sound='motmot'], [data-sound='quetzal']) .reacting:has(.jungle-animal-art) {
-  animation: jungleNod 1.5s ease-in-out;
-  transform-origin: center bottom;
 }
 
 .jungle-animal-art g, .jungle-animal-art path {
@@ -25,47 +16,57 @@
 }
 
 .jungle-macaw-head { transform-origin: 95px 51px; }
-.jungle-tapir-head { transform-origin: 62px 72px; }
 .jungle-toucan-head { transform-origin: 98px 55px; }
 .jungle-turtle-head { transform-origin: 113px 83px; }
 .jungle-crocodile-head { transform-origin: 55px 87px; }
 .jungle-capybara-head { transform-origin: 68px 81px; }
 .jungle-sloth-head { transform-origin: 60px 81px; }
 .jungle-monkey-head { transform-origin: 67px 75px; }
-.jungle-kinkajou-head { transform-origin: 70px 75px; }
 .jungle-iguana-head { transform-origin: 51px 82px; }
-.jungle-pangolin-head { transform-origin: 53px 90px; }
 .jungle-hummingbird-head { transform-origin: 91px 71px; }
+.jungle-elephant-head { transform-origin: 63px 65px; }
+.jungle-hippo-head { transform-origin: 67px 84px; }
+.jungle-cat-head { transform-origin: 60px 78px; }
+.jungle-ape-head { transform-origin: 80px 77px; }
+.jungle-owl-head { transform-origin: 80px 78px; }
+.jungle-chameleon-head { transform-origin: 62px 81px; }
+.jungle-snake-head { transform-origin: 77px 48px; }
+.jungle-cockatoo-head { transform-origin: 90px 65px; }
+.jungle-peacock-head { transform-origin: 80px 92px; }
 
 .is-tapped :is(
-  .jungle-macaw-head, .jungle-tapir-head, .jungle-toucan-head, .jungle-turtle-head,
+  .jungle-macaw-head, .jungle-toucan-head, .jungle-turtle-head,
   .jungle-crocodile-head, .jungle-capybara-head, .jungle-sloth-head, .jungle-monkey-head,
-  .jungle-kinkajou-head, .jungle-iguana-head, .jungle-pangolin-head, .jungle-hummingbird-head
+  .jungle-iguana-head, .jungle-hummingbird-head, .jungle-elephant-head, .jungle-hippo-head,
+  .jungle-cat-head, .jungle-ape-head, .jungle-owl-head, .jungle-chameleon-head, .jungle-snake-head,
+  .jungle-cockatoo-head, .jungle-peacock-head
 ) {
-  animation: jungleNod 1.35s ease-in-out;
+  animation: jungleNod 1.5s ease-in-out;
 }
 
 .jungle-macaw-wing { transform-origin: 77px 60px; }
-.jungle-heron-wing { transform-origin: 78px 87px; }
+.jungle-cockatoo-wing { transform-origin: 76px 65px; }
 .jungle-morpho-wing { transform-origin: 80px 72px; }
 .jungle-firefly-wings { transform-origin: 81px 64px; }
 .jungle-hummingbird-wing-near { transform-origin: 74px 72px; }
 .jungle-hummingbird-wing-far { transform-origin: 81px 66px; }
+.jungle-dragonfly-wings { transform-origin: 80px 70px; }
+.jungle-bat-wings { transform-origin: 80px 44px; }
 
-.is-tapped :is(.jungle-macaw-wing, .jungle-heron-wing) {
-  animation: jungleWingFold .32s ease-in-out 4;
+.is-tapped :is(.jungle-macaw-wing, .jungle-cockatoo-wing, .jungle-bat-wings) {
+  animation: jungleWingFold .35s ease-in-out 4;
 }
 
-.is-tapped :is(.jungle-morpho-wing, .jungle-firefly-wings, .jungle-hummingbird-wing-near, .jungle-hummingbird-wing-far) {
+.is-tapped :is(.jungle-morpho-wing, .jungle-firefly-wings, .jungle-hummingbird-wing-near, .jungle-hummingbird-wing-far, .jungle-dragonfly-wings) {
   animation: jungleWingFold .17s ease-in-out 8;
 }
 
-.jungle-monkey-tail { transform-origin: 104px 103px; }
-.jungle-kinkajou-tail { transform-origin: 101px 102px; }
+.jungle-monkey-tail { transform-origin: 105px 106px; }
 .jungle-iguana-tail { transform-origin: 98px 97px; }
-.jungle-pangolin-tail { transform-origin: 98px 94px; }
+.jungle-cat-tail { transform-origin: 125px 76px; }
+.jungle-chameleon-tail { transform-origin: 104px 91px; }
 
-.is-tapped :is(.jungle-monkey-tail, .jungle-kinkajou-tail, .jungle-iguana-tail, .jungle-pangolin-tail) {
+.is-tapped :is(.jungle-monkey-tail, .jungle-iguana-tail, .jungle-cat-tail, .jungle-chameleon-tail) {
   animation: jungleTailSweep 1.35s ease-in-out;
 }
 
@@ -76,7 +77,34 @@
 
 .is-tapped .jungle-firefly-glow { animation: jungleGlow 1.3s ease-in-out; }
 
-.scene .object-effect:is(.effect-riverTurtle, .effect-crocodile, .effect-basilisk) i {
+.is-tapped .jungle-chameleon-colour { animation: jungleColour 1.6s ease-in-out; }
+
+.is-tapped .jungle-ape-arm {
+  transform-origin: 47px 65px;
+  animation: jungleTailSweep .65s ease-in-out 2;
+}
+
+.is-tapped .jungle-peacock-fan {
+  transform-origin: 80px 108px;
+  animation: jungleFan 1.5s ease-in-out;
+}
+
+.is-tapped .jungle-waterwheel {
+  transform-origin: 80px 69px;
+  animation: jungleWheel 1.7s ease-out;
+}
+
+.is-tapped .jungle-wheel-splashes {
+  animation: jungleSplash .32s ease-out 5;
+}
+
+.is-tapped :is(.jungle-vine-swing, .jungle-bamboo-tubes) {
+  transform-origin: 80px 13px;
+  animation: jungleSwing .8s ease-in-out 2;
+}
+.is-tapped .jungle-bamboo-tubes { transform-origin: 80px 43px; }
+
+.scene .object-effect:is(.effect-riverTurtle, .effect-crocodile) i {
   left: 18%;
   top: 73.5%;
   width: 64%;
@@ -107,3 +135,9 @@
 }
 @keyframes jungleThroatPuff { 50% { transform: scale(1.15); } }
 @keyframes jungleGlow { 30%, 65% { filter: brightness(1.22); } }
+@keyframes jungleWheel { to { transform: rotate(360deg); } }
+@keyframes jungleSplash { 0%,100% { opacity: .2; } 40% { opacity: 1; transform: translateY(-5px); } }
+@keyframes jungleSwing { 25% { transform: rotate(12deg); } 75% { transform: rotate(-12deg); } }
+@keyframes jungleFan { 35%, 70% { transform: scaleX(1.06) rotate(3deg); } 50% { transform: rotate(-3deg); } }
+
+@keyframes jungleColour { 35%, 65% { fill: #85b7ba; } }

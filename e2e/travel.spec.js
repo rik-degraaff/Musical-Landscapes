@@ -116,10 +116,15 @@ test('reduced-motion travel keeps the band and instrument and cycles every Jungl
   await expect(map).toHaveCount(0);
   const rotate=page.getByRole('button',{name:'Change landscape'});
   const scenes=[
-    ['clearing','D','Toucan'],['river','G','Basilisk lizard'],['waterfall','F','Iguana'],
-    ['canopy','Em','Monkey'],['night','Bm','Kinkajou'],['moonlit','Dm','Pangolin'],['dawn','Bb','Hummingbird'],
+    ['clearing','D','Toucan','Elephant','elephant'],
+    ['river','G','Lizard','Hippo','hippo'],
+    ['waterfall','F','Dragonfly','Waterwheel','waterwheel'],
+    ['canopy','Em','Sloth','Vine swing','vineSwing'],
+    ['night','Bm','Fruit bat','Tiger','tiger'],
+    ['moonlit','Dm','Leopard','Chameleon','chameleon'],
+    ['dawn','Bb','Hummingbird','Cockatoo','cockatoo'],
   ];
-  for(const [index,[scene,root,visitor]] of scenes.entries()){
+  for(const [index,[scene,root,visitor,resident,sound]] of scenes.entries()){
     const landscape=page.locator(`.scene-jungle-${scene}`);
     await expect(landscape).toBeVisible();
     await expect.poll(()=>page.evaluate(()=>window.travelTestEngine.root)).toBe(root);
@@ -131,14 +136,16 @@ test('reduced-motion travel keeps the band and instrument and cycles every Jungl
     })).toMatchObject({audible:root,transport:'started',context:'running'});
     await expect(landscape.getByRole('button',{name:visitor,exact:true})).toHaveClass(/visitor-object/);
     await expect(bicycle).toHaveCount(index===0?1:0);
+    await landscape.getByRole('button',{name:resident,exact:true}).press('Enter');
+    await expect.poll(()=>page.evaluate(type=>window.travelTestEngine.sceneVoices[type],sound)).toBe(1);
     if(scene==='river'){
       await landscape.getByRole('button',{name:visitor,exact:true}).click();
-      expect(await page.evaluate(()=>window.travelTestEngine.sceneVoices.basilisk)).toBe(1);
+      expect(await page.evaluate(()=>window.travelTestEngine.sceneVoices.iguana)).toBe(1);
       await page.screenshot({path:testInfo.outputPath('jungle-river-with-piano.png')});
     }
     if(scene==='canopy')await page.setViewportSize({width:360,height:240});
     if(scene==='canopy'||scene==='dawn'){
-      const target=landscape.getByRole('button',{name:scene==='dawn'?'Motmot':visitor,exact:true});
+      const target=landscape.getByRole('button',{name:scene==='dawn'?'Cockatoo':visitor,exact:true});
       await expect.poll(()=>target.evaluate(element=>{
         const box=element.getBoundingClientRect();
         return element.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
