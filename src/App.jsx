@@ -486,7 +486,7 @@ export default function App({developmentPreview}={}) {
       onGenreChange={trial?undefined:()=>changeGenre(environment.genres[(environment.genres.indexOf(genre)+1)%environment.genres.length])}
       onRotate={rotateScene} onCelestialSettled={()=>{if(started)for(const name of Object.keys(catalog))settle(name);}}
       showBike={showBike} onOpenMap={developmentPreview?undefined:openMap} bikeRef={bikeRef}/>
-    {started&&<YoungMusician child={musician} equipped={equipped?INSTRUMENTS[equipped].label:null} accepting={nearChild} onPractice={practiceEnabled?enterPractice:undefined}/>}
+    {started&&<YoungMusician child={musician} winter={environmentId==='arctic'} equipped={equipped?INSTRUMENTS[equipped].label:null} accepting={nearChild} onPractice={practiceEnabled?enterPractice:undefined}/>}
     <div className="instrument-layer">
       {settings.selected.map(name=>{const i=instruments[name];return <Instrument key={name} name={name} label={i.label} x={i.x} y={i.y} active={i.active} equipped={equipped===name} sliding={dragging!==name} onEquip={()=>equip(name)} onToggle={toggle}
         onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerCancel}/>;}) }

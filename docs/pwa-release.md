@@ -1,6 +1,6 @@
 # PWA release setup
 
-`npm run build` produces the installable FarmJam site in `dist/`. Serve it at the existing HTTPS FarmJam URL. Leave `VITE_FARMJAM_EDITIONS` unset or false for the open launch. Anyone with the link can play the full game, including bicycle travel and the Jungle, without signing in.
+`npm run build` produces the installable FarmJam site in `dist/`. Serve it at the existing HTTPS FarmJam URL. Leave `VITE_FARMJAM_EDITIONS` unset or false for the open launch. Anyone with the link can play the full game, including bicycle travel between the Farm, Jungle and Arctic, without signing in.
 
 When ready to introduce editions, configure and verify the services below, then set `VITE_FARMJAM_EDITIONS=true` in the web host's build environment and rebuild. The app then opens in the unlimited trial. Parents can sign in from **For parents** to pay once or redeem an email invitation. The same parent email carries full access across devices. Child profiles stay in the browser or installed PWA that created them. Set the flag back to false and rebuild to restore open access.
 

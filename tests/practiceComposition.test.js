@@ -96,7 +96,7 @@ test('practice caches each genre separately and includes its tiered motifs after
       const expected=compositionProfile(name,'Am',{complexity,genre});
       assert.deepEqual(profile.phrases.slice(legacy.phrases.length,legacy.phrases.length+expected.length),expected);
     }
-    for(const genre of ['rock','samba']){
+    for(const genre of ['rock','samba','classical']){
       assert.ok(profiles[genres.indexOf(genre)].phrases.some(phrase=>phrase.name?.startsWith(genre)));
       assert.ok(!profiles[genres.indexOf('folk')].phrases.some(phrase=>phrase.name?.startsWith(genre)));
     }

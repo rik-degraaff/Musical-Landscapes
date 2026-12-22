@@ -4,7 +4,7 @@ FarmJam stores family and learning data locally in browser storage. An optional 
 
 When editions are enabled, the trial stores one age range and the four instrument settings together in `farmjam-trial-v1`. Trial guide read revisions use `farmjam-trial-guides-v1`. Trial setup leaves the family record untouched. Unlocking opens existing full-version families in the same browser and preserves the keys listed below. FarmJam stores the last verified full access locally for offline use and checks the server when it reconnects. Sign-out and account deletion clear that access in the current browser. Local profiles can be removed individually from the child menu. See [PWA release setup](pwa-release.md) for payment and invitation storage.
 
-Environment, scene and weather belong to the current play session. Starting play opens the Farm in Folk. The service worker includes the map, Jungle art and scenery audio in the bundled precache for offline play after installation.
+Environment, scene and weather belong to the current play session. Starting play opens the Farm in Folk. Arctic winter clothing uses the selected avatar colours for the current environment and makes no changes to saved avatar options. The service worker includes the map, all three environments and scenery audio in the bundled precache for offline play after installation.
 
 ## Records and ownership
 

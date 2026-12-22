@@ -30,7 +30,7 @@ export const GUIDE_PAGES={
       'The band finishes the current bar before changing key, so its parts stay together.'
     ],{kind:'sun',gesture:'tap'},{new:'A key is a group of notes that gives the music its home sound.',some:'Changing key shifts the notes and can change the mood.',confident:'The scenes change both the tonic and mode at the next downbeat.'}),
     page('weather','Change the musical style',[
-      'Tap a cloud to cycle through Folk, Jazz and Rock on the Farm. The Jungle starts in Samba, shown by mint-green clouds, and its cycle includes the three other styles.',
+      'Tap a cloud to cycle through Folk, Jazz and Rock on the Farm. The Jungle starts in Samba, shown by mint-green clouds, and the Arctic starts in Classical, shown by pale violet clouds. Both can also play Folk, Jazz and Rock.',
       'Keep listening as the music changes gradually. The band continues playing through the change.'
     ],{kind:'weather',gesture:'tap'}),
     page('tempo','Change the beat',[

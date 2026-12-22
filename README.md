@@ -1,6 +1,6 @@
 # FarmJam
 
-FarmJam is a touch-first music toy for children and an installable web app. Start an illustrated band, visit seven scenes in each environment, and ride a bicycle between the Farm and Jungle. Anyone with the link can currently play the full game.
+FarmJam is a touch-first music toy for children and an installable web app. Start an illustrated band, visit seven scenes in each environment, and ride a bicycle between the Farm, Jungle and Arctic. Anyone with the link can currently play the full game.
 
 ## Quick start
 

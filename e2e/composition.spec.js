@@ -60,7 +60,7 @@ test('genre tone reaches the shared live graph and sampled brass stays gently bo
     const {COMPOSITION_STYLES}=await import('/src/data/compositionStyles.js');
     const buffer=engine.nodes.melody.buffers.C4.get();
     const measurements={};
-    for(const genre of ['folk','jazz','rock']){
+    for(const genre of ['folk','jazz','rock','classical']){
       const context=new OfflineAudioContext(1,buffer.sampleRate,buffer.sampleRate);
       const source=context.createBufferSource();source.buffer=buffer;
       const tone=context.createBiquadFilter();tone.type=engine.nodes.melody.tone.type;
@@ -77,7 +77,7 @@ test('genre tone reaches the shared live graph and sampled brass stays gently bo
     }
     return {measurements,gate:engine.harmonyPlan.movement.performance.melody.gate,drumsDry:engine.nodes.drums.tone===null};
   });
-  const {folk,jazz,rock}=result.measurements;
+  const {folk,jazz,rock,classical}=result.measurements;
   expect(folk.rms).toBeGreaterThan(.001);expect(jazz.rms).toBeGreaterThan(.001);
   expect(jazz.edge).toBeGreaterThan(folk.edge);
   expect(jazz.rms/folk.rms).toBeLessThan(1.35);
@@ -85,6 +85,8 @@ test('genre tone reaches the shared live graph and sampled brass stays gently bo
   expect(rock.rms).toBeGreaterThan(.001);expect(rock.rms/folk.rms).toBeLessThan(1.35);
   expect(rock.peak).toBeLessThan(.8);
   expect(rock.edge).toBeGreaterThan(folk.edge);expect(rock.edge).toBeLessThan(jazz.edge);
+  expect(classical.rms).toBeGreaterThan(.001);expect(classical.rms/folk.rms).toBeLessThan(1.35);
+  expect(classical.peak).toBeLessThan(.8);expect(classical.edge).toBeLessThan(folk.edge);
   expect(result.gate).toBeGreaterThan(.68);expect(result.gate).toBeLessThan(.72);
   expect(result.drumsDry).toBe(true);
 });

@@ -350,6 +350,51 @@ test('Samba uses its two-beat drum pulse, offbeat strums and authored calls thro
   }
 });
 
+test('Classical uses gentle broken chords, long melodies and restrained percussion throughout Arctic',()=>{
+  const style=COMPOSITION_STYLES.classical;
+  assert.ok(Object.values(style.phrases).every(pool=>[0,1,2].every(tier=>pool.some(motif=>motif.tier===tier))));
+  for(const root of ['G','D','C','Em','Bm','Am','F']){
+    const arpeggio=compositionProfile('harp',root,{genre:'classical',complexity:.35}).find(phrase=>phrase.name==='classicalArpeggio');
+    assert.deepEqual(arpeggio.events.map(event=>event.time),['0:0:0','0:1:0','0:2:0','0:3:0']);
+    assert.ok(arpeggio.events.every(event=>event.notes.length===1));
+    const alberti=compositionProfile('piano',root,{genre:'classical',complexity:1}).find(phrase=>phrase.name==='classicalAlberti');
+    assert.equal(alberti.events.length,8);
+    const rhythm=compositionProfile('drums',root,{genre:'classical',complexity:.35}).find(phrase=>phrase.name==='classicalPulse');
+    assert.deepEqual(rhythm.events.map(event=>[event.time,event.note]),[['0:0:0','kick'],['0:2:0','hat']]);
+    assert.ok(rhythm.events.every(event=>event.velocity<.45));
+    const composer=new Composition({random:random(91)}),replay=new Composition({random:random(91)});
+    const options={genre:'classical',active:names};
+    const seen=new Set(),progressions=new Set();
+    for(let bar=0;bar<64;bar++){
+      const plan=composer.planBar(bar,root,options);
+      assert.deepEqual(plan,replay.planBar(bar,root,options));
+      assert.ok(style.movementShapes.some(shape=>shape.name===plan.movement.name));
+      progressions.add(plan.progression);
+      for(const [name,phrase] of Object.entries(plan.phrases)){
+        seen.add(phrase.name);
+        assertPlayable(name,root,1.5,phrase,name==='drums'?undefined:plan.currentChord);
+        assert.ok(phrase.events.every(event=>event.swingOffset===0&&event.velocity<=.72));
+      }
+    }
+    for(const pool of Object.values(style.phrases))assert.ok(pool.some(phrase=>seen.has(phrase.name)),root);
+    assert.ok([...progressions].filter(name=>name.startsWith('classical')).length>=2,root);
+  }
+});
+
+test('Classical genre transitions preserve playable phrases and replay across every other genre',()=>{
+  for(const other of Object.keys(COMPOSITION_STYLES).filter(genre=>genre!=='classical')){
+    for(const [from,to] of [[other,'classical'],['classical',other]]){
+      const composer=new Composition({random:random(41)});
+      const options={active:names,genre:to,genreTransition:{from,to,startBar:2,durationBars:8}};
+      const plans=Array.from({length:16},(_,bar)=>composer.planBar(bar,'Am',options));
+      assert.equal(plans[2].genreBlend,0);assert.equal(plans[6].genreBlend,.5);assert.equal(plans[10].genreBlend,1);
+      for(const plan of plans)for(const [name,phrase] of Object.entries(plan.phrases))assertPlayable(name,'Am',1.5,phrase,name==='drums'?undefined:plan.currentChord);
+      composer.invalidateFrom(8);
+      for(let bar=8;bar<16;bar++)assert.deepEqual(composer.planBar(bar,'Am',options),plans[bar]);
+    }
+  }
+});
+
 test('Rock transitions blend and replay between every genre without leaving playable harmony',()=>{
   for(const [from,to] of [['folk','rock'],['jazz','rock'],['rock','folk'],['rock','jazz']]){
     const composer=new Composition({random:random(41)});

@@ -1,0 +1,310 @@
+import React from 'react';
+import { ART, ART_STROKE } from '../data/artStyle';
+import './arctic-art.css';
+
+const snow = ART.paper;
+const shadow = '#c5d8df';
+const ice = '#aed0dc';
+const dark = ART.ink;
+const Detail = ({children,...props}) => <g strokeWidth={ART_STROKE.detail} {...props}>{children}</g>;
+const Eye = ({x,y,r=4}) => <g stroke="none"><circle cx={x} cy={y} r={r} fill={dark}/><circle cx={x+1} cy={y-1} r={r*.32} fill={snow}/></g>;
+const Nose = ({x,y,r=5}) => <ellipse cx={x} cy={y} rx={r} ry={r*.7} stroke="none" fill={dark}/>;
+
+function PolarBear() {
+  return <>
+    <path d="M58 96L55 126H36L37 91M116 95L121 126H139L136 89" fill={shadow}/>
+    <ellipse cx="91" cy="77" rx="55" ry="34" fill={snow}/>
+    <path d="M132 54Q152 58 149 70Q145 76 137 71Z" fill={snow}/>
+    <path d="M69 94L68 126H46Q43 106 48 95M136 96L137 126H114Q110 109 114 98" fill={snow}/>
+    <Detail stroke={ART.blueShade}><path d="M51 120v5m8-5v5m60-5v5m8-5v5"/></Detail>
+    <g className="arctic-nod">
+      <circle cx="47" cy="46" r="13" fill={snow}/><circle cx="47" cy="46" r="6" fill={shadow} stroke="none"/>
+      <path d="M57 45Q31 34 20 57L10 74Q4 86 17 94Q40 105 62 86Q80 68 57 45Z" fill={snow}/>
+      <path d="M13 72Q36 65 43 83Q37 99 19 94Q5 89 13 72Z" fill={shadow} stroke="none"/>
+      <Nose x={13} y={77}/><Eye x={37} y={64} r={4.5}/><Detail><path d="M14 85q9 6 17 1"/></Detail>
+    </g>
+  </>;
+}
+
+function Sled() {
+  return <g className="arctic-slide">
+    <path d="M35 93V113M119 93V114M27 112H126Q145 112 147 100M17 123H119Q143 123 147 108" stroke={ART.blueShade} strokeWidth="7"/>
+    <path d="M31 65L127 69L139 90L25 90Z" fill={ART.wood}/>
+    <path d="M25 90H139V99H25Z" fill={ART.woodShade}/>
+    <Detail stroke={ART.woodShade}><path d="M44 68l-9 22m34-21-4 21m26-20 1 20m23-19 8 19"/></Detail>
+    <path d="M35 65V45H116V70M35 45Q75 34 116 45" stroke={ART.coralShade} strokeWidth="5"/>
+    <path d="M137 89Q152 87 155 69" stroke={ART.woodShade} strokeWidth="3"/>
+  </g>;
+}
+
+function Hare() {
+  return <>
+    <circle cx="123" cy="97" r="16" fill={snow}/>
+    <ellipse cx="88" cy="91" rx="44" ry="31" fill={snow}/>
+    <ellipse cx="92" cy="103" rx="27" ry="20" fill={shadow} stroke="none"/>
+    <path d="M66 107Q35 109 40 125H85M106 110Q133 118 116 126H71" fill={snow}/>
+    <g className="arctic-nod">
+      <path d="M54 63Q32 28 35 13Q38 4 48 12Q68 39 68 63Z" fill={shadow}/>
+      <path d="M64 58Q63 18 76 9Q92 4 87 25L77 63Z" fill={snow}/>
+      <path d="M70 51q-1-28 8-36q6-5 3 8Z" fill={ART.pink} stroke="none"/>
+      <path d="M49 53Q29 56 20 74Q14 86 33 96Q56 108 78 91Q91 75 74 59Z" fill={snow}/>
+      <Eye x={52} y={75} r={5}/><Nose x={22} y={83} r={4}/><Detail><path d="M22 88q9 6 16 0"/></Detail>
+    </g>
+  </>;
+}
+
+function Canine({kind}) {
+  const fox=kind==='arcticFox', husky=kind==='husky';
+  const wolf=kind==='arcticWolf';
+  const coat=fox?snow:husky?ART.blueShade:ART.violet;
+  const underside=fox?shadow:snow;
+  return <>
+    <g className="arctic-tail"><path d={fox?'M107 78Q117 48 144 35Q157 57 152 87Q148 121 112 120L96 99Z':wolf?'M124 60Q142 72 147 91Q154 107 152 121Q141 117 136 103L115 83Z':'M111 70Q148 69 142 42Q138 29 125 34Q151 23 154 45Q158 80 119 93Z'} fill={coat}/>
+    {fox&&<path d="M136 42L143 37Q154 57 152 78Q146 86 137 82Q141 60 128 48Z" fill={shadow} stroke="none"/>}</g>
+    <path d="M56 91L53 126H36L39 86M116 90L125 126H140L133 83" fill={fox?shadow:ART.violetShade}/>
+    <path d={wolf?'M43 50Q64 43 79 52L130 61Q142 73 125 90Q99 91 85 84Q69 99 53 97Z':'M45 57Q89 46 131 60Q144 71 127 94Q98 112 55 97Z'} fill={coat}/>
+    <path d={wolf?'M61 73Q83 87 98 81L125 77L124 88Q103 89 85 82Q70 96 60 95Z':'M62 78Q87 94 124 76L127 91Q94 107 60 95Z'} fill={underside} stroke="none"/>
+    <path d="M61 91L62 126H45L43 88M119 92L121 126H104L102 92" fill={coat}/>
+    <g className="arctic-nod">
+      <path d={wolf?'M29 59L24 26Q37 26 47 42L58 34L73 20L78 60Q83 86 57 98Q37 94 28 87L6 81L4 72Z':'M23 59L20 31Q29 27 44 43L57 34L73 20L78 60Q87 90 56 98Q30 95 10 82L7 74Z'} fill={coat}/>
+      <path d="M27 37L31 53L42 47M67 33L60 53L72 53" fill={ART.pink} stroke="none"/>
+      <path d={wolf?'M6 73Q29 72 39 62Q44 76 59 59Q68 81 74 77Q69 97 55 96L28 85L7 80Z':'M9 74Q29 71 37 62Q44 76 59 59Q68 81 75 77Q70 100 52 96L11 83Z'} fill={underside} stroke="none"/>
+      <Nose x={wolf?7:10} y={77}/><Eye x={42} y={60} r={4.5}/><Detail><path d={wolf?'M10 81q13 4 24 3':'M13 84q14 9 24 1'}/></Detail>
+      {husky&&<path d="M58 96L72 87L75 97L61 106Z" fill={ART.coral}/>}
+    </g>
+  </>;
+}
+
+function Pinniped({walrus=false}) {
+  const coat=walrus?ART.brown:ART.blue;
+  return <>
+    <path d="M111 95Q133 83 152 100L144 115L126 115L144 126Q127 130 109 118Z" fill={walrus?ART.brownShade:ART.blueShade}/>
+    <path d="M24 96Q48 64 95 76Q123 79 137 114Q109 128 49 125Q18 122 24 96Z" fill={coat}/>
+    <path d="M52 101Q83 94 114 121Q80 130 45 121Z" fill={walrus?ART.wood:shadow} stroke="none"/>
+    <path className="arctic-flipper" d="M64 105Q47 97 34 113Q24 124 50 124Q67 121 74 117Z" fill={walrus?ART.brownShade:ART.blueShade}/>
+    <g className="arctic-nod">
+      <path d="M24 49Q48 35 69 59Q90 81 68 106Q48 122 22 102Q8 95 10 72Q11 55 24 49Z" fill={coat}/>
+      <path d="M12 84Q27 74 42 84Q57 75 67 91Q68 105 42 111Q13 109 12 84Z" fill={walrus?ART.cream:shadow} stroke="none"/>
+      {walrus&&<g><path d="M25 99Q19 126 26 135Q35 121 37 101Z" fill={snow}/><path d="M46 101Q48 124 56 132Q61 120 58 99Z" fill={snow}/></g>}
+      <Eye x={27} y={68}/><Eye x={58} y={70}/><Nose x={42} y={88} r={6}/>
+      <Detail><path d="M42 94q-7 8-16 4m16-4q7 7 16 4M22 87l-14-4m14 9-16 1m51-5 15-3m-15 9 15 2"/></Detail>
+    </g>
+  </>;
+}
+
+function Puffin() {
+  return <>
+    <path d="M50 112L40 126H64L70 114M88 112L81 126H107L111 118" fill={ART.coral}/>
+    <path d="M101 81L130 115L108 114L91 98" fill={dark}/>
+    <ellipse cx="77" cy="88" rx="36" ry="34" fill={dark}/>
+    <ellipse cx="69" cy="92" rx="27" ry="28" fill={snow} stroke="none"/>
+    <path className="arctic-wing" d="M86 73Q118 81 108 109Q92 118 81 96Z" fill={ART.violetShade}/>
+    <g className="arctic-nod">
+      <circle cx="63" cy="47" r="31" fill={dark}/>
+      <path d="M40 30Q64 18 81 41Q87 62 67 74Q42 70 34 55Z" fill={snow} stroke="none"/>
+      <path d="M36 46Q8 46 5 66L39 71Z" fill={ART.coral}/>
+      <path d="M27 48L22 63L37 65" fill={ART.gold} strokeWidth="1.5"/>
+      <Eye x={52} y={48} r={5}/>
+    </g>
+  </>;
+}
+
+function Bird({kind}) {
+  const goose=kind==='snowGoose', raven=kind==='raven';
+  const coat=raven?ART.violetShade:snow, wing=raven?dark:goose?ART.blueShade:ART.blue;
+  return <>
+    <path d="M65 106V126H54M94 107V126H108" stroke={raven?ART.violetShade:ART.goldShade} strokeWidth="5"/>
+    <path d="M103 80L151 101L110 113L83 99Z" fill={wing}/>
+    <ellipse cx="89" cy="86" rx="48" ry={goose?29:31} fill={coat}/>
+    <path className="arctic-wing" d="M60 72Q94 54 127 86Q117 113 79 108Q65 96 60 72Z" fill={wing}/>
+    <Detail stroke={raven?ART.violet:ART.blueShade}><path d="M80 84q13 12 33 7m-26 5q11 9 23 8"/></Detail>
+    <g className="arctic-nod">
+      {goose?<path d="M47 86Q26 82 24 64V38Q20 15 41 12Q60 10 67 29Q70 44 52 49L53 77Z" fill={coat}/>:<path d="M54 37Q33 29 20 45Q9 65 32 76L60 70Q72 52 54 37Z" fill={coat}/>}
+      <path d={goose?'M26 28L6 38L25 45Z':'M22 49L4 57L23 66Z'} fill={raven?dark:ART.gold}/>
+      <Eye x={goose?40:36} y={goose?30:50} r={raven?5:4.5}/>
+      {raven&&<circle cx="37" cy="49" r="2" fill={snow} stroke="none"/>}
+    </g>
+  </>;
+}
+
+function Hoofed({moose=false}) {
+  const coat=moose?ART.brownShade:ART.wood, ear=moose?ART.brown:ART.cream;
+  return <>
+    <path d="M49 86L46 126H59L68 86M111 88L117 126H130L129 84" fill={ART.brownShade}/>
+    <path d="M43 61Q66 42 122 55Q145 69 130 98Q88 113 52 93Z" fill={coat}/>
+    <path d="M130 64Q150 53 149 74L135 84Z" fill={coat}/>
+    <path d="M61 93L61 126H45L43 91M119 95L126 126H109L102 95" fill={coat}/>
+    <path d="M45 118H61V126H45ZM109 118H125L126 126H109Z" fill={dark}/>
+    <g className="arctic-nod">
+      <path d="M52 56Q37 53 25 36L22 63L30 86Q50 101 66 78Z" fill={coat}/>
+      {moose?
+        <path d="M37 36Q20 31 14 18L12 8L21 13L27 5L37 16L45 10L52 21L59 10L67 12L63 29L51 37L48 47L38 46Z" fill={ART.wood}/>:
+        <g stroke={ART.woodShade} strokeWidth="5"><path d="M39 46L29 24L27 7M29 24L15 15M29 18L40 7M50 45L59 25L58 7M59 25L73 16M59 17L69 5"/></g>}
+      <path d="M43 43L24 38L22 50L39 61M53 43L70 38L71 49L57 58" fill={ear}/>
+      <path d={moose?'M25 52Q47 42 64 57L60 85Q44 102 18 94Q7 83 12 66Z':'M25 52Q43 44 62 56L60 78Q50 92 20 87Q8 78 12 67Z'} fill={coat}/>
+      <path d={moose?'M12 69Q36 64 40 86Q32 100 18 94Q8 88 12 69Z':'M12 69Q33 64 38 78Q32 90 20 87Q8 81 12 69Z'} fill={ART.cream} stroke="none"/>
+      <Eye x={38} y={62}/><Nose x={13} y={77}/><Detail><path d="M16 85q8 4 15-1"/></Detail>
+    </g>
+  </>;
+}
+
+function MuskOx() {
+  return <>
+    <path d="M50 102V126H33V100M121 103L125 126H140L137 99" fill={ART.brownShade}/>
+    <path d="M27 67Q39 42 81 41Q139 39 147 82L144 116L132 110L121 119L108 111L94 120L81 112L66 121L57 114L46 121L27 113Z" fill={ART.brownShade}/>
+    <path d="M63 65Q94 54 127 68L136 104L125 99L113 110L100 103L86 110L74 103Z" fill={ART.brown} stroke="none"/>
+    <g className="arctic-nod">
+      <path d="M30 53Q54 42 74 65L66 107L55 103L45 114L33 107L19 113L16 87Z" fill={ART.brown}/>
+      <path d="M39 56Q15 42 9 63Q2 79 19 85Q15 72 24 66L46 68L65 66Q74 72 70 85Q88 79 79 63Q70 42 48 55Z" fill={ART.cream}/>
+      <ellipse cx="44" cy="88" rx="22" ry="18" fill={ART.brownShade}/>
+      <Eye x={32} y={75}/><Eye x={57} y={75}/><Nose x={44} y={91} r={7}/><Detail stroke={ART.cream}><path d="M35 99q9 5 18 0"/></Detail>
+    </g>
+  </>;
+}
+
+function Snowman() {
+  return <g className="arctic-wobble">
+    <path d="M52 81L25 62L14 45M28 65L9 67M108 80L136 54L148 57M136 54L139 38" stroke={ART.woodShade} strokeWidth="5"/>
+    <ellipse cx="80" cy="99" rx="36" ry="27" fill={snow}/>
+    <ellipse cx="80" cy="65" rx="27" ry="25" fill={snow}/>
+    <ellipse cx="80" cy="31" rx="23" ry="23" fill={snow}/>
+    <path d="M58 46Q80 52 103 46L104 55L84 59L95 87L82 88L68 58L56 55Z" fill={ART.coral}/>
+    <path d="M59 18V8H101V18M48 19H111V25H48Z" fill={ART.blueShade}/>
+    <Eye x={71} y={32} r={3.4}/><Eye x={87} y={32} r={3.4}/>
+    <path d="M79 36L107 42L79 44Z" fill={ART.gold}/>
+    <Detail><path d="M69 41q5 7 13 6"/></Detail>
+    {[70,87,105].map(y=><circle key={y} cx="80" cy={y} r="3.7" fill={dark} stroke="none"/>)}
+  </g>;
+}
+
+function Icicles() {
+  return <g className="arctic-hang">
+    <path d="M19 16Q80 9 141 16L140 35Q126 48 119 35L109 95Q103 112 97 95L88 45L79 126L65 54L55 85Q48 99 42 84L35 43L19 34Z" fill={ice}/>
+    <path d="M19 16Q78 7 141 16L141 25Q80 33 19 25Z" fill={snow}/>
+    <Detail stroke={snow}><path d="M48 35l5 36m17-36 8 70m22-67 4 42m18-46 3 13"/></Detail>
+  </g>;
+}
+
+function Snowballs() {
+  return <>
+    <circle cx="47" cy="105" r="21" fill={snow}/><circle cx="111" cy="106" r="20" fill={snow}/>
+    <circle cx="80" cy="91" r="26" fill={snow}/><circle cx="78" cy="54" r="22" fill={snow}/>
+    <circle className="arctic-roll" cx="78" cy="106" r="20" fill={shadow}/>
+    <Detail stroke={ART.blueShade}><path d="M34 112q11 7 20 2m60 2q8 0 12-9m-59-57q4-10 13-10m-15 69q8 8 17 5"/></Detail>
+  </>;
+}
+
+function SnowyOwl() {
+  return <>
+    <path d="M64 112V126H53M96 112V126H107" stroke={ART.goldShade} strokeWidth="5"/>
+    <ellipse cx="80" cy="82" rx="43" ry="41" fill={snow}/>
+    <g className="arctic-wing"><path d="M43 59Q12 70 32 108Q44 118 59 89Z" fill={shadow}/><path d="M117 59Q148 70 128 108Q116 118 101 89Z" fill={shadow}/></g>
+    <g className="arctic-nod">
+      <path d="M38 44Q38 18 80 14Q122 18 122 44Q122 78 80 82Q38 78 38 44Z" fill={snow}/>
+      <circle cx="62" cy="46" r="19" fill={shadow} stroke="none"/><circle cx="98" cy="46" r="19" fill={shadow} stroke="none"/>
+      <circle cx="62" cy="46" r="13" fill={ART.gold}/><circle cx="98" cy="46" r="13" fill={ART.gold}/>
+      <Eye x={62} y={46} r={7}/><Eye x={98} y={46} r={7}/>
+      <path d="M73 63H87L80 75Z" fill={ART.goldShade}/>
+    </g>
+    <Detail stroke={ART.blueShade}><path d="M62 89l7 5m12-5 7 5m9 4 7 5m-25 6 7 5m-25-6 7 5"/></Detail>
+  </>;
+}
+
+function Lantern() {
+  return <g className="arctic-wobble">
+    <path d="M56 44V27Q80 1 104 27V44" stroke={ART.woodShade} strokeWidth="5"/>
+    <path d="M44 48L56 26H104L116 48Z" fill={ART.woodShade}/>
+    <path d="M46 48H114L105 113H55Z" fill={ART.gold}/>
+    <path className="arctic-glow" d="M56 53H104L97 104H63Z" fill={ART.cream} stroke="none"/>
+    <path d="M74 100Q65 87 80 70Q96 91 85 100Z" fill={ART.coral} stroke="none"/>
+    <path d="M46 46H114V53H46ZM49 109H111L120 124H40Z" fill={ART.woodShade}/>
+    <path d="M80 53V109M55 54L65 108M105 54L95 108" stroke={ART.woodShade} strokeWidth="3"/>
+  </g>;
+}
+
+function Windsock() {
+  return <>
+    <path d="M43 16V126M26 126H60" stroke={ART.woodShade} strokeWidth="7"/>
+    <g className="arctic-wind">
+      <path d="M45 25L63 21L63 62L45 45Z" stroke={ART.ink} strokeWidth="2"/>
+      <path d="M63 21Q104 24 150 42L149 56Q102 56 63 62Z" fill={ART.coral}/>
+      <path d="M84 24L102 28L102 57L83 59ZM122 35L135 38L135 56L121 56Z" fill={snow} stroke="none"/>
+      <ellipse cx="63" cy="42" rx="7" ry="20" fill={ART.coralShade}/>
+      <ellipse cx="63" cy="42" rx="4" ry="14" fill={ART.woodShade} stroke="none"/>
+    </g>
+  </>;
+}
+
+function Cetacean({kind}) {
+  const orca=kind==='orca', narwhal=kind==='narwhal';
+  const coat=orca?dark:narwhal?ART.blueShade:snow;
+  return <g className="arctic-swim">
+    <path d="M112 77Q128 48 151 54Q149 66 137 75Q155 76 155 97Q139 102 124 87Z" fill={coat}/>
+    {orca&&<path d="M68 51L78 12Q97 27 103 59Z" fill={coat}/>}
+    <path d="M28 52Q52 34 93 46Q124 58 133 77Q119 106 58 104Q15 105 8 84Q0 68 28 52Z" fill={coat}/>
+    <path d="M11 79Q39 91 61 79Q82 93 125 84Q104 112 58 104Q17 104 11 79Z" fill={orca?snow:shadow} stroke="none"/>
+    {orca&&<path d="M29 59Q45 51 53 63Q45 75 29 71Z" fill={snow} stroke="none"/>}
+    {narwhal&&<path d="M20 63L2 32L31 60Z" fill={ART.cream}/>}
+    <g className="arctic-flipper"><path d="M70 87Q93 92 94 112Q93 123 66 104Z" fill={coat}/></g>
+    <Eye x={30} y={71} r={4.5}/>
+    {orca&&<circle cx="29" cy="70" r="2.5" fill={snow} stroke="none"/>}
+    <Detail stroke={orca?snow:dark}><path d="M11 82q10 5 21 1"/></Detail>
+    {narwhal&&<Detail stroke={ice}><path d="M58 59l5 3m17-4 5 3m15 7 5 3"/></Detail>}
+  </g>;
+}
+
+function IceChimes() {
+  return <>
+    <path d="M80 15V35M44 35H116" stroke={ART.woodShade} strokeWidth="5"/>
+    <g className="arctic-hang">
+      {[{x:43,h:42},{x:67,h:65},{x:93,h:78},{x:117,h:48}].map(({x,h},i)=><g key={x}><path d={`M${x} 35v20`} stroke={ART.woodShade} strokeWidth="2"/><path d={`M${x-7} 55h14l-2 ${h-10}l-5 10l-5 -10Z`} fill={i%2?ice:ART.teal}/><Detail stroke={snow}><path d={`M${x-3} 59v${h-18}`}/></Detail></g>)}
+    </g>
+  </>;
+}
+
+function Iceberg() {
+  return <g className="arctic-swim">
+    <path d="M10 107L23 83L40 82L61 28L86 52L104 13L127 62L145 83L153 110Q80 122 10 107Z" fill={ice}/>
+    <path d="M40 82L61 28L86 52L104 13L105 82L74 99Z" fill={snow} stroke="none"/>
+    <path d="M104 13L127 62L145 83L153 110L112 114L105 82Z" fill={ART.blue} stroke="none"/>
+    <Detail stroke={ART.blueShade}><path d="M40 82L74 99L80 111M104 13L105 82L112 114"/></Detail>
+  </g>;
+}
+
+function Snowmobile() {
+  return <g className="arctic-slide">
+    <path d="M25 101H86Q103 106 95 121Q91 126 74 126H24Q8 125 8 115Q8 103 25 101Z" fill={dark}/>
+    {[25,42,59,77].map(x=><circle key={x} cx={x} cy="115" r="6.6" fill={ART.violet}/>)}
+    <path d="M112 101L120 119M104 124H142Q154 124 154 114" stroke={ART.blueShade} strokeWidth="6"/>
+    <path d="M80 70L107 57L137 75L147 103H23L38 79Z" fill={ART.coral}/>
+    <path d="M32 79Q46 63 76 67L87 82H30Z" fill={dark}/>
+    <path d="M107 57L99 34L129 43L135 71Z" fill={ice}/>
+    <path d="M97 51L89 41H79" stroke={dark} strokeWidth="4"/>
+    <circle cx="139" cy="86" r="7" fill={ART.gold}/>
+    <Detail stroke={ART.coralShade}><path d="M111 83l4 13m10-13 4 13"/></Detail>
+  </g>;
+}
+
+function SnowShelter() {
+  return <g className="arctic-wobble">
+    <path d="M8 126Q0 74 31 41Q63 7 101 32Q140 51 152 126Z" fill={ice}/>
+    <path d="M8 126Q0 74 31 41Q63 7 101 32L91 44Q42 35 28 82Q20 100 27 126Z" fill={snow} stroke="none"/>
+    <Detail stroke={ART.blueShade}><path d="M20 64Q77 42 121 63M10 92Q83 69 144 92M47 53l-7 27m51-30 4 31m-42 1-7 29m70-29 8 27M17 112Q80 95 146 112"/></Detail>
+    <path d="M52 126V100Q52 74 80 74Q108 74 108 100V126Z" fill={ART.blueShade}/>
+    <path d="M47 126V104Q47 79 80 79Q112 79 112 104V126H99V104Q99 92 80 92Q61 92 61 104V126Z" fill={snow}/>
+    <path className="arctic-glow" d="M65 126V106Q65 97 80 97Q95 97 95 106V126Z" fill={ART.gold} stroke="none" opacity=".65"/>
+  </g>;
+}
+
+export function ArcticObjectArt({type}) {
+  const art = {
+    polarBear:<PolarBear/>, sled:<Sled/>, arcticHare:<Hare/>, husky:<Canine kind="husky"/>,
+    seal:<Pinniped/>, walrus:<Pinniped walrus/>, puffin:<Puffin/>, snowGoose:<Bird kind="snowGoose"/>,
+    reindeer:<Hoofed/>, snowman:<Snowman/>, muskOx:<MuskOx/>, moose:<Hoofed moose/>,
+    arcticFox:<Canine kind="arcticFox"/>, icicles:<Icicles/>, arcticWolf:<Canine kind="arcticWolf"/>, snowballs:<Snowballs/>,
+    snowyOwl:<SnowyOwl/>, lantern:<Lantern/>, raven:<Bird kind="raven"/>, windsock:<Windsock/>,
+    narwhal:<Cetacean kind="narwhal"/>, iceChimes:<IceChimes/>, beluga:<Cetacean kind="beluga"/>, iceberg:<Iceberg/>,
+    orca:<Cetacean kind="orca"/>, snowmobile:<Snowmobile/>, seagull:<Bird kind="seagull"/>, snowShelter:<SnowShelter/>,
+  }[type];
+  return art?<g className="arctic-object-art">{art}</g>:null;
+}

@@ -7,18 +7,33 @@ import './travel-map-art.css';
 export const MAP_WIDTH = 900;
 export const MAP_HEIGHT = 400;
 export const MAP_DESTINATIONS = {
-  farm: { x: 198, y: 205 },
-  jungle: { x: 702, y: 205 },
+  farm: { x: 198, y: 225 },
+  jungle: { x: 702, y: 225 },
+  arctic: { x: 450, y: 111 },
 };
 
+// The paths are both the painted roads and the rider's measured geometry.
+export const MAP_RIDE_POINTS = {
+  farm: { x: 304, y: 286 },
+  jungle: { x: 596, y: 283 },
+  arctic: { x: 450, y: 242 },
+};
+const point = id => `${MAP_RIDE_POINTS[id].x} ${MAP_RIDE_POINTS[id].y}`;
+export const MAP_ROUTES = [
+  {from:'farm', to:'jungle', d:`M${point('farm')}C348 310 368 294 398 283S480 261 520 278S568 295 ${point('jungle')}`},
+  {from:'farm', to:'arctic', d:`M${point('farm')}C338 254 363 218 401 222Q430 224 ${point('arctic')}`},
+  {from:'arctic', to:'jungle', d:`M${point('arctic')}Q483 221 523 233C556 246 563 266 ${point('jungle')}`},
+];
+
 const paperEdge = 'M21 29 302 12 445 29 605 13 873 28Q886 29 885 41L876 363Q876 374 864 375L604 388 451 373 301 388 27 374Q15 374 15 362L12 42Q12 30 21 29Z';
-const farmLane = 'M198 166C195 207 246 244 304 266';
-const centralRoad = 'C348 290 368 274 398 263S480 241 520 258S568 275 596 263';
-const jungleLane = 'C647 245 702 216 702 174';
-export const MAP_ROAD = `M304 266${centralRoad}`;
+const landmarkLanes = [
+  `M198 186C195 227 246 264 ${point('farm')}`,
+  `M${point('jungle')}C647 265 702 236 702 194`,
+  `M450 95Q443 170 ${point('arctic')}`,
+];
 
 function FarmLandmark() {
-  return <g transform="translate(198 165)">
+  return <g transform="translate(198 185)">
     <path d="M-128 4C-108-41-62-52-19-38 30-63 83-41 122-1 91 15 58 20 15 15-34 22-99 19-128 4Z" fill="#cdd7ab" />
     <path d="M-126 5C-112-20-73-27-27-13-42 1-64 14-104 16Z" fill="#d9bf7e" />
     <path d="M-118 6Q-98-14-59-10M-108 11Q-90-5-66-5" fill="none" stroke={ART.goldShade} strokeWidth="2" opacity=".65" />
@@ -43,7 +58,7 @@ function Palm({ transform }) {
 }
 
 function JungleLandmark() {
-  return <g transform="translate(702 165)">
+  return <g transform="translate(702 185)">
     <path d="M-126 10C-115-17-90-33-56-32-35-57-4-62 19-44 63-50 103-26 121 5 84 21 46 22 3 19-45 23-93 24-126 10Z" fill="#becfa4" />
     <path d="M38-21C78-15 79 0 59 7 36 16 64 27 103 19 80 37 28 35 26 19 23 3 67 1 38-21Z" fill={ART.teal} />
     <path d="M53-9Q81 1 58 9T67 25" fill="none" stroke={ART.paper} strokeWidth="2" opacity=".55" />
@@ -56,7 +71,26 @@ function JungleLandmark() {
   </g>;
 }
 
-export function TravelMapArt({ roadRef, ...props }) {
+function ArcticLandmark() {
+  return <g transform="translate(450 95) scale(.93)">
+    <path d="M-107 1Q-97-26-62-30Q-25-51 3-41Q42-48 78-23L111 3Q52 17 0 12Q-54 18-107 1Z" fill="#c5dbd9" />
+    <path d="M-91-5L-47-65-10-15 22-48 68 1Z" fill={ART.blueShade} />
+    <path d="M-66-40L-47-65-30-42-43-46-52-35Z M6-27L22-48 38-27 21-31 16-23Z" fill={ART.paper} />
+    <path d="M-33 4V-24L-5-40 23-24V4Z" fill={ART.coral} stroke={ART.ink} strokeWidth="1.8" />
+    <path d="M-39-22L-6-45 29-22 23-18-6-35-33-18Z" fill={ART.blueShade} stroke={ART.ink} strokeWidth="1.8" />
+    <path d="M-39-22L-6-45 29-22 20-24-5-38-30-21Z" fill={ART.paper} stroke="none"/>
+    <path d="M-12 4V-14H3V4" fill={ART.woodShade} stroke={ART.ink} strokeWidth="1.4"/>
+    <rect x="9" y="-14" width="10" height="10" rx="1" fill={ART.gold} stroke={ART.ink} strokeWidth="1.4"/>
+    {[[-77,5],[45,7],[83,2]].map(([x,y])=><g key={x} transform={`translate(${x} ${y})`}>
+      <path d="M-2 2V-27H2V2Z" fill={ART.woodShade}/>
+      <path d="M0-38L-10-18H-5L-14-3Q0 1 14-3L5-18H10Z" fill={ART.leafShade}/>
+      <path d="M0-38L-10-18Q0-15 10-18ZM-5-16L-14-3Q0 1 14-3L5-16 0-10Z" fill={ART.cream}/>
+    </g>)}
+    <path d="M35 11Q62 13 86 8M-96 6Q-75 10-48 8" fill="none" stroke={ART.paper} strokeWidth="3" />
+  </g>;
+}
+
+export function TravelMapArt({ roadRef, route, ...props }) {
   return <svg viewBox={`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`} width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true" {...props}>
     <g strokeLinecap="round" strokeLinejoin="round">
       <path d={paperEdge} transform="translate(0 6)" fill={ART.woodShade} opacity=".29" />
@@ -71,10 +105,11 @@ export function TravelMapArt({ roadRef, ...props }) {
       <path d="M302 13 301 388m144-359 6 344m154-360-1 375" fill="none" stroke="#a18b65" strokeWidth="2" opacity=".30" />
       <path d="M299 15 298 385m150-355 6 343m148-359-1 372" fill="none" stroke={ART.paper} strokeWidth="2" opacity=".78" />
       <g fill="none">
-        <path d={`${farmLane}${centralRoad}${jungleLane}`} stroke="#c1a772" strokeWidth="23" />
-        <path d={`${farmLane}${centralRoad}${jungleLane}`} stroke="#e9d19e" strokeWidth="18" />
-        <path ref={roadRef} d={MAP_ROAD} stroke="#bb9962" strokeWidth="2" strokeDasharray="5 9" />
+        {[...landmarkLanes,...MAP_ROUTES.map(road=>road.d)].map(d=><path key={d} d={d} stroke="#c1a772" strokeWidth="23" />)}
+        {[...landmarkLanes,...MAP_ROUTES.map(road=>road.d)].map(d=><path key={d} d={d} stroke="#e9d19e" strokeWidth="18" />)}
+        {MAP_ROUTES.map(road=><path key={road.d} data-map-route={`${road.from}-${road.to}`} ref={route===road?roadRef:undefined} d={road.d} stroke="#bb9962" strokeWidth="2" strokeDasharray="5 9" />)}
       </g>
+      <ArcticLandmark />
       <FarmLandmark />
       <JungleLandmark />
       <g transform="translate(78 312)" fill="none" stroke="#a9976b" strokeWidth="1.5" opacity=".75">
@@ -128,10 +163,10 @@ export function BicycleDrawing() {
   </g>;
 }
 
-function RiderLeg({ look, far = false }) {
+function RiderLeg({ look, far = false, winter }) {
   const leg = far ? 'M59 64 72 79 64 93' : 'M59 65 85 80 82 109';
   const cuff = far ? 'M69 83 64 93' : 'M84 88 82 109';
-  const cuffColor = look.bottom === 'shorts' || look.bottom === 'skirt' ? look.skin : look.bottomPrimary;
+  const cuffColor = !winter && (look.bottom === 'shorts' || look.bottom === 'skirt') ? look.skin : look.bottomPrimary;
   const shoe = far
     ? 'M61 91q4 2 7 0l7 4v3H61q-3-2 0-7Z'
     : 'M78 107q4 3 9 1l7 5v3H78q-4-3 0-9Z';
@@ -139,42 +174,43 @@ function RiderLeg({ look, far = false }) {
     <path d={leg} fill="none" strokeWidth={far ? 10 : 12} />
     <path d={leg} fill="none" stroke={look.bottomPrimary} strokeWidth={far ? 7.5 : 9.5} />
     <path d={cuff} fill="none" stroke={cuffColor} strokeWidth={far ? 7.5 : 9.5} />
-    <path d={shoe} fill={ART.paper} strokeWidth="1.8" />
+    <path d={shoe} fill={winter?look.bottomSecondary:ART.paper} strokeWidth="1.8" />
     <path d={far ? 'M61 96h12' : 'M79 113h13'} stroke={look.bottomSecondary} strokeWidth="1.6" />
   </g>;
 }
 
-function RiderBody({ look }) {
-  const sleeve = look.top === 'overalls' ? look.topSecondary : look.topPrimary;
-  const arm = look.top === 'tee' || look.top === 'overalls' ? look.skin : sleeve;
+function RiderBody({ look, winter }) {
+  const sleeve = !winter && look.top === 'overalls' ? look.topSecondary : look.topPrimary;
+  const arm = !winter && (look.top === 'tee' || look.top === 'overalls') ? look.skin : sleeve;
   return <g stroke={ART.ink} strokeWidth="2">
     <path d="M80 47q11 4 18 7l10-1" fill="none" strokeWidth="8" />
     <path d="M80 47q11 4 18 7l10-1" fill="none" stroke={arm} strokeWidth="5.5" />
     <path d="M52 63q3-16 15-24l12 3q8 5 4 10l-9 7-9 13q-7 1-13-9Z" fill={look.topPrimary} />
     <path d="M69 40q-1 7 8 10m-23 13 11 6" fill="none" stroke={look.topSecondary} strokeWidth="3" />
-    {look.top === 'hoodie' && <path d="M67 39q-12-1-10 7 2 6 12 0Z" fill={look.topSecondary} />}
-    {look.top === 'overalls' && <path d="m59 48 4 5 11-7" fill="none" stroke={look.topSecondary} strokeWidth="3" />}
-    {look.top === 'cardigan' && <path d="m70 52-8 11" fill="none" stroke={look.topSecondary} strokeWidth="3" />}
-    {look.top === 'sweater' && <path d="m62 53 10 7" fill="none" stroke={look.topSecondary} strokeWidth="3" />}
-    {look.bottom === 'skirt' && <path d="M52 61q9 5 18 7l-8 12q-11-1-17-8Z" fill={look.bottomPrimary} />}
+    {!winter && look.top === 'hoodie' && <path d="M67 39q-12-1-10 7 2 6 12 0Z" fill={look.topSecondary} />}
+    {!winter && look.top === 'overalls' && <path d="m59 48 4 5 11-7" fill="none" stroke={look.topSecondary} strokeWidth="3" />}
+    {!winter && look.top === 'cardigan' && <path d="m70 52-8 11" fill="none" stroke={look.topSecondary} strokeWidth="3" />}
+    {!winter && look.top === 'sweater' && <path d="m62 53 10 7" fill="none" stroke={look.topSecondary} strokeWidth="3" />}
+    {!winter && look.bottom === 'skirt' && <path d="M52 61q9 5 18 7l-8 12q-11-1-17-8Z" fill={look.bottomPrimary} />}
     <path d="M73 49q8 8 14 13l17-8" fill="none" strokeWidth="10" />
     <path d="M73 49q8 8 14 13l17-8" fill="none" stroke={arm} strokeWidth="7.5" />
     <path d="m73 49 5 5" fill="none" stroke={sleeve} strokeWidth="7.5" />
-    <circle cx="106" cy="54" r="4.5" fill={look.skin} />
+    <circle cx="106" cy="54" r="4.5" fill={winter?look.topSecondary:look.skin} />
+    {winter&&<path d="M67 37q7-3 14 4l-3 7-9-3-8 9-6-5 12-9Z" fill={look.topSecondary}/>}
   </g>;
 }
 
-export function BikeRider({ child, travelling, className = '', ...props }) {
+export function BikeRider({ child, travelling, winter=false, className = '', ...props }) {
   const look = normalizeAvatar(child?.avatar);
   return <svg viewBox="0 0 160 140" aria-hidden="true" className={`travel-bike-rider${travelling ? ' is-travelling' : ''} ${className}`} {...props}>
     <g strokeLinecap="round" strokeLinejoin="round">
       <BikeWheels />
-      <RiderLeg look={look} far />
+      <RiderLeg look={look} far winter={winter} />
       <BikeFrame />
-      <RiderLeg look={look} />
-      <RiderBody look={look} />
+      <RiderLeg look={look} winter={winter} />
+      <RiderBody look={look} winter={winter} />
       <g transform="translate(79 27) rotate(9) scale(.72) translate(-65 -50)">
-        <ChildAvatar avatar={look} age={child?.age} className="travel-bike-head" width="130" height="170" aria-hidden="true" />
+        <ChildAvatar avatar={look} age={child?.age} winter={winter} className="travel-bike-head" width="130" height="170" aria-hidden="true" />
       </g>
     </g>
   </svg>;

@@ -136,6 +136,38 @@ const sambaProgressions=[
   {name:'sambaRefrain',degrees:[0,5,1,4],modes:['major','minor'],tension:.59,transitions:{sambaCircle:5,sambaCadence:3,sambaRefrain:2}},
 ];
 
+// A small chamber ensemble: broken triads under long melodic arches, with
+// sparse, soft percussion. Each family keeps an audible four-quarter pulse.
+const classicalPhrases={
+  accompaniment:[
+    authoredMotif('classicalArpeggio',0,.24,.22,[[0,[0],1],[1,[1],1],[2,[2],1],[3,[1],1]],[.025,-.025,.015,-.045]),
+    authoredMotif('classicalAlberti',1,.46,.48,[[0,[0],.5],[.5,[2],.5],[1,[1],.5],[1.5,[2],.5],[2,[0],.5],[2.5,[2],.5],[3,[1],.5],[3.5,[2],.5]],[.025,-.025,-.035,-.03,.02,-.025,-.035,-.045]),
+    authoredMotif('classicalCascade',2,.67,.78,[[0,[0],.5],[.5,[1],.5],[1,[2],.5],[1.5,[3],.5],[2,[2],.5],[2.5,[1],.5],[3,[0,2],1]],[.02,-.025,-.02,.035,-.025,-.045,-.03]),
+  ],
+  melody:[
+    authoredMotif('classicalSong',0,.28,.22,[[0,[0],2],[2,[1],1],[3,[2],1]],[.025,.01,-.035]),
+    authoredMotif('classicalAnswer',1,.49,.48,[[0,[2],1],[1,[1],.5],[1.5,[2],.5],[2,[3],1],[3,[2],1]],[.015,-.025,-.015,.035,-.04]),
+    authoredMotif('classicalGarland',2,.66,.76,[[0,[0],1],[1,[1],.5],[1.5,[2],.5],[2,[3],.5],[2.5,[2],.25],[2.75,[1],.25],[3,[0],1]],[.025,-.02,-.01,.03,-.03,-.04,-.035]),
+  ],
+  rhythm:[
+    authoredMotif('classicalPulse',0,.2,.2,[[0,'kick',1],[2,'hat',.5]],[-.035,-.1]),
+    authoredMotif('classicalBrush',1,.36,.46,[[0,'kick',1],[1,'shaker',.5],[2,'rim',.5],[3,'shaker',.5]],[-.035,-.075,-.07,-.085]),
+    authoredMotif('classicalTimpani',2,.52,.68,[[0,'floorTom',.5],[1,'shaker',.5],[1.5,'shaker',.5],[2,'rim',.5],[3,'tom',.5],[3.5,'shaker',.5]],[-.035,-.075,-.085,-.06,-.045,-.1]),
+  ],
+};
+
+const classicalIdeas={
+  classicalAndante:{accompaniment:['classicalArpeggio','held'],melody:['classicalSong','classicalAnswer'],rhythm:['classicalPulse']},
+  classicalScherzo:{accompaniment:['classicalArpeggio','classicalAlberti'],melody:['classicalSong','classicalAnswer'],rhythm:['classicalPulse','classicalBrush']},
+  classicalFinale:{accompaniment:['classicalAlberti','classicalCascade'],melody:['classicalAnswer','classicalGarland'],rhythm:['classicalBrush','classicalTimpani']},
+};
+
+const classicalProgressions=[
+  {name:'classicalCadence',degrees:[0,3,4,0],modes:['major','minor'],tension:.22,transitions:{classicalCadence:3,classicalPeriod:5,classicalSequence:2}},
+  {name:'classicalPeriod',degrees:[0,3,0,4,0,3,4,0],modes:['major','minor'],tension:.36,transitions:{classicalCadence:4,classicalPeriod:2,classicalSequence:3}},
+  {name:'classicalSequence',degrees:[0,5,1,4,0,3,4,0],modes:['major','minor'],tension:.52,transitions:{classicalCadence:4,classicalPeriod:4,classicalSequence:2}},
+];
+
 export const COMPOSITION_STYLES={
   folk:{
     id:'folk',label:'Folk',phrases:folkPhrases,ideas:folkIdeas,progressions:folkProgressions,
@@ -229,6 +261,29 @@ export const COMPOSITION_STYLES={
       accordion:{cutoff:8400,gate:.73,accent:1.18,gainDb:-.5},harp:{cutoff:9200,gate:.78,accent:1.12,gainDb:0},
       piano:{cutoff:8900,gate:.75,accent:1.17,gainDb:0},guitar:{cutoff:10500,gate:.72,accent:1.25,gainDb:.8},ukulele:{cutoff:10800,gate:.74,accent:1.25,gainDb:1},
       melody:{cutoff:7100,gate:.78,accent:1.14,gainDb:-.5},marimba:{cutoff:11000,gate:.73,accent:1.23,gainDb:1.2},flute:{cutoff:9200,gate:.8,accent:1.13,gainDb:0},panflute:{cutoff:9600,gate:.81,accent:1.13,gainDb:.5},
+    },
+  },
+  classical:{
+    id:'classical',label:'Classical',phrases:classicalPhrases,ideas:classicalIdeas,progressions:classicalProgressions,
+    progressionWeights:{classicalCadence:1.35,classicalPeriod:1.6,classicalSequence:1.2,home:.25,journey:.3,song:.15,minorWalk:.1,majorTurn:.15},harmonyTensionBias:.98,
+    movementShapes:[
+      {name:'classical-andante',length:16,points:[.23,.3,.43,.56,.42,.3,.22],ideaCount:2,sections:['opening','question','answer','return']},
+      {name:'classical-rondo',length:24,points:[.28,.42,.58,.35,.53,.65,.48,.23],ideaCount:3,sections:['theme','episode','theme','flourish','cadence']},
+    ],
+    movementNoise:.035,noiseScale:6,familyWeights:{classicalAndante:1.3,classicalScherzo:1.2,classicalFinale:1},
+    motifTransitions:{
+      classicalArpeggio:{classicalArpeggio:4,classicalAlberti:3,held:1},classicalAlberti:{classicalArpeggio:3,classicalAlberti:4,classicalCascade:3},classicalCascade:{classicalArpeggio:3,classicalAlberti:5,classicalCascade:1},
+      classicalSong:{classicalSong:4,classicalAnswer:5,answer:1},classicalAnswer:{classicalSong:4,classicalAnswer:3,classicalGarland:3},classicalGarland:{classicalAnswer:5,classicalSong:4,classicalGarland:1},
+      classicalPulse:{classicalPulse:5,classicalBrush:3},classicalBrush:{classicalPulse:4,classicalBrush:3,classicalTimpani:2},classicalTimpani:{classicalPulse:4,classicalBrush:5,classicalTimpani:1},
+    },
+    roleTension:{melody:1.08,accompaniment:.96,rhythm:.82},
+    coordination:{sharedIdeaBias:.62,callResponseBias:.44,responseMotifs:['classicalAnswer','answer']},
+    movementControls:{shapeVariation:.1,lengthVariation:2,ideaCountVariation:1,melodicSimilarity:[.4,.66,.82],transitionBars:2,ideaOverlap:.24,ideaPhaseVariation:.05,ideaStickiness:3,ideaContinuity:4,ideaHoldWeight:.15,anchorStickiness:5},accompanimentStickiness:7,
+    swing:0,variation:{maxToneStep:.12,registerSemitones:1.5},
+    performance:{
+      accordion:{cutoff:9200,gate:.96,accent:.9,gainDb:-.5},harp:{cutoff:12000,gate:.99,accent:.95,gainDb:1.2},
+      piano:{cutoff:11500,gate:.98,accent:.9,gainDb:1},guitar:{cutoff:10900,gate:.96,accent:.9,gainDb:-.5},ukulele:{cutoff:10800,gate:.96,accent:.9,gainDb:-.5},
+      melody:{cutoff:5600,gate:.94,accent:.85,gainDb:-1.2},marimba:{cutoff:10500,gate:.96,accent:.9,gainDb:.5},flute:{cutoff:11000,gate:.98,accent:.9,gainDb:.5},panflute:{cutoff:10200,gate:.96,accent:.9,gainDb:.5},
     },
   },
 };

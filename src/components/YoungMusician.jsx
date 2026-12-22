@@ -2,11 +2,11 @@ import React,{useEffect,useRef} from 'react';
 import {ChildAvatar} from './ChildAvatar';
 import {AGE_SIZES,DEFAULT_AVATAR} from '../utils/children';
 
-export function YoungMusicianArt({child}={}) {
-  return <ChildAvatar avatar={child?.avatar??DEFAULT_AVATAR} age={child?.age??'5to7'}/>;
+export function YoungMusicianArt({child,winter}={}) {
+  return <ChildAvatar avatar={child?.avatar??DEFAULT_AVATAR} age={child?.age??'5to7'} winter={winter}/>;
 }
 
-export function YoungMusician({ child,equipped, accepting,onPractice }) {
+export function YoungMusician({ child,equipped, accepting,onPractice,winter }) {
   const previous=useRef(null);
   const element=useRef(null);
   const practiceAction=useRef(onPractice);practiceAction.current=onPractice;
@@ -29,6 +29,6 @@ export function YoungMusician({ child,equipped, accepting,onPractice }) {
     return ()=>{document.removeEventListener('pointerdown',down,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cancel,true);};
   },[]);
   return <div ref={element} id="young-musician" data-child-name={child?.name} style={{scale:AGE_SIZES[child?.age]??1}} className={`young-musician ${equipped?'equipped':''} ${accepting?'accepting':''}`} role={onPractice?'button':undefined} tabIndex={onPractice?0:undefined} aria-label={onPractice?(equipped?`Practice with ${equipped}`:'Enter practice room'):undefined} title={onPractice?'Double-tap to practice':undefined} onClick={event=>{if(event.detail===0)onPractice?.();}} onKeyDown={event=>{if(!event.repeat&&['Enter',' '].includes(event.key)){event.preventDefault();onPractice?.();}}}>
-    <YoungMusicianArt child={child}/>
+    <YoungMusicianArt child={child} winter={winter}/>
   </div>;
 }

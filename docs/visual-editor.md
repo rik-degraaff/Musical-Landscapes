@@ -6,7 +6,7 @@ Run `npm run dev:editor`, then open `http://127.0.0.1:5175/__editor`. The editor
 
 ## Editing
 
-- **Scene** renders the real `App` with an in-memory child and settings. Choose any Farm or Jungle scene and preview its regular objects or either visitor. The morning bicycle can be inspected in place or auditioned with sound enabled.
+- **Scene** renders the real `App` with an in-memory child and settings. Choose any Farm, Jungle or Arctic scene and preview its regular objects or either visitor. The morning bicycle can be inspected in place or auditioned with sound enabled.
 - **Objects** shows the scenery and instrument libraries using their actual SVGs and reaction CSS. **Character** opens the real caregiver dialog directly on its avatar step. **Menu** uses the real child-selection screen with a preview profile.
 - Use **Select** to inspect an item, **Drag** to move scene objects, the child, instruments, or decorative SVG groups, and **Interact** to try the normal controls. The layers icon selects individual SVG shapes. The searchable outline and **Browse SVG parts** also reach covered shapes, gradient stops, and reaction/effect layers.
 - Edit SVG path text (`d`), points, shape coordinates, transforms, fills, strokes, opacity, and gradient colors in the side panel. **Edit SVG points** exposes on-canvas anchors and Bezier control points, polygon vertices, and primitive size/radius handles. Drag a handle or focus it and use arrow keys (Shift for a larger step). Colors have swatches as well as text fields.

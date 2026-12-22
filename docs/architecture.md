@@ -8,7 +8,7 @@ The installable web app opens with full access by default. Setting `VITE_FARMJAM
 
 - `src/App.jsx` coordinates screen transitions, caregiver dialogs, hints, help, and gameplay session lifetime. `useFamily` owns the active family/settings snapshot, profile save policies, and read recovery; `useCaregiver` owns shared familiarity and its legacy seeding. Each persistence hook reports its own save status, and retry attempts remain independent.
 - `src/components/` implements reusable UI, child setup and profile editing, settings, guides, live gesture coaching, instruments, and practice controls.
-- `src/data/environments.js` defines each environment's seven-scene cycle, morning entrance and music defaults. `src/scenes/` renders the landscapes, their interactive objects, and the illustrated travel map. Artwork positions on the map share coordinates with the bicycle's route.
+- `src/data/environments.js` defines each environment's seven-scene cycle, morning entrance and music defaults. `src/scenes/` renders the landscapes, their interactive objects, and the illustrated travel map. Artwork positions on the three-destination map share coordinates with the bicycle's measured SVG roads. Each of the three roads supports travel in both directions.
 - Habitat trees render in a separate foreground SVG at depth 30, above bank structures (20) and below animals and tree-mounted objects (45). Both SVG layers use the same world metrics; editor selectors distinguish the background and foreground.
 - `src/data/artStyle.js` holds shared authored illustration materials. [Visual standards](visual-standards.md) define how artwork, habitat anchors, hierarchy, and responsive scale fit together.
 - `src/utils/sceneComposition.js` owns object size tiers/contact points, shared tree anchors, and house/doorway/path geometry in actual world pixels. `App` measures the available world with `ResizeObserver`; opening a performance panel updates both illustration scale and habitat positions. Scene objects and scenery consume the same coordinates. Optional editor overrides remain an explicit layer over this authored composition.
@@ -38,7 +38,7 @@ If a genre blend is reversed before finishing, the new tone/articulation transit
 - Family profile records own child identity, appearance, age range, and child-specific settings.
 - One caregiver preference record owns familiarity shared across children in this browser.
 - One learning record owns guide read revisions and each child's hint settings, practice preference, and caregiver acknowledgment.
-- React session state owns transient UI, active play, the current environment and weather, and current sound-mix values. Starting a new session begins on the Farm in Folk.
+- React session state owns transient UI, active play, the current environment and weather, current sound-mix values, and transient Arctic winter clothing. Starting a new session begins on the Farm in Folk.
 - The service worker owns cached application assets and its update lifecycle, not family profile data.
 
 Persistence schemas and update safety are documented in [storage and updates](storage-and-updates.md). For a feature-level overview, see [the caregiver guide](caregiver-guide.md). Detailed authored music behavior is in [the musical reference](musical-reference.md).

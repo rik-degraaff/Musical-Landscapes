@@ -9,8 +9,8 @@ Anyone with the FarmJam link currently has access to the full game. The edition 
 | | Free trial | Full version |
 | --- | --- | --- |
 | Instruments | Piano, Drums, Ukulele, and Trumpet | Those four plus Acoustic guitar, Marimba, Pan flute, Accordion, and Harp. Choose six for each child’s landscape. |
-| Music | Folk | Folk, Jazz, Rock, and Samba in the Jungle |
-| Environments | Two Farm scenes, Sunny Farm and Sleepy Night | Farm and Jungle, with seven scenes each and bicycle travel between them |
+| Music | Folk | Folk, Jazz, Rock, Samba in the Jungle, and Classical in the Arctic |
+| Environments | Two Farm scenes, Sunny Farm and Sleepy Night | Farm, Jungle and Arctic, with seven scenes each and bicycle travel between them |
 | Practice | Guided activities and three phrases per instrument, with unlimited replays | Guided activities and the complete practice library |
 | Setup | One age range on this device | Separate child profiles with avatars, instrument settings, and optional hints |
 
@@ -45,9 +45,9 @@ Accordion and harp are available in every instrument selector. Their Simple cont
 
 ## Guides and help
 
-Tap the sun or moon to move through the seven scenes in your current environment. In the morning, tap the bicycle to unfold the travel map. Your child's avatar waits beside the current place. Choose **Farm** or **Jungle** to hear the bell and watch the ride. Arrival opens the destination's morning scene and its default music. The close button or Escape returns to the scene. FarmJam follows the device's reduced-motion setting and changes environments without the moving ride or paper folds.
+Tap the sun or moon to move through the seven scenes in your current environment. In the morning, tap the bicycle to unfold the travel map. Your child's avatar waits beside the current place. Choose **Farm**, **Jungle** or **Arctic** to hear the bell and watch the ride. Arrival opens the destination's morning scene and its default music. The close button or Escape returns to the scene. FarmJam follows the device's reduced-motion setting and changes environments without the moving ride or paper folds.
 
-The Farm starts in **Folk** and the Jungle starts in **Samba**. On the Farm, tap a cloud to cycle through Folk, Jazz and Rock. In the Jungle, the same clouds cycle through Samba, Folk, Jazz and Rock. Pale clouds show Folk, blue-gray clouds show Jazz, peach clouds show Rock and mint-green clouds show Samba. Style changes blend gradually while the band keeps playing. A new play session starts on the Farm.
+The Farm starts in **Folk**, the Jungle in **Samba**, and the Arctic in **Classical**. On the Farm, tap a cloud to cycle through Folk, Jazz and Rock. The Jungle and Arctic add their default styles to that cycle. Pale cream clouds show Folk, blue-gray clouds show Jazz, peach clouds show Rock, mint-green clouds show Samba and pale violet clouds show Classical. Your child wears winter clothes in the Arctic using their chosen colours. Style changes blend gradually while the band keeps playing. A new play session starts on the Farm.
 
 Guides are optional reference material, organized into short task pages. Use Back, Next or the page selector to jump freely. The practice guide covers taking turns, echoing a rhythm on an instrument, playing with the band, and the full phrase tools. Opening or paging through a guide does not mark it as read; **Mark as read** is an explicit choice on the final page. New or unread guides have badges in the menu. Guide revisions can make previously read material appear new again.
 

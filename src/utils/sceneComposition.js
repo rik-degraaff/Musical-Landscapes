@@ -55,6 +55,8 @@ const LANDMARKS = {
   dawn:{base:155, doorX:59, doorWidth:58},
   dusk:{base:111, doorX:43, doorWidth:34},
   night:{base:159, doorX:56, doorWidth:54},
+  'arctic-morning':{base:150, doorX:0, doorWidth:60},
+  'arctic-twilight':{base:150, doorX:0, doorWidth:60},
 };
 
 export function landmarkGeometry(scene, size) {
@@ -68,7 +70,7 @@ export function landmarkGeometry(scene, size) {
   return {
     transform:`translate(${x*sx} ${y*sy}) scale(${cottage.scale*sx} ${cottage.scale*sy})`,
     door,
-    road:scene === 'farm'
+    road:scene === 'farm' || scene === 'arctic-morning'
       ? `M${dx-half} ${dy} C${dx-half-32} ${dy+112} 1314 741 1180 900 H1388 C1480 760 ${dx+half-17} ${dy+115} ${dx+half} ${dy}Z`
       : `M${dx-half} ${dy} C${dx-half+20} ${dy+85} 605 657 691 792 Q691 855 778 900 H1037 Q878 846 893 774 C821 693 ${dx+half+40} ${dy+85} ${dx+half} ${dy}Z`,
   };
@@ -134,6 +136,34 @@ export const OBJECT_PLACEMENT = Object.freeze({
   firefly: {habitat:'wetland', x:.74, y:.71, tier:.75, contact:[80,70]},
   iguana: {habitat:'bank', x:.24, y:.69, tier:1.12},
   hummingbird: {habitat:'flowers', x:.73, y:.68, tier:.8, contact:[80,70]},
+  polarBear: {habitat:'ground', x:.27, y:.85, tier:1.34},
+  sled: {habitat:'ground', x:.64, y:.85, tier:1.12},
+  arcticHare: {habitat:'ground', x:.27, y:.85, tier:.88},
+  husky: {habitat:'ground', x:.64, y:.85, tier:1.13},
+  seal: {habitat:'ice', x:.27, y:.85, tier:1.16},
+  walrus: {habitat:'ice', x:.74, y:.85, tier:1.29},
+  puffin: {habitat:'ice', x:.27, y:.85, tier:.9},
+  snowGoose: {habitat:'ice', x:.74, y:.85, tier:1},
+  reindeer: {habitat:'ground', x:.27, y:.85, tier:1.28},
+  snowman: {habitat:'ground', x:.73, y:.85, tier:1.13},
+  muskOx: {habitat:'ground', x:.27, y:.85, tier:1.3},
+  moose: {habitat:'ground', x:.73, y:.85, tier:1.34},
+  arcticFox: {habitat:'ground', x:.27, y:.85, tier:1.06},
+  icicles: {habitat:'hanging', x:.77, y:.53, tier:.95, contact:[80,16]},
+  arcticWolf: {habitat:'ground', x:.27, y:.85, tier:1.18},
+  snowballs: {habitat:'ground', x:.74, y:.85, tier:.88},
+  snowyOwl: {habitat:'perch', x:.26, y:.78, tier:1, contact:[80,126]},
+  lantern: {habitat:'ground', x:.74, y:.85, tier:.95},
+  raven: {habitat:'perch', x:.26, y:.78, tier:.93, contact:[80,126]},
+  windsock: {habitat:'ground', x:.74, y:.85, tier:1.08},
+  narwhal: {habitat:'water', x:.27, y:.82, tier:1.26, contact:[80,100]},
+  iceChimes: {habitat:'hanging', x:.77, y:.57, tier:1.01, contact:[80,16]},
+  beluga: {habitat:'water', x:.27, y:.82, tier:1.18, contact:[80,100]},
+  iceberg: {habitat:'water', x:.75, y:.81, tier:1.14, contact:[80,110]},
+  orca: {habitat:'water', x:.26, y:.82, tier:1.35, contact:[80,100]},
+  snowmobile: {habitat:'ground', x:.74, y:.85, tier:1.22},
+  seagull: {habitat:'ice', x:.26, y:.70, tier:.92, contact:[80,126]},
+  snowShelter: {habitat:'ground', x:.74, y:.85, tier:1.23},
 });
 
 export function habitatAnchor(sound, size) {

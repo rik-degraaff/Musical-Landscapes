@@ -38,6 +38,44 @@ export const JUNGLE_SCENES = {
   },
 };
 
+export const ARCTIC_SCENES = {
+  'arctic-morning': {
+    name:'Snowy Morning', root:'G', phase:.18,
+    residents:[object('polarBear','Polar bear'), object('sled','Sled')],
+    visitors:[{...object('arcticHare','Arctic hare'),slot:0}, {...object('husky','Husky'),slot:1}],
+  },
+  'arctic-coast': {
+    name:'Frozen Coast', root:'D', phase:.48,
+    residents:[object('seal','Seal'), object('walrus','Walrus')],
+    visitors:[{...object('puffin','Puffin'),slot:0}, {...object('snowGoose','Snow goose'),slot:1}],
+  },
+  'arctic-valley': {
+    name:'Winter Valley', root:'C', phase:.73,
+    residents:[object('reindeer','Reindeer'), object('snowman','Snowman')],
+    visitors:[{...object('muskOx','Musk ox'),slot:0}, {...object('moose','Moose'),slot:1}],
+  },
+  'arctic-waterfall': {
+    name:'Frozen Waterfall', root:'Em', phase:.92,
+    residents:[object('arcticFox','Arctic fox'), object('icicles','Icicles')],
+    visitors:[{...object('arcticWolf','Wolf'),slot:0}, {...object('snowballs','Snowballs'),slot:1}],
+  },
+  'arctic-twilight': {
+    name:'Twilight Hollow', root:'Bm', phase:1.22,
+    residents:[object('snowyOwl','Snowy owl'), object('lantern','Lantern')],
+    visitors:[{...object('raven','Raven'),slot:0}, {...object('windsock','Windsock'),slot:1}],
+  },
+  'arctic-aurora': {
+    name:'Aurora Bay', root:'Am', phase:1.65,
+    residents:[object('narwhal','Narwhal'), object('iceChimes','Ice chimes')],
+    visitors:[{...object('beluga','Beluga whale'),slot:0}, {...object('iceberg','Iceberg'),slot:1}],
+  },
+  'arctic-dawn': {
+    name:'Glacier Dawn', root:'F', phase:.065,
+    residents:[object('orca','Orca'), object('snowmobile','Snowmobile')],
+    visitors:[{...object('seagull','Seagull'),slot:0}, {...object('snowShelter','Snow shelter'),slot:1}],
+  },
+};
+
 export const HOME_ENVIRONMENT = 'farm';
 export const ENVIRONMENTS = {
   farm:{
@@ -47,6 +85,10 @@ export const ENVIRONMENTS = {
   jungle:{
     name:'Jungle', defaultGenre:'samba', genres:['samba','folk','jazz','rock'],
     scenes:Object.keys(JUNGLE_SCENES),
+  },
+  arctic:{
+    name:'Arctic', defaultGenre:'classical', genres:['classical','folk','jazz','rock'],
+    scenes:Object.keys(ARCTIC_SCENES),
   },
 };
 

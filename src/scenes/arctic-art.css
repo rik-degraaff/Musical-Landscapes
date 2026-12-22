@@ -1,0 +1,34 @@
+.scene [data-sound] .reacting:has(.arctic-object-art) {
+  animation: arctic-response 1.8s linear;
+}
+.arctic-object-art g, .arctic-object-art path, .arctic-object-art circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.reacting .arctic-nod { animation: arctic-nod .6s ease-in-out 3; transform-origin: 70% 80%; }
+.reacting .arctic-tail { animation: arctic-tail .45s ease-in-out 4; transform-origin: 15% 80%; }
+.reacting .arctic-wing { animation: arctic-wing .45s ease-in-out 4; transform-origin: center top; }
+.reacting .arctic-flipper { animation: arctic-wing .45s ease-in-out 4; transform-origin: 25% 10%; }
+.reacting .arctic-wobble { animation: arctic-wobble .6s ease-in-out 3; transform-origin: center bottom; }
+.reacting .arctic-slide { animation: arctic-slide 1.5s ease-in-out; }
+.reacting .arctic-swim { animation: arctic-swim 1.8s ease-in-out; }
+.reacting .arctic-hang { animation: arctic-tail .45s ease-in-out 4; transform-origin: center top; }
+.reacting .arctic-wind { animation: arctic-wing .35s ease-in-out 5; transform-origin: 0 50%; }
+.reacting .arctic-roll { animation: arctic-roll 1.6s ease-in-out; }
+.reacting .arctic-glow { animation: arctic-glow 1.8s ease-in-out; }
+.scene [data-sound="arcticHare"] .reacting { animation: arctic-hop 1.8s ease-in-out; }
+
+@keyframes arctic-response { from, to { opacity: 1; } }
+@keyframes arctic-nod { 50% { transform: rotate(-9deg) translateY(-2px); } }
+@keyframes arctic-tail { 25% { transform: rotate(-10deg); } 75% { transform: rotate(10deg); } }
+@keyframes arctic-wing { 50% { transform: rotate(-12deg) scaleY(.85); } }
+@keyframes arctic-wobble { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes arctic-slide { 25% { transform: translateX(-6px); } 65% { transform: translateX(7px); } }
+@keyframes arctic-swim { 35% { transform: translateY(-9px) rotate(-4deg); } 65% { transform: translateY(3px); } }
+@keyframes arctic-hop { 25%, 65% { transform: translateY(-7px); } }
+@keyframes arctic-roll { 50% { transform: translate(29px, 4px) rotate(80deg); } }
+@keyframes arctic-glow { 40%, 65% { opacity: 1; filter: brightness(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .scene [data-sound] .reacting:has(.arctic-object-art) { animation: arctic-response .01ms linear !important; }
+  .reacting .arctic-object-art * { animation: none !important; }
+}

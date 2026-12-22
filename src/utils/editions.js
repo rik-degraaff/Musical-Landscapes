@@ -29,4 +29,4 @@ export function trialSettings(age,saved) {
 
 export const TRIAL_DESCRIPTION='Play this free trial for as long as you like. It has no ads.';
 export const TRIAL_CONTENT=`Play ${TRIAL_LABELS.join(', ')} in Morning (Sunny Farm) and Early Night (Sleepy Night) with Folk music. Farm Practice includes ${TRIAL_PHRASES} phrases per instrument, with unlimited replays. Set one age range for this device.`;
-export const FULL_CONTENT=`Unlock ${FULL_ADDITIONS.join(', ')}, Jazz, Rock and Samba, seven times of day per environment, bicycle trips between the Farm and Jungle, the complete practice library, and separate child profiles. Choose any six instruments for each child’s landscape.`;
+export const FULL_CONTENT=`Unlock ${FULL_ADDITIONS.join(', ')}, Jazz, Rock, Samba and Classical, seven times of day per environment, bicycle trips between the Farm, Jungle and Arctic, the complete practice library, and separate child profiles. Choose any six instruments for each child’s landscape.`;

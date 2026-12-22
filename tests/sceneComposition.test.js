@@ -4,7 +4,7 @@ import {SCENE_SOUNDS} from '../src/audio/sceneSounds.js';
 import {OBJECT_PLACEMENT,sceneObjectGeometry,habitatAnchor,landmarkGeometry,cloudLayouts,SCENE_SKY_RESIDENTS} from '../src/utils/sceneComposition.js';
 import {DAY_PHASES,celestialPosition} from '../src/utils/dayCycle.js';
 import {SCENE_VISITORS,sceneObjectPair} from '../src/utils/sceneVisitors.js';
-import {ENVIRONMENTS,JUNGLE_SCENES} from '../src/data/environments.js';
+import {ENVIRONMENTS,JUNGLE_SCENES,ARCTIC_SCENES} from '../src/data/environments.js';
 
 const sizes=[[1440,900],[1024,768],[852,393],[780,284],[640,360],[360,240],[1920,1080],[768,700],[1180,250]]
   .flatMap(([width,height])=>[{width,height},{width,height:height-Math.max(110,Math.min(270,height*.42))}]);
@@ -24,7 +24,7 @@ test('weather silhouettes stay inside short worlds and clear of every settled ce
 
 test('every regular and visitor pair stays separate across full and panel worlds',()=>{
   const residents={farm:['moo','tractor'],garden:['water','bird'],pond:['frog','windmill'],dusk:['cricket','airplane'],night:['bell','owl'],'late-night':['bat','hedgehog'],dawn:['rooster','chimes'],
-    ...Object.fromEntries(Object.entries(JUNGLE_SCENES).map(([id,scene])=>[id,scene.residents.map(({sound})=>sound)]))};
+    ...Object.fromEntries(Object.entries({...JUNGLE_SCENES,...ARCTIC_SCENES}).map(([id,scene])=>[id,scene.residents.map(({sound})=>sound)]))};
   const mornings=Object.values(ENVIRONMENTS).map(environment=>environment.scenes[0]);
   for(const size of sizes)for(const [scene,sounds] of Object.entries(residents))for(const roll of [.9,.1,.27]){
     const pair=sceneObjectPair(scene,sounds.map(sound=>({sound})),roll).map(({sound})=>sceneObjectGeometry(sound,{...size,scene}));
@@ -51,7 +51,7 @@ test('every sound has a bounded, undistorted target in the real available world'
 test('opening a performance panel reduces scale without detaching birds from trees',()=>{
   const full={width:780,height:284},panel={width:780,height:165};
   for(const sound of SCENE_SOUNDS)assert.ok(sceneObjectGeometry(sound,panel).width<=sceneObjectGeometry(sound,full).width);
-  for(const size of sizes)for(const sound of ['bird','owl','dove','woodpecker','cicada']){
+  for(const size of sizes)for(const sound of ['bird','owl','dove','woodpecker','cicada','snowyOwl','raven','icicles','iceChimes','seagull']){
     const box=sceneObjectGeometry(sound,size),anchor=habitatAnchor(sound,size);
     const [x,y]=OBJECT_PLACEMENT[sound].contact;
     assert.ok(Math.abs(box.x+(x/160-.5)*box.width-anchor.x)<.01,`${sound} horizontal contact`);
@@ -60,7 +60,7 @@ test('opening a performance panel reduces scale without detaching birds from tre
 });
 
 test('all house paths begin at a doorway edge in the same world coordinate system',()=>{
-  for(const size of sizes)for(const scene of ['farm','garden','dusk','night','dawn']){
+  for(const size of sizes)for(const scene of ['farm','garden','dusk','night','dawn','arctic-morning','arctic-twilight']){
     const {door,road}=landmarkGeometry(scene,size);
     const [left,top]=road.match(/^M([\d.]+) ([\d.]+)/).slice(1).map(Number);
     assert.ok(Math.abs(left-(door.x-door.width/2)*1440/size.width)<1e-8);

@@ -3,6 +3,7 @@ import { celestialPosition } from '../utils/dayCycle';
 import { ART } from '../data/artStyle';
 import { landscapeMetrics, habitatAnchor, landmarkGeometry, cloudLayouts } from '../utils/sceneComposition';
 import { JUNGLE_SKIES, JungleTerrain, JungleTree } from './JungleTerrain';
+import { ARCTIC_SKIES, ArcticSkyDetails, ArcticTerrain } from './ArcticTerrain';
 
 import {CloudShape,CelestialArtwork} from './SkyArt';
 const cloudWeather={
@@ -10,6 +11,7 @@ const cloudWeather={
   jazz:{color:[164,188,202],opacity:[.92,.98,.88],scale:[1,1.08,1.02]},
   rock:{color:[248,204,166],opacity:[.85,.92,.72],scale:[.94,1,.92]},
   samba:{color:[181,224,189],opacity:[.86,.92,.76],scale:[.94,1.01,.97]},
+  classical:{color:[224,224,244],opacity:[.78,.85,.7],scale:[.86,.95,.88]},
 };
 
 function blendColor(from,to,amount) {
@@ -49,7 +51,8 @@ export function LandscapeArt({ scene, phase, worldSize, genre='folk', genreTrans
   }, []);
   const night = scene === 'night'||scene==='late-night';
   const jungleSky = JUNGLE_SKIES[scene];
-  const darkSky = night || scene === 'jungle-night' || scene === 'jungle-moonlit';
+  const arcticSky = ARCTIC_SKIES[scene];
+  const darkSky = night || scene === 'jungle-night' || scene === 'jungle-moonlit' || scene === 'arctic-twilight' || scene === 'arctic-aurora';
   const lateNight = scene === 'late-night';
   const weatherMix=cloudWeatherFrom?0:1;
   const oldWeather=cloudWeather[cloudWeatherFrom?.genre??genre];
@@ -78,12 +81,13 @@ export function LandscapeArt({ scene, phase, worldSize, genre='folk', genreTrans
   useEffect(()=>()=>clearTimeout(cloudWeatherTimer.current),[]);
   return <><svg ref={artRef} className="landscape-art landscape-background" viewBox="0 0 1440 900" preserveAspectRatio="none" role="presentation" aria-hidden="false">
     <defs>
-      <linearGradient id={`${scene}-sky`} x2="0" y2="1"><stop stopColor={jungleSky?.[0] ?? palette[0]} /><stop offset="1" stopColor={jungleSky?.[1] ?? palette[1]} /></linearGradient>
+      <linearGradient id={`${scene}-sky`} x2="0" y2="1"><stop stopColor={jungleSky?.[0] ?? arcticSky?.[0] ?? palette[0]} /><stop offset="1" stopColor={jungleSky?.[1] ?? arcticSky?.[1] ?? palette[1]} /></linearGradient>
       <linearGradient id={`${scene}-ground`} x2=".3" y2="1"><stop stopColor={palette[3]} /><stop offset="1" stopColor={palette[4]} /></linearGradient>
       <linearGradient id={`${scene}-water`} x2="0" y2="1"><stop stopColor="#8bc7cb" /><stop offset="1" stopColor="#468f9b" /></linearGradient>
     </defs>
     <path data-name="Sky" fill={`url(#${scene}-sky)`} d="M0 0H1440V900H0Z" />
-    <CelestialArtwork moon={celestial.moon} radius={celestialRadius} x={celestialX} y={celestialY} stretch={stretch} opacity={celestial.opacity} dusk={dusk || scene === 'jungle-canopy'} dawn={dawn || scene === 'jungle-dawn'}/>
+    {arcticSky && <ArcticSkyDetails scene={scene} />}
+    <CelestialArtwork moon={celestial.moon} radius={celestialRadius} x={celestialX} y={celestialY} stretch={stretch} opacity={celestial.opacity} dusk={dusk || scene === 'jungle-canopy' || scene === 'arctic-waterfall'} dawn={dawn || scene === 'jungle-dawn' || scene === 'arctic-dawn'}/>
     {darkSky ? <>
       {Array.from({ length: 28 }, (_, index) => <circle key={index} className="sky-star" cx={(index * 173 + 70) % 1400} cy={65 + (index * 67) % 310} r={index % 3 ? 1.7 : 3} fill="#fff5da" style={{ animationDelay: `${index % 5}s` }} />)}
     </> : <>
@@ -93,7 +97,7 @@ export function LandscapeArt({ scene, phase, worldSize, genre='folk', genreTrans
     <g className={`scenery-cloud${cloudPulse?' is-tapped':''}`} {...(onGenreChange?{role:'button',tabIndex:0,'aria-label':'Change music weather',onClick:changeWeather,onKeyDown:event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();changeWeather(event);}}}:{'aria-hidden':true})} onAnimationEnd={()=>setCloudPulse(false)} fill={cloudColor}>
       {cloudLayouts(size,scene).map(({x,y,scale},index)=><CloudShape key={index} index={index} x={x/size.width*1440} y={y/size.height*900} stretch={stretch} scale={cloudScale[index]*scale*900/size.height} opacity={cloudOpacity[index]}/>)}
     </g>
-    {jungleSky ? <JungleTerrain scene={scene} stretch={stretch} /> : <>
+    {jungleSky ? <JungleTerrain scene={scene} stretch={stretch} /> : arcticSky ? <ArcticTerrain scene={scene} stretch={stretch} landmark={landmark} size={size}/> : <>
     <path data-name="Distant hills" d="M0 403 Q180 269 370 376 T750 378 T1120 349 T1440 366 V900H0Z" fill={palette[2]} />
     <path data-name="Near hills" d="M0 482 Q220 332 474 463 Q699 521 923 417 T1440 481 V900H0Z" fill={palette[3]} />
     <g opacity=".6">{[0, 80, 148, 1270, 1340, 1440].map((position, index) => <Tree key={position} stretch={stretch} x={position} y={465 + index % 2 * 35} size={0.55 + index % 3 * 0.1} color={night ? '#3e5960' : '#6c9b7a'} />)}</g>
@@ -175,7 +179,7 @@ export function LandscapeArt({ scene, phase, worldSize, genre='folk', genreTrans
     </>}
 
   </svg>
-    {scene !== 'late-night' && <svg className="landscape-art landscape-foreground" viewBox="0 0 1440 900" preserveAspectRatio="none" role="presentation" aria-hidden="true">
+    {scene !== 'late-night' && !arcticSky && <svg className="landscape-art landscape-foreground" viewBox="0 0 1440 900" preserveAspectRatio="none" role="presentation" aria-hidden="true">
       {jungleSky ? <>
         <JungleTree {...treeProps(metrics.leftTree)} scene={scene} />
         <JungleTree {...treeProps(metrics.rightTree)} scene={scene} />

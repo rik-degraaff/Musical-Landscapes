@@ -1,5 +1,15 @@
 # Release validation
 
+## Arctic and Classical music — 2026-12-22
+
+The third environment adds seven scenes, 28 Arctic interactables, locally generated and calibrated scenery sounds, Classical motifs and style settings, temporary winter clothing and direct bicycle rides between all three destinations.
+
+- Windows Node 24.14.0 passed 209 focused test cases across the composition and practice matrix, audio ownership, scenery sound calibration, environment data and geometry, visitor selection, caregiver guides and edition access.
+- Visual review inspected 378 settled Arctic configurations across nine landscape sizes, the regular objects and both visitor tiers, with and without an open piano panel. Every scenery target remained reachable and inside its world. Some instrument-art bounds overlap scenery at the 360 × 240 minimum with the panel open. All 28 scenery reactions started and returned to rest, and all 25 winter outfit combinations retained their selected avatar options. The final minimum-size map correction cleared the rider's face and kept all three destination labels reachable.
+- All 22 development travel and composition tests passed on desktop and compact-touch Chromium. Two additional focused minimum-map tests passed after the final narrow-layout refinement. Both the default and production-test builds passed on the final tree, with 316 precache entries totaling 28,060.59 KiB and the existing Vite chunk-size warning.
+- Four focused production checks passed across desktop and compact-touch Chromium, covering offline installation and every recording's hash/decoding, Arctic travel after offline reload, and update deferral during play. Four compact mock edition checks passed, including the absence of Arctic audio requests in the trial and Arctic access after a verified grant. These runs preceded the final narrow-map CSS adjustment, which affects neither production test viewport.
+- The full release gate, physical-device listening and touch, Safari/iPad, live hosting, and multi-tab or cross-release compatibility were not tested. Review images are in the ignored `test-results/arctic-review` directory.
+
 ## Jungle and bicycle travel — 2026-11-27
 
 The open-access build gives everyone the Farm and Jungle. Each environment has seven scenes. Bicycle travel switches environments at the destination morning and requests its default genre and key through the shared transport. The edition-enabled trial excludes the bicycle and Jungle.

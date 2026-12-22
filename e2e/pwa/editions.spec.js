@@ -30,6 +30,7 @@ test('trial saves an age, alternates morning and night, and offers three phrases
   await expect(page.getByRole('button',{name:/open travel map/i})).toHaveCount(0);
   expect(scenery.has('bikeBell')).toBe(false);
   expect(scenery.has('crocodile')).toBe(false);
+  expect(scenery.has('polarBear')).toBe(false);
   const landscape=page.getByRole('button',{name:'Change landscape'});
   await landscape.focus();await landscape.press('Enter');
   await expect(page.locator('.scene-night')).toBeVisible();
@@ -72,7 +73,7 @@ test('trial guides and parent entry explain the unlock without exposing purchase
   await page.getByRole('button',{name:'For parents',exact:true}).click();
   const parent=page.getByRole('dialog',{name:'FarmJam for parents'});
   await expect(parent.getByText('Unlimited free trial')).toBeVisible();
-  await expect(parent.getByText(/bicycle trips between the Farm and Jungle.*complete practice library.*child profiles/)).toBeVisible();
+  await expect(parent.getByText(/bicycle trips between the Farm, Jungle and Arctic.*complete practice library.*child profiles/)).toBeVisible();
   await expect(parent.getByRole('button',{name:'Continue to one-time checkout'})).toHaveCount(0);
   const gate=parent.getByRole('textbox',{name:/For a parent/});
   await gate.fill('1');
@@ -149,5 +150,13 @@ test('checkout return waits for the server grant and keeps existing child profil
   await expect(page.getByRole('radio',{name:'Select River'})).toBeChecked();
   await expect(dialog).toHaveCount(0);
   await page.getByRole('button',{name:'Tap to play',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Open travel map with the bicycle'})).toBeVisible({timeout:30000});
+  const bicycle=page.getByRole('button',{name:'Open travel map with the bicycle'});
+  await expect(bicycle).toBeVisible({timeout:30000});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await bicycle.press('Enter');
+  const map=page.getByRole('dialog',{name:'Travel map'});
+  await expect(map).toHaveAttribute('data-phase','ready');
+  await map.getByRole('button',{name:'Arctic',exact:true}).press('Enter');
+  await expect(page.locator('.scene-arctic-morning')).toBeVisible();
+  await expect(map).toHaveCount(0);
 });

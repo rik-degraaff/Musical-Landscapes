@@ -1,0 +1,26 @@
+.arctic-aurora-ribbon {
+  transform-origin: 50% 30%;
+  animation: arctic-aurora-drift 18s ease-in-out infinite alternate;
+}
+.arctic-aurora-reflection {
+  animation: arctic-reflection-shimmer 10s ease-in-out infinite alternate;
+}
+.arctic-snowflake {
+  animation: arctic-flurry 13s linear infinite;
+}
+@keyframes arctic-aurora-drift {
+  from { transform: translateX(-12px) scaleY(.92); }
+  to { transform: translateX(12px) scaleY(1.08); }
+}
+@keyframes arctic-reflection-shimmer {
+  from { opacity: .65; }
+  to { opacity: 1; }
+}
+@keyframes arctic-flurry {
+  from { transform: translate(0,-18px); opacity: 0; }
+  15%, 75% { opacity: .9; }
+  to { transform: translate(45px,90px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arctic-aurora-ribbon, .arctic-aurora-reflection, .arctic-snowflake { animation: none; }
+}

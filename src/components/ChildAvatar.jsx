@@ -2,12 +2,29 @@ import React from 'react';
 import {ART} from '../data/artStyle';
 import {AGE_SIZES,normalizeAvatar} from '../utils/children';
 
-export function ChildAvatar({avatar,age='5to7',className='',...props}) {
+function WinterClothing({look}) {
+  return <g data-avatar-attire="winter">
+    <path d="M45 116H85L83 151H70L65 131L60 151H47Z" fill={look.bottomPrimary}/>
+    <path d="M48 144H60M70 144H82" stroke={look.bottomSecondary} strokeWidth="4"/>
+    <path d="M48 143h13l-1 11q4 0 4 6H43q-3-5 5-9ZM69 143h13l1 8q9 5 5 9H66q-3-6 4-6Z" fill={look.bottomSecondary}/>
+    <path d="M43 157H62M68 157H88" fill="none" stroke={ART.cream} strokeWidth="3"/>
+    <path d="M54 82Q65 89 76 82L87 87Q102 98 105 123L92 128L81 105L87 130Q65 136 43 130L49 105L38 128L25 123Q29 99 43 87Z" fill={look.topPrimary}/>
+    <path d="M37 102l11 5m45-5-11 5M48 112Q65 116 82 112M46 124Q65 128 84 124" fill="none" stroke={look.topSecondary} strokeWidth="2.5"/>
+    <path d="M65 92V130" stroke={ART.ink} strokeWidth="1.5"/>
+    <path d="M51 115h7m14 0h7" stroke={look.topSecondary} strokeWidth="3"/>
+    <path d="M26 120q-7 3-5 11 2 6 8 5 7-1 9-11l-5-4ZM104 120q7 3 5 11-2 6-8 5-7-1-9-11l5-4Z" fill={look.topSecondary}/>
+    <path d="M54 80Q65 86 76 80L79 92Q65 99 51 92Z" fill={look.topSecondary}/>
+    <path d="M70 93L77 113L86 109L78 91Z" fill={look.topSecondary}/>
+    <path d="M74 104l8-3m-5 9 8-3" stroke={ART.cream} strokeWidth="2"/>
+  </g>;
+}
+
+export function ChildAvatar({avatar,age='5to7',className='',winter=false,...props}) {
   const look=normalizeAvatar(avatar);
   const bodySize=AGE_SIZES[age]??AGE_SIZES['5to7'];
   const outline=ART.ink;
   const attributes=Object.fromEntries(Object.entries(look).map(([key,value])=>[`data-avatar-${key.replace(/[A-Z]/g,letter=>`-${letter.toLowerCase()}`)}`,value]));
-  return <svg viewBox="0 0 130 170" xmlns="http://www.w3.org/2000/svg" className={`child-avatar ${className}`} strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Child avatar" data-age={age} {...attributes} {...props}>
+  return <svg viewBox="0 0 130 170" xmlns="http://www.w3.org/2000/svg" className={`child-avatar ${className}`} strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Child avatar" data-age={age} data-avatar-winter={winter?true:undefined} {...attributes} {...props}>
     <ellipse data-avatar-region="shadow" cx="65" cy={79+83*bodySize} rx={25*bodySize} ry="4" fill={ART.ink} opacity=".12"/>
     <g data-avatar-part="hair-back" data-avatar-style={look.hair}>
     {look.hair==='ponytail'&&<path d="M88 29C118 20 123 58 101 78L93 68C105 55 105 42 90 42Z" fill={look.hairColor} stroke={outline} strokeWidth="2"/>}
@@ -23,6 +40,7 @@ export function ChildAvatar({avatar,age='5to7',className='',...props}) {
     </g>
     <g data-avatar-region="body" transform={`translate(65 78) scale(${bodySize}) translate(-65 -78)`} stroke={outline} strokeWidth="2" strokeLinejoin="round">
       <path d="M57 71V85Q65 94 73 85V71" fill={look.skin}/>
+      {winter?<WinterClothing look={look}/>:<>
       <path d="M44 90Q31 97 27 123Q26 132 32 132Q37 132 38 125L48 105M86 90Q99 97 103 123Q104 132 98 132Q93 132 92 125L82 105" fill={look.skin}/>
       <path d="M47 120L48 151Q53 156 59 151L61 125M69 125L71 151Q77 156 82 151L83 120" fill={look.skin}/>
       <g data-avatar-part="bottom" data-avatar-style={look.bottom}>
@@ -68,6 +86,7 @@ export function ChildAvatar({avatar,age='5to7',className='',...props}) {
       <path d="M47 150Q53 154 59 150L60 159H43Q40 154 47 150ZM71 150Q77 154 83 150Q90 154 87 159H70Z" fill={ART.paper}/>
       <path d="M44 157H59M71 157H86" stroke={look.bottomSecondary} strokeWidth="3"/>
       <path d="M47 150Q53 154 59 150L60 159H43Q40 154 47 150ZM71 150Q77 154 83 150Q90 154 87 159H70Z" fill="none"/>
+      </>}
     </g>
     <g data-avatar-region="head" stroke={outline} strokeWidth="2" strokeLinejoin="round">
       <ellipse cx="35" cy="52" rx="6" ry="9" fill={look.skin}/><ellipse cx="95" cy="52" rx="6" ry="9" fill={look.skin}/>

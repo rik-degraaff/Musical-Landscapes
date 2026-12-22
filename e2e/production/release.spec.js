@@ -181,6 +181,15 @@ async function verifyOfflineSession(page, context, testInfo, { decodeRecordings 
       await expect(page.locator('.scene-jungle-clearing')).toBeVisible();
       await page.getByRole('button',{name:'Change landscape'}).press('Enter');
       await expect(page.locator('.scene-jungle-river')).toBeVisible();
+      for(let index=0;index<6;index++)await page.getByRole('button',{name:'Change landscape'}).press('Enter');
+      await page.getByRole('button',{name:'Open travel map with the bicycle'}).press('Enter');
+      await expect(map).toHaveAttribute('data-phase','ready');
+      await map.getByRole('button',{name:'Arctic',exact:true}).click();
+      await expect(map).toHaveCount(0);
+      await expect(page.locator('.scene-arctic-morning')).toBeVisible();
+      await expect(page.locator('#young-musician .child-avatar')).toHaveAttribute('data-avatar-winter','true');
+      await page.getByRole('button',{name:'Change landscape'}).press('Enter');
+      await expect(page.locator('.scene-arctic-coast')).toBeVisible();
     }
     await page.getByRole('button', { name: 'Open settings', exact: true }).dblclick();
     await expect(page.getByRole('dialog', { name: 'Settings', exact: true })).toBeVisible();

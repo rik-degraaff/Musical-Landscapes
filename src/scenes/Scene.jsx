@@ -15,7 +15,7 @@ import { WATER_DROP_TIMES, WATER_DROP_FALL, WATER_DURATION } from '../audio/scen
 import {SCENE_ROOTS} from '../utils/dayCycle';
 import {sceneObjectPair,visitorRoll} from '../utils/sceneVisitors';
 import {sceneObjectStyle, OBJECT_PLACEMENT} from '../utils/sceneComposition';
-import {JUNGLE_SCENES} from '../data/environments';
+import {JUNGLE_SCENES,ARCTIC_SCENES} from '../data/environments';
 
 export const SCENES = [
   { id:'farm', name:'Sunny Farm', root:SCENE_ROOTS.farm, component:FarmScene },
@@ -25,7 +25,7 @@ export const SCENES = [
   { id:'night', name:'Sleepy Night', root:SCENE_ROOTS.night, component:NightScene },
   { id:'late-night', name:'Moonlit Meadow', root:SCENE_ROOTS.lateNight, component:LateNightScene },
   { id:'dawn', name:'First Light', root:SCENE_ROOTS.dawn, component:DawnScene },
-  ...Object.entries(JUNGLE_SCENES).map(([id,{name,root,residents}])=>({
+  ...Object.entries({...JUNGLE_SCENES,...ARCTIC_SCENES}).map(([id,{name,root,residents}])=>({
     id, name, root, component:({audio})=><SceneObjects scene={id} audio={audio} objects={residents}/>,
   })),
 ];

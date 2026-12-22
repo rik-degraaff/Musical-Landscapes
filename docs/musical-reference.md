@@ -6,15 +6,17 @@ The trial plays Folk in Morning (Sunny Farm) and Early Night (Sleepy Night) with
 
 ## Musical system
 
-Landscape playback selects whole authored four- or eight-bar chord progressions through weighted Markov transitions. Folk, Jazz, Rock and Samba share the motifs in `src/data/compositionPhrases.js`. Each style adds its own phrases, family maps, weights, and movement shapes. Random draws select progression and motif states. Deterministic voice leading renders chord-relative contours within playable ranges and canonical string voicings.
+Landscape playback selects whole authored four- or eight-bar chord progressions through weighted Markov transitions. Folk, Jazz, Rock, Samba and Classical share the motifs in `src/data/compositionPhrases.js`. Each style adds its own phrases, family maps, weights, and movement shapes. Random draws select progression and motif states. Deterministic voice leading renders chord-relative contours within playable ranges and canonical string voicings.
 
-Tap one of the sky clouds to change the music weather. Farm clouds cycle Folk → Jazz → Rock → Folk. Jungle clouds cycle Samba → Folk → Jazz → Rock → Samba. Sparse pale clouds indicate Folk, denser blue-gray clouds indicate Jazz, warm peach clouds indicate Rock and mint-green clouds indicate Samba. Style changes begin at the next downbeat and blend their movement, harmony, motif, rhythm, ensemble coordination, and voicing constraints over eight bars. Each movement selects a shape-dependent set of ideas and schedules them in long, overlapping phases. The next movement is planned before the handoff so tension, idea weights, and melodic anchors crossfade. Movement-level similarity biases melody parts toward a shared contour or anchor, while the accompaniment pair can rotate slowly at movement boundaries. Small deterministic noise and bounded chord-tone and register variations add motion within playable harmony. Style and movement data define the progressions, shapes, motifs and numerical rules used by the shared bar renderer.
+Tap one of the sky clouds to change the music weather. Farm clouds cycle Folk → Jazz → Rock → Folk. Jungle clouds cycle Samba → Folk → Jazz → Rock → Samba. Arctic clouds cycle Classical → Folk → Jazz → Rock → Classical. Sparse pale clouds indicate Folk, denser blue-gray clouds indicate Jazz, warm peach clouds indicate Rock, mint-green clouds indicate Samba and pale violet clouds indicate Classical. Style changes begin at the next downbeat and blend their movement, harmony, motif, rhythm, ensemble coordination, and voicing constraints over eight bars. Each movement selects a shape-dependent set of ideas and schedules them in long, overlapping phases. The next movement is planned before the handoff so tension, idea weights, and melodic anchors crossfade. Movement-level similarity biases melody parts toward a shared contour or anchor, while the accompaniment pair can rotate slowly at movement boundaries. Small deterministic noise and bounded chord-tone and register variations add motion within playable harmony. Style and movement data define the progressions, shapes, motifs and numerical rules used by the shared bar renderer.
 
 At most two active instruments from piano, guitar, ukulele, accordion and harp supply chordal accompaniment; other pitched parts play melodies and drums supply percussion. The pair stays stable within a movement, then may rotate gradually at the planned handoff. Equipping alone does not displace active accompaniment. Only the equipped instrument's saved tier restricts its motif pool and controls; unequipped parts use Advanced. The shared progression is filtered to remain playable for the planned parts, so equipped tier restrictions can also limit its harmony. These are structural constraints, not measured musical-quality scores.
 
 Changing the landscape changes both the tonic and mode: Morning (Sunny Farm) **A major**, Midday (Little Garden) **E major**, Afternoon (Pond Meadow) **A major**, Dusk **C-sharp minor**, Early Night **A minor**, Late Night **F minor**, Pre-Dawn (First Light) **D-flat major**, then back to Morning and Midday. Minor scenes use natural-minor harmony and diatonic minor chord libraries, not major phrases with a different root label. D-flat major and F minor use flat chord labels; internal sampler pitches retain sharp enharmonic spellings. Generated notes fit the instruments' playable banks; authored practice phrases retain octave folding for marimba and pan flute. Percussion labels remain unchanged.
 
-The Jungle has its own seven-scene progression. Morning Clearing begins in **D major**, followed by River Bend in **G major**, Waterfall in **F major**, Canopy Sunset in **E minor**, Night Pool in **B minor**, Moonlit Stream in **D minor**, and Misty Dawn in **B-flat major**. D minor and B-flat major use flat chord labels and sharp enharmonic sampler spellings. A bicycle trip asks the shared transport for the destination's morning key and default genre on arrival. The Farm opens in Folk and the Jungle opens in Samba.
+The Jungle has its own seven-scene progression. Morning Clearing begins in **D major**, followed by River Bend in **G major**, Waterfall in **F major**, Canopy Sunset in **E minor**, Night Pool in **B minor**, Moonlit Stream in **D minor**, and Misty Dawn in **B-flat major**. D minor and B-flat major use flat chord labels and sharp enharmonic sampler spellings. A bicycle trip asks the shared transport for the destination's morning key and default genre on arrival. The Farm opens in Folk, the Jungle in Samba, and the Arctic in Classical.
+
+The Arctic begins in **G major** (Snowy Morning), then **D major** (Frozen Coast), **C major** (Winter Valley), **E minor** (Frozen Waterfall), **B minor** (Twilight Hollow), **A minor** (Aurora Bay), and **F major** (Glacier Dawn). It follows the same shared transport and returns to its morning scene.
 
 ## Instrument sounds
 
@@ -24,13 +26,15 @@ Rock uses the existing acoustic samples with straight eighths, a kick/snare back
 
 Samba layers a two-beat low-drum pulse, light shaker and hat syncopation, short offbeat chord voicings, and melodic calls and answers. Its written motifs have three complexity tiers. The style uses distinct diatonic progressions and gently shortened acoustic articulation through the same tone path as the other genres.
 
+Classical uses lyrical melodic arches, broken triads and Alberti-style patterns, gentle four-beat percussion, and nine tiered authored motifs. Its andante and rondo movement shapes use three diatonic progressions. The style favors longer gates and softer accents with bounded harp and piano gain trims. Written motifs also enter the phrase selector and the practice library.
+
 Jazz adds `brassCall` (Simple and above) and `brassRiff` (Standard and above): authored repeated chord tones, modest alternating accents, short gaps and a resolving answer. Trumpet is more likely to select them than the softer winds. Repeated contours retain their exact pitch through deterministic voicing; they do not gain random chromatic dissonance. Jazz eighth-note offbeats are delayed by .16 beats. Folk retains its straight pulse, open strums and lyrical phrases.
 
 Style data supplies per-instrument tone cutoff, note gate and accent depth. A gentle high-frequency shelf attenuates by up to 4 dB above its cutoff; it never boosts frequencies. Jazz gives trumpet a gently brighter edge and shorter articulation, with rounder piano/string comping and slightly more defined marimba/wind phrases. Folk stays close to the original open acoustic sound, with a softer trumpet. No distortion or resonance boost is added; authored velocities remain capped at .72. These are gentle phrasing/colour choices for young children, not harsh brass effects.
 
 The movement planner derives a stable per-instrument colour from its seed: cutoff varies by at most 3.5%, gate/accent by at most 2.5%, well below the genre differences. Colours crossfade at movement handoffs, and style settings interpolate throughout the existing eight-bar genre transition. `plan.movement.performance` exposes the applied settings; each event carries its gate so playback, autoplay cues and composition-derived practice durations agree. Tone filters affect both manual and sampled voices, while manual hold/release ownership stays unchanged. Bar-time automation ramps for 120 ms, is replaced on lookahead replans, and is canceled with pending playback. Drums retain their dry sampled signal path.
 
-Recorded notes retain their measured loudness correction and peak headroom. Default session levels balance representative rendered parts, with percussion slightly ahead. The Sound tab’s **Restore defaults** resets every instrument and scenery slider immediately, preserving active parts and child preferences. Genre data adds a separate bounded gain trim (−2 to +1.5 dB), shared by manual and automatic pitched voices: Folk gently favors accordion/harp, Jazz piano/trumpet, and Rock guitar/ukulele. These trims blend at existing genre transitions, do not vary randomly with movements, and never alter user slider values or lift muted instruments.
+Recorded notes retain their measured loudness correction and peak headroom. Default session levels balance representative rendered parts, with percussion slightly ahead. The Sound tab’s **Restore defaults** resets every instrument and scenery slider immediately, preserving active parts and child preferences. Genre data adds a separate bounded gain trim (−2 to +1.5 dB), shared by manual and automatic pitched voices: Folk gently favors accordion/harp, Jazz piano/trumpet, and Rock guitar/ukulele, and Classical harp/piano. These trims blend at existing genre transitions, do not vary randomly with movements, and never alter user slider values or lift muted instruments.
 
 All ten instruments play recorded samples through Tone.js Sampler:
 
@@ -103,8 +107,15 @@ Each scene entry makes one random roll. Exactly **25%** selects the first visito
 | Jungle Night Pool | Fruit bat | Firefly |
 | Jungle Moonlit Stream | Leopard | Snake |
 | Jungle Misty Dawn | Hummingbird | Peacock |
+| Arctic Snowy Morning | Arctic hare | Husky |
+| Arctic Frozen Coast | Puffin | Snow goose |
+| Arctic Winter Valley | Musk ox | Moose |
+| Arctic Frozen Waterfall | Wolf | Snowballs |
+| Arctic Twilight Hollow | Raven | Windsock |
+| Arctic Aurora Bay | Beluga whale | Iceberg |
+| Arctic Glacier Dawn | Seagull | Snow shelter |
 
-Visitors have matching illustrations, tap animations and sound effects. Sheep, horse, duck, fox, dove and the bicycle bell use **CC0 1.0 recordings**. Jungle interactables use original illustrative foley, including wood and water sounds from the waterwheel, a swinging vine and bamboo chimes. The bell rings when the map opens and when the rider departs, through the same **Scenery sounds** volume control as the animals. Recording sources, licenses and processing details are in [Scenery Attribution](../public/audio/scenery/ATTRIBUTION.md).
+Visitors have matching illustrations, tap animations and sound effects. Sheep, horse, duck, fox, dove and the bicycle bell use **CC0 1.0 recordings**. Jungle interactables use original illustrative foley, including wood and water sounds from the waterwheel, a swinging vine and bamboo chimes. Arctic animals, snow, ice and vehicles use distinct original foley, including gentle crystalline icicle and chime strikes. The bell rings when the map opens and when the rider departs, through the same **Scenery sounds** volume control as the animals. Recording sources, licenses and processing details are in [Scenery Attribution](../public/audio/scenery/ATTRIBUTION.md).
 
 ## Manual Performance
 
@@ -146,7 +157,7 @@ Guided and full views share the same instrument note ownership. Stop, help, inst
 6. **Moonlit Meadow** — a distinct late-night willow grove, silver stream and moonflowers, with a fluttering bat and rustling hedgehog
 7. **First Light** — pale, cold pre-dawn light over blue-grey misty fields, a recorded rooster crow and swaying wind chimes
 
-The sun or moon advances to the next scene in the current environment. The morning bicycle opens travel to the other environment.
+The sun or moon advances to the next scene in the current environment. The morning bicycle opens travel to either of the other environments.
 
 | Jungle scene | Regular objects |
 | --- | --- |
@@ -157,6 +168,16 @@ The sun or moon advances to the next scene in the current environment. The morni
 | Night Pool | Owl and tiger |
 | Moonlit Stream | Chameleon and bamboo wind chimes |
 | Misty Dawn | Cockatoo and orangutan |
+
+| Arctic scene | Regular objects |
+| --- | --- |
+| Snowy Morning | Polar bear and sled |
+| Frozen Coast | Seal and walrus |
+| Winter Valley | Reindeer and snowman |
+| Frozen Waterfall | Arctic fox and icicles |
+| Twilight Hollow | Snowy owl and lantern |
+| Aurora Bay | Narwhal and ice chimes |
+| Glacier Dawn | Orca and snowmobile |
 
 In Evening Meadow, tapping the cricket makes it hop and rub its wings to a real CC0 cricket recording. The farm cow also plays a real CC0 moo recording. Source credits and reproducible processing commands are in [the scenery attribution file](../public/audio/scenery/ATTRIBUTION.md). The airplane triggers a short banking flyby, spinning propeller and a soft tapered engine sound. Late-night bat wings and hedgehog footsteps have distinct original foley rendered to local WAVs. All effects use offline loudness analysis and the shared scenery mixer; reduced-motion preferences apply to their visual reactions.
 

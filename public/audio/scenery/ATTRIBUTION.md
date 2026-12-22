@@ -55,6 +55,14 @@ npm run scenery:download -- --sounds=bikeBell
 npm run audio:analyze -- --preserve-existing --sounds=macaw,elephant,toucan,morpho,riverTurtle,hippo,crocodile,capybara,sloth,monkey,treeFrog,dragonfly,firefly,iguana,hummingbird,waterwheel,vineSwing,gorilla,jungleOwl,tiger,fruitBat,chameleon,bambooChimes,leopard,snake,cockatoo,orangutan,peacock,bikeBell
 ```
 
+## Arctic
+
+The Arctic scenery sounds are original procedural foley from `src/audio/arcticSounds.js`. Animal calls use gentle filtered tones and breath, while snow, ice, water and winter equipment use distinct rustles, splashes and resonant strikes.
+
+```sh
+npm run audio:analyze -- --preserve-existing --sounds=polarBear,sled,arcticHare,husky,seal,walrus,puffin,snowGoose,reindeer,snowman,muskOx,moose,arcticFox,icicles,arcticWolf,snowballs,snowyOwl,lantern,raven,windsock,narwhal,iceChimes,beluga,iceberg,orca,snowmobile,seagull,snowShelter
+```
+
 ## Reproduction
 
 Source licenses were verified on the linked Freesound pages on 2026-10-10. CC0 permits redistribution and modification, including commercial use. Anonymous HQ preview downloads follow the existing water/rooster convention; no account or API key is needed. Exact download URLs and processing parameters are in `FIELD_RECORDINGS` in `src/audio/sceneSounds.js`.

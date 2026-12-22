@@ -4,7 +4,7 @@ function envelope(elapsed, duration, attack, release, damping) {
   return Math.min(1, elapsed / attack, (duration - elapsed) / release) * Math.exp(-damping * elapsed);
 }
 
-function call(start, duration, frequency, {
+export function call(start, duration, frequency, {
   glide = 0, vibrato = 0, flutter = 0, reed = 0.2, breath = 0.1, strength = 1, attack = 0.035,
 } = {}) {
   return (time, low, air) => {
@@ -17,7 +17,7 @@ function call(start, duration, frequency, {
   };
 }
 
-function rustle(start, duration, {weight = 0.35, flutter = 0, strength = 1, attack = 0.016, damping = 6} = {}) {
+export function rustle(start, duration, {weight = 0.35, flutter = 0, strength = 1, attack = 0.016, damping = 6} = {}) {
   return (time, low, air) => {
     const elapsed = time - start;
     if (elapsed < 0 || elapsed >= duration) return 0;
@@ -26,7 +26,7 @@ function rustle(start, duration, {weight = 0.35, flutter = 0, strength = 1, atta
   };
 }
 
-function splash(start, duration, frequency, strength = 1) {
+export function splash(start, duration, frequency, strength = 1) {
   return (time, low, air) => {
     const elapsed = time - start;
     if (elapsed < 0 || elapsed >= duration) return 0;
@@ -35,7 +35,7 @@ function splash(start, duration, frequency, strength = 1) {
   };
 }
 
-function strike(start, duration, frequency, partials, strength = 1) {
+export function strike(start, duration, frequency, partials, strength = 1) {
   return (time, low, air) => {
     const elapsed = time - start;
     if (elapsed < 0 || elapsed >= duration) return 0;
@@ -256,7 +256,11 @@ export const JUNGLE_SOUNDS = Object.keys(foley);
 export function createJungleSample(type, sampleRate = 44100) {
   const specification = foley[type];
   if (!Object.hasOwn(foley, type)) throw new Error(`Unknown Jungle foley: ${type}`);
-  if (!Number.isFinite(sampleRate) || sampleRate < 8000) throw new Error('Invalid Jungle sample rate');
+  return renderFoley(type, specification, sampleRate);
+}
+
+export function renderFoley(type, specification, sampleRate) {
+  if (!Number.isFinite(sampleRate) || sampleRate < 8000) throw new Error('Invalid scenery sample rate');
   const {duration, sounds} = specification;
   const samples = new Float32Array(Math.ceil(sampleRate * duration));
   let seed = [...type].reduce((hash, character) => Math.imul(hash, 31) + character.charCodeAt(0), 2166136261) >>> 0;

@@ -158,3 +158,128 @@ test('reduced-motion travel keeps the band and instrument and cycles every Jungl
     .toEqual({genre:'samba',active:true,equipped:'piano'});
   expect(errors).toEqual([]);
 });
+
+test('the Arctic supports all direct routes, winter clothing, weather and seven playable scenes',async({page},testInfo)=>{
+  const errors=await start(page);
+  const bicycle=page.getByRole('button',{name:bicycleName});
+  const map=page.getByRole('dialog',{name:'Travel map'});
+  const rider=map.locator('.travel-map-rider');
+  const avatar=page.locator('#young-musician .child-avatar');
+  const original=await avatar.getAttribute('data-avatar-top-primary');
+  const originalProfile=await page.evaluate(()=>JSON.parse(localStorage.getItem('farmjam-children-v1')).children[0].avatar??null);
+  const activate=locator=>testInfo.project.use.hasTouch?locator.tap():locator.click();
+  await page.locator('#instrument-drums').click();
+  await page.locator('#instrument-piano').press('e');
+  await page.evaluate(()=>{window.travelTestEngine.setTempo(150);window.__testVisitorRoll=.9;});
+
+  async function ride(from,to,road,arrival,root,genre) {
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    await activate(bicycle);
+    await expect(map).toHaveAttribute('data-phase','ready');
+    await expect(map.getByRole('button',{name:from,exact:true})).toHaveAttribute('aria-current','location');
+    const startPoint=await rider.evaluate(element=>parseFloat(element.style.left));
+    const destination=map.getByRole('button',{name:to,exact:true});
+    await activate(destination);
+    await expect(map).toHaveAttribute('data-phase','riding');
+    await expect.poll(()=>rider.evaluate((element,point)=>Math.abs(parseFloat(element.style.left)-point),startPoint)).toBeGreaterThan(1);
+    const distance=await map.evaluate((dialog,route)=>{
+      const road=dialog.querySelector(`.travel-map-fold:nth-child(2) [data-map-route="${route}"]`);
+      const cyclist=dialog.querySelector('.travel-map-rider');
+      const x=parseFloat(cyclist.style.left)*9,y=parseFloat(cyclist.style.top)*4;
+      const length=road.getTotalLength();
+      let minimum=Infinity;
+      for(let s=0;s<=length;s+=2){
+        const point=road.getPointAtLength(s);
+        minimum=Math.min(minimum,Math.hypot(point.x-x,point.y-y));
+      }
+      return minimum;
+    },road);
+    expect(distance).toBeLessThan(2);
+    await expect(map).toHaveCount(0);
+    await expect(page.locator(`.scene-${arrival}`)).toBeVisible();
+    await expect(bicycle).toBeFocused();
+    await expect.poll(()=>page.evaluate(()=>[window.travelTestEngine.root,window.travelTestEngine.genre])).toEqual([root,genre]);
+    await expect(avatar).toHaveAttribute('data-avatar-top-primary',original);
+    if(to==='Arctic')await expect(avatar).toHaveAttribute('data-avatar-winter','true');
+    else await expect(avatar).not.toHaveAttribute('data-avatar-winter','true');
+  }
+
+  await ride('Farm','Arctic','farm-arctic','arctic-morning','G','classical');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const weather=page.getByRole('button',{name:'Change music weather'});
+  await waitForInstrumentSettling(page);
+  for(const genre of ['folk','jazz','rock','classical']){
+    if(genre==='folk')await activate(weather.locator('.cloud-1 path'));
+    else await weather.press('Enter');
+    await expect.poll(()=>page.evaluate(()=>window.travelTestEngine.genre)).toBe(genre);
+  }
+  const scenes=[
+    ['morning','G','polarBear','sled'],
+    ['coast','D','seal','walrus'],
+    ['valley','C','reindeer','snowman'],
+    ['waterfall','Em','arcticFox','icicles'],
+    ['twilight','Bm','snowyOwl','lantern'],
+    ['aurora','Am','narwhal','iceChimes'],
+    ['dawn','F','orca','snowmobile'],
+  ];
+  for(const [index,[id,root,...sounds]] of scenes.entries()){
+    const scene=page.locator(`.scene-arctic-${id}`);
+    await expect(scene).toBeVisible();
+    await expect.poll(()=>page.evaluate(()=>window.travelTestEngine.playbackRoot)).toBe(root);
+    await expect(bicycle).toHaveCount(index===0?1:0);
+    await waitForInstrumentSettling(page);
+    await expect.poll(()=>scene.locator('.cloud-1').evaluate(cloud=>{
+      const b=cloud.getBoundingClientRect();
+      return Boolean(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('.scenery-cloud'));
+    })).toBe(true);
+    for(const sound of sounds){
+      const object=scene.locator(`[data-sound="${sound}"]`);
+      await expect(object.locator('.object-art g').first()).toBeAttached();
+      await object.press('Enter');
+      await expect.poll(()=>page.evaluate(type=>window.travelTestEngine.sceneVoices[type],sound)).toBe(1);
+    }
+    if(id==='aurora'){
+      await expect(scene.locator('[data-name="Northern lights"]')).toBeVisible();
+      await page.screenshot({path:testInfo.outputPath('arctic-aurora-with-piano.png')});
+    }
+    await page.getByRole('button',{name:'Change landscape'}).press('Enter');
+  }
+  await ride('Arctic','Jungle','arctic-jungle','jungle-clearing','D','samba');
+  await ride('Jungle','Arctic','arctic-jungle','arctic-morning','G','classical');
+  await ride('Arctic','Farm','farm-arctic','farm','A','folk');
+  expect(await page.evaluate(()=>({active:window.travelTestEngine.active.drums,equipped:window.travelTestEngine.manualInstrument,transport:window.travelTestTone.Transport.state,bells:window.travelTestEngine.sceneVoices.bikeBell})))
+    .toEqual({active:true,equipped:'piano',transport:'started',bells:8});
+  expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('farmjam-children-v1')).children[0].avatar??null)).toEqual(originalProfile);
+  expect(errors).toEqual([]);
+});
+
+test('the minimum landscape map keeps every destination and the Arctic rider visible',async({page},testInfo)=>{
+  await page.setViewportSize({width:360,height:240});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const errors=await start(page);
+  const bicycle=page.getByRole('button',{name:bicycleName});
+  const map=page.getByRole('dialog',{name:'Travel map'});
+  await bicycle.press('Enter');
+  await expect(map).toHaveAttribute('data-phase','ready');
+  await map.getByRole('button',{name:'Arctic',exact:true}).press('Enter');
+  await expect(map).toHaveCount(0);
+  await expect(page.locator('.scene-arctic-morning')).toBeVisible();
+  await bicycle.press('Enter');
+  await expect(map).toHaveAttribute('data-phase','ready');
+  const label=map.getByRole('button',{name:'Arctic',exact:true}).locator('span');
+  const rider=await map.locator('.travel-map-rider').boundingBox();
+  const arcticLabel=await label.boundingBox();
+  expect(rider.y).toBeGreaterThanOrEqual(arcticLabel.y+arcticLabel.height-2);
+  for(const button of await map.locator('[data-place]').all()){
+    expect(await button.evaluate(element=>{
+      const b=element.querySelector('span').getBoundingClientRect();
+      return b.width>=44&&b.height>=44&&element.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+    })).toBe(true);
+  }
+  await page.screenshot({path:testInfo.outputPath('minimum-arctic-map.png')});
+  const jungle=map.getByRole('button',{name:'Jungle',exact:true});
+  if(testInfo.project.use.hasTouch)await jungle.tap();else await jungle.click();
+  await expect(map).toHaveCount(0);
+  await expect(page.locator('.scene-jungle-clearing')).toBeVisible();
+  expect(errors).toEqual([]);
+});
