@@ -1,3 +1,4 @@
+import {EventNotice} from './Events';
 import React from 'react';
 import { Play, LoaderCircle,Plus,Check,Pencil,Settings2 } from 'lucide-react';
 import {ChildAvatar} from './ChildAvatar';
@@ -11,6 +12,7 @@ import './caregiver.css';
 export function StartScreen({children=[],selectedId,loading,error,onStart,onSelect,onAdd,onEdit,saveError,onRetrySave,onSettings,unreadGuides=0,practiceReminder,onPracticeReminder,inert=false,trialPreferences,onMembership}) {
   if(trialPreferences)return <div className="start-overlay trial-menu" inert={inert}>
     <h1>Farm<span>Jam</span></h1>
+    <EventNotice trial={Boolean(trialPreferences)}/>
     <p className="trial-menu-note">{TRIAL_DESCRIPTION}</p>
     {!trialPreferences.age&&<TrialAge value={trialPreferences.age} onChange={age=>{trialPreferences.setAge(age);requestAnimationFrame(()=>document.getElementById('trial-play')?.focus());}}/>}
     {error&&<p className="trial-menu-note" role="alert">{error}</p>}
@@ -24,6 +26,7 @@ export function StartScreen({children=[],selectedId,loading,error,onStart,onSele
   return <div className={`start-overlay${practiceReminder?' has-practice-reminder':''}`} inert={inert}>
     {practiceReminder&&<div className="practice-menu-notice"><PracticeVisitTrigger child={practiceReminder} onOpen={onPracticeReminder}/></div>}
     <h1>Farm<span>Jam</span></h1>
+    <EventNotice trial={Boolean(trialPreferences)}/>
     <div className="child-menu" role="radiogroup" aria-label="Choose a child">{children.map(child=><div className="child-profile" key={child.id}><button className={`child-choice ${selectedId===child.id?'is-selected':''}`} role="radio" aria-checked={selectedId===child.id} aria-label={`Select ${child.name}`} disabled={loading} onClick={()=>onSelect(child.id)}><ChildAvatar avatar={child.avatar} age={child.age}/><span>{child.name}</span>{selectedId===child.id&&<Check className="child-selected" size={18}/>}</button><button className="child-edit" disabled={loading} aria-label={`Edit ${child.name}`} title={`Edit ${child.name}`} onClick={()=>onEdit(child.id)}><Pencil size={17}/></button></div>)}<button className="child-add" aria-label="Add child" title="Add child" disabled={loading} onClick={onAdd}><Plus size={32}/></button></div>
     {error && <p role="alert">{error}</p>}
     {!children.length&&<p className="start-empty">Choose <strong>Add child (+)</strong> to set up a musician and start playing.</p>}

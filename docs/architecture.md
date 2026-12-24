@@ -60,3 +60,9 @@ The local-only visual editor previews real application components and saves vali
 ## Instrument availability
 
 `src/utils/featureFlags.js` owns instrument availability. `FEATURE_FLAGS.flute` is currently false. Set it to true to restore the retained flute implementation. `INSTRUMENTS` remains the complete definition catalog for persistence and implementation tests; runtime UI, editor and audio entry points enumerate `AVAILABLE_INSTRUMENTS`. Saved disabled slots are replaced individually with an unused enabled default, preserving the other five slots and the hidden instrument’s saved options. Pan flute remains available.
+
+## Holiday coverage
+
+Every setting, including every future environment, must offer at least one extra tappable object for **each** holiday in [the event catalog](../src/data/events.js). Keep resident and visitor slots available. Add extra discoveries where the habitat fits. Include each placement in the main menu guide and extend the environment assertions in tests/events.test.js. Check simultaneous events, compact touch targets and open instrument panels.
+
+The offline calendar uses local dates with three days of padding at both ends. Renew the Holi and Diwali table before 2037 using the [Indian festival calendar](https://nomadnums.com/holidays/). Verify moving dates against regional calendars before release.

@@ -1,3 +1,4 @@
+import {EventObjects} from '../components/Events';
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { FarmScene } from './FarmScene';
 import { GardenScene } from './GardenScene';
@@ -78,7 +79,7 @@ export function Scene({ worldSize, sceneIndex, playing, audio, onRotate, onGenre
     function handleCelestialTap(event) {
       const sceneElement = sceneRef.current;
       const world = sceneElement?.parentElement;
-      if (!world?.contains(event.target) || event.target.closest?.('.mixer,.performance-panel,.top-bar,.scenery-cloud')) return;
+      if (!world?.contains(event.target) || event.target.closest?.('.mixer,.performance-panel,.top-bar,.scenery-cloud,.event-toy')) return;
       const previous = lastPointerAdvance.current;
       if (event.type === 'click' && previous && performance.now() - previous.time < 800 && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 2) {
         event.preventDefault();
@@ -116,6 +117,7 @@ export function Scene({ worldSize, sceneIndex, playing, audio, onRotate, onGenre
     <SceneLayoutContext.Provider value={worldSize?{...worldSize,scene:scene.id}:null}>
       <SceneComponent key={`${scene.id}-objects-${playing?'play':'menu'}`} audio={sceneAudio} />
       {showBike&&<InteractiveObject sound="bikeBell" label="Open travel map with the bicycle" audio={sceneAudio} onActivate={onOpenMap} controlRef={bikeRef}/>}
+      {playing&&<EventObjects scene={scene.id} audio={sceneAudio} size={worldSize}/>}
     </SceneLayoutContext.Provider>
     {onRotate&&<CelestialControl scene={scene.id} phase={phase} settled={settled} />}
   </div>;

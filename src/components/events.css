@@ -1,0 +1,15 @@
+.app-shell .start-overlay:has(.event-notice){justify-content:safe center;overflow-y:auto}
+.start-overlay:has(.event-notice)>*{flex-shrink:0}
+.event-notice{background:#fff6d7;color:#25354a;padding:6px 14px;border-radius:16px;font-weight:800;max-width:85vw}
+.event-notice a{color:#005d61;display:inline-block;padding:5px}
+.event-notice dialog{width:min(450px,90vw);max-height:85dvh;text-align:left;border:none;border-radius:20px;color:inherit;font-weight:600;overscroll-behavior:contain}
+.event-notice dialog::backdrop{background:#25354a99}
+.event-notice form{position:sticky;top:0;text-align:right}
+.event-notice button{font:inherit;padding:8px 16px;border:none;border-radius:18px;background:#255953;color:white}
+.event-toy{width:clamp(44px,min(9vw,16vh),96px);aspect-ratio:1;padding:0;border:2px solid #324945;border-radius:50%;background:#fff3c8;box-shadow:0 4px 0 #31494055;z-index:46;font-size:clamp(28px,min(6vw,10vh),62px);touch-action:manipulation;cursor:pointer}
+.event-toy span{display:block;line-height:1}
+.event-toy svg{display:block;width:90%;margin:auto}
+@media(prefers-reduced-motion:no-preference){
+  .event-toy .celebrate{animation:celebrate .6s ease-out}
+  @keyframes celebrate{from{transform:rotate(-180deg) scale(.55)}65%{transform:rotate(15deg) scale(1.25)}}
+}
