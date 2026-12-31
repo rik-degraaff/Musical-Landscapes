@@ -4,12 +4,13 @@ import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import ffmpeg from 'ffmpeg-static';
 import { SAMPLE_LIBRARY, DRUM_SAMPLES, sampleUrls } from '../src/audio/sampleLibrary.js';
+import { EVENT_SOUNDS, createEventSample } from '../src/audio/eventSounds.js';
 import { SCENE_SOUNDS, FIELD_RECORDINGS, createSceneSample, WATER_DROP_TIMES, WATER_DURATION } from '../src/audio/sceneSounds.js';
 
 const root = new URL('../', import.meta.url);
 const rate = 48000;
 const requested = process.argv.find(argument => argument.startsWith('--sounds='))?.slice(9).split(',');
-if (requested?.some(name => !SCENE_SOUNDS.includes(name))) throw new Error('Unknown scenery sound requested');
+if (requested?.some(name => ![...SCENE_SOUNDS, ...EVENT_SOUNDS].includes(name))) throw new Error('Unknown scenery sound requested');
 const shouldRender = type => !process.argv.includes('--instruments-only') && (!requested || requested.includes(type));
 const path = relative => fileURLToPath(new URL(relative, root));
 const run = args => {
@@ -64,10 +65,12 @@ for (const type of SCENE_SOUNDS) {
   wav(createSceneSample(type, rate), path(`public/audio/scenery/${type}.wav`));
 }
 
+for (const type of EVENT_SOUNDS) if (shouldRender(type)) wav(createEventSample(type, rate), path(`public/audio/scenery/${type}.wav`));
+
 const files = [
   ...Object.keys(SAMPLE_LIBRARY).flatMap(name => Object.values(sampleUrls(name)).map(file => ({ file: `instruments/${file}`, group: name, target: -20 }))),
   ...Object.values(DRUM_SAMPLES).map(sample => ({ file: `instruments/drums/${sample.file}`, group: 'drums', target: -20 })),
-  ...SCENE_SOUNDS.map(type => ({ file: `scenery/${type}.wav`, group: type, target: type === 'water' ? -26 : -23 })),
+  ...[...SCENE_SOUNDS, ...EVENT_SOUNDS].map(type => ({ file: `scenery/${type}.wav`, group: type, target: type === 'water' ? -26 : -23 })),
 ];
 const report = {};
 const previous = process.argv.includes('--preserve-existing') ? JSON.parse(readFileSync(path('src/audio/audioLevels.json'),'utf8')) : {};

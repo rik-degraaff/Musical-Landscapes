@@ -1,0 +1,195 @@
+.event-art { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 2px 1px #38534f18); }
+.event-art * { transform-box:view-box; }
+.event-art .ev-fly, .event-art .ev-twinkle { transform-box:fill-box; transform-origin:center; }
+
+/* Parts that only exist during a reaction. */
+.ev-fly, .ev-twinkle, .ev-rise, .ev-glow, .ev-flash, .ev-chase, .ev-ring, .ev-draw, .ev-spray, .ev-snow, .ev-jet, .ev-splat, .ev-ray, .ev-spinlines, .ev-swirl, .ev-light { opacity:0; }
+
+/* Quiet life at rest. */
+.ev-flicker { transform-box:fill-box !important; transform-origin:50% 100%; animation:evFlicker 1.1s ease-in-out infinite alternate; }
+.ev-hover { animation:evHover 3.4s ease-in-out infinite; }
+.is-on .ev-flicker-soft { animation:evSoft .7s ease-in-out infinite alternate; }
+
+.is-on .ev-light { animation:evLight .45s var(--d,0s) ease-out both; }
+.is-on .ev-blink { animation:evSoft .8s var(--d,0s) ease-in-out infinite alternate; }
+.is-on .ev-fly { animation:evFly var(--t,1.3s) var(--d,0s) linear both; }
+.is-on .ev-twinkle { animation:evTwinkle 1s var(--d,0s) ease-out both; }
+.is-on .ev-rise { animation:evRise var(--t,2.4s) var(--d,0s) ease-in-out both; }
+.is-on .ev-glow { animation:evGlow 3s var(--d,0s) ease-out both; }
+.is-on .ev-flash { animation:evFlash .34s var(--d,0s) ease-out both; }
+.is-on .ev-chase { animation:evFlash .88s var(--d,0s) ease-in-out 4 both; }
+.is-on .ev-ray { animation:evRay 1.6s var(--d,0s) ease-in-out 2 both; }
+.is-on .ev-ring { animation:evRing .6s var(--d,0s) ease-out both; }
+.ev-draw, .ev-spray { stroke-dasharray:100 200; stroke-dashoffset:100; }
+.is-on .ev-draw { animation:evDraw 1.7s var(--d,0s) ease-out both; }
+.is-on .ev-spray { animation:evSpray 1.35s var(--d,0s) ease-in-out both; }
+.is-on .ev-snow { animation:evSnow 1.5s var(--d,0s) ease-in both; }
+.is-on .ev-jet { animation:evJet 3.4s ease-out both; }
+.ev-stream { stroke-dasharray:4 9 7 12; }
+.is-on .ev-stream { animation:evStream .7s linear infinite; }
+.is-on .ev-swirl { animation:evSwirl 3s ease-out both; }
+.is-on .ev-splat { animation:evSplat 2.2s .3s ease-out both; }
+.is-on .ev-spinlines { animation:evFlash 1.55s ease-in-out both; }
+
+.is-on .ev-lid { animation:evLid 2.7s ease-in-out both; }
+.is-on .ev-flap { animation:evFlap 2.7s ease-in-out both; }
+.is-on .ev-swing { animation:evSwing 2.4s var(--d,0s) ease-out both; }
+.is-on .ev-jingle { animation:evJingle .18s var(--d,0s) ease-in-out 9 alternate; }
+.is-on .ev-shake { animation:evShake .16s ease-in-out 7 alternate; }
+.is-on .ev-kick { animation:evKick .5s ease-out; }
+.is-on .ev-bounce { animation:evBounce .9s ease-out; }
+.is-on .ev-pulse { animation:evPulse 1.1s ease-in-out 2; }
+.is-on .ev-seal { transform-origin:80px 98px; animation:evSeal 2.7s ease-in-out both; }
+.is-on .ev-whirl { animation:evWhirl 3.4s cubic-bezier(.25,.1,.4,1); }
+.is-on .ev-launched { animation:evRelaunch 3.6s linear both; }
+.is-on .ev-swoop { animation:evSwoop 1.9s ease-in-out; }
+.is-on .ev-boo { animation:evBoo 1.6s ease-in-out; }
+.is-on .ev-shadow-pulse { animation:evShadow 1.9s ease-in-out; }
+.ev-rise-stay { opacity:0; }
+.is-on .ev-rise-stay { animation:evPeek 2.4s ease-in-out both; }
+.is-on .ev-hathop { animation:evHat 2.4s ease-in-out; }
+.is-on .ev-ears { animation:evEars .28s .25s ease-in-out 6 alternate; }
+.is-on .ev-bunnyhop { animation:evBunnyHop 1.7s ease-in-out; }
+.ev-hatch { opacity:0; }
+.is-on .ev-hatch { animation:evHatch 3s ease-in-out both; }
+.is-on .ev-crack-top { animation:evCrackTop 3s ease-in-out; }
+.is-on .ev-crack-bottom { animation:evWobble .16s ease-in-out 5 alternate; }
+.is-on .ev-cracker { animation:evCracker 2.4s var(--d,0s) ease-out both; }
+.is-on .ev-drumskin { animation:evSkin .14s ease-in-out 12 alternate; }
+.is-on .ev-stick-l { animation:evStickL .28s ease-in-out 6; }
+.is-on .ev-stick-r { animation:evStickR .28s .14s ease-in-out 5; }
+.is-on .ev-turn { animation:evTurn 2.6s ease-out; }
+.is-on .ev-bloom { animation:evBloom 1.2s var(--d,0s) ease-out both; }
+.is-on .ev-turnabout { animation:evTurnabout 2.4s ease-in-out; }
+.is-on .ev-squish { animation:evSquish .6s var(--d,0s) ease-in-out; }
+.is-on .ev-coinflip { animation:evCoin 1s var(--d,0s) ease-in-out; }
+.is-on .ev-top { animation:evTop 2.1s ease-in-out; }
+.is-on .ev-letter { animation:evLetter 2.1s linear both; }
+.is-on .ev-plunge { animation:evPlunge 1.4s ease-in-out; }
+.is-on .ev-burstball { animation:evBall 2.6s ease-in-out both; }
+.is-on .ev-roll { animation:evRoll 2.6s ease-in-out; }
+.is-on .ev-wheelroll { animation:evWheelRoll 2.6s ease-in-out; }
+.is-on .ev-moonrise { animation:evMoonrise 2.8s ease-in-out both; }
+.is-on .ev-part-l { animation:evPartL 2.8s ease-in-out; }
+.is-on .ev-part-r { animation:evPartR 2.8s ease-in-out; }
+.is-on .ev-pound { animation:evPound .56s ease-in-out 4; }
+.is-on .ev-dough { animation:evDough .56s ease-in-out 4; }
+.is-on .ev-ripple { animation:evRipple 1.1s var(--d,0s) ease-in-out 2; }
+.is-on .ev-butterfly { animation:evButterfly 2.8s var(--d,0s) ease-in-out; }
+.is-on .ev-flutter { transform-origin:0 0; transform-box:border-box; animation:evFlutter .16s ease-in-out 18 alternate; }
+.is-on .ev-balloon { animation:evBalloon 2.6s ease-in-out; }
+
+@keyframes evFlicker { from { transform:scale(1,.94) rotate(-2deg); } to { transform:scale(.94,1.08) rotate(3deg); } }
+@keyframes evHover { 0%,100% { transform:none; } 50% { transform:translateY(-5px); } }
+@keyframes evSoft { from { opacity:.8; } to { opacity:1; } }
+@keyframes evLight { from { opacity:0; } to { opacity:1; } }
+@keyframes evFly {
+  0% { opacity:0; transform:translate(0,0) scale(.4); animation-timing-function:cubic-bezier(.15,.6,.45,1); }
+  10% { opacity:1; }
+  48% { opacity:1; transform:translate(calc(var(--x) * .62),var(--y)) scale(1) rotate(calc(var(--r) * .5)); animation-timing-function:cubic-bezier(.5,0,.85,.6); }
+  78% { opacity:1; }
+  100% { opacity:0; transform:translate(var(--x),calc(var(--y) + var(--f))) scale(.85) rotate(var(--r)); }
+}
+@keyframes evTwinkle { 0% { opacity:0; transform:scale(.1) rotate(-30deg); } 40% { opacity:1; transform:scale(1.15) rotate(0); } 100% { opacity:0; transform:scale(.2) rotate(35deg); } }
+@keyframes evRise { 0% { opacity:0; transform:translateY(var(--h)); } 12% { opacity:1; } 26% { transform:translateY(-4px); } 34%,76% { opacity:1; transform:none; } 92% { opacity:1; } 100% { opacity:0; transform:translateY(var(--h)); } }
+@keyframes evGlow { 0% { opacity:0; } 15%,65% { opacity:.8; } 100% { opacity:0; } }
+@keyframes evJet { 0% { opacity:0; } 8%,78% { opacity:1; } 100% { opacity:0; } }
+@keyframes evStream { to { stroke-dashoffset:-32; } }
+@keyframes evFlash { 0%,100% { opacity:0; } 45% { opacity:.85; } }
+@keyframes evRay { 0%,100% { opacity:0; } 50% { opacity:.5; } }
+@keyframes evRing { from { opacity:.95; transform:scale(.55); } to { opacity:0; transform:translateY(-22px) scale(1.5); } }
+@keyframes evDraw { 0% { opacity:1; stroke-dashoffset:100; } 35%,70% { opacity:1; stroke-dashoffset:0; } 100% { opacity:0; stroke-dashoffset:0; } }
+@keyframes evSpray { 0% { opacity:1; stroke-dashoffset:100; } 45% { stroke-dashoffset:0; } 85% { opacity:1; } 100% { opacity:0; stroke-dashoffset:-100; } }
+@keyframes evSnow { 0% { opacity:0; transform:none; } 15%,75% { opacity:1; } 100% { opacity:0; transform:translate(5px,86px); } }
+@keyframes evSwirl { 0% { opacity:0; transform:none; } 12%,70% { opacity:1; } 100% { opacity:0; transform:rotate(760deg); } }
+@keyframes evSplat { 0% { opacity:0; transform:scale(.3); } 14%,55% { opacity:1; transform:none; } 100% { opacity:0; transform:scale(1.08); } }
+@keyframes evLid { 0%,100% { transform:none; } 20%,78% { transform:translate(var(--lx),var(--ly)) rotate(var(--lr)); } }
+@keyframes evFlap { 0%,100% { transform:none; } 20%,80% { transform:scaleY(-.75); } }
+@keyframes evSwing { 0%,100% { transform:none; } 14% { transform:rotate(var(--a,11deg)); } 36% { transform:rotate(calc(var(--a,11deg) * -.8)); } 58% { transform:rotate(calc(var(--a,11deg) * .5)); } 80% { transform:rotate(calc(var(--a,11deg) * -.24)); } }
+@keyframes evJingle { from { transform:rotate(-17deg); } to { transform:rotate(17deg); } }
+@keyframes evShake { from { transform:rotate(-6deg); } to { transform:rotate(6deg); } }
+@keyframes evKick { 20% { transform:translate(-7px,5px) rotate(-6deg); } }
+@keyframes evBounce { 0%,100% { transform:none; } 25% { transform:scale(1.1,.88); } 50% { transform:translateY(-9px) scale(.96,1.06); } 75% { transform:scale(1.04,.96); } }
+@keyframes evPulse { 0%,100% { transform:none; } 40% { transform:scale(1.11); } }
+@keyframes evSeal { 0%,95% { opacity:0; transform:scale(1.2); } 100% { opacity:1; transform:none; } }
+@keyframes evWhirl { to { transform:rotate(1800deg); } }
+@keyframes evRelaunch { 0%,82% { opacity:0; } 100% { opacity:1; } }
+@keyframes evSwoop { 0%,100% { transform:none; } 25% { transform:translate(-22px,-14px) rotate(-12deg); } 50% { transform:translate(0,-26px) scale(1.18); } 75% { transform:translate(22px,-12px) rotate(12deg); } }
+@keyframes evBoo { 0%,100% { transform:none; } 35%,70% { transform:scale(1.35,2.1); } }
+@keyframes evShadow { 50% { transform:scale(.6); } }
+@keyframes evPeek { 0%,8% { opacity:0; transform:translateY(12px); } 16% { opacity:1; } 34%,72% { opacity:1; transform:translateY(-12px); } 90% { opacity:1; } 100% { opacity:0; transform:translateY(12px); } }
+@keyframes evHat { 0%,100% { transform:none; } 28%,74% { transform:translateY(-40px) rotate(-7deg); } 50% { transform:translateY(-43px) rotate(5deg); } }
+@keyframes evEars { from { transform:rotate(-7deg) scaleY(.95); } to { transform:rotate(7deg); } }
+@keyframes evBunnyHop { 0%,46%,100% { transform:none; } 8%,54% { transform:scale(1.07,.9); } 25%,72% { transform:translateY(-22px) scale(.96,1.05); } }
+@keyframes evHatch { 0%,24% { opacity:0; transform:translateY(20px); } 30% { opacity:1; } 44%,80% { opacity:1; transform:translateY(-6px); } 94% { opacity:1; } 100% { opacity:0; transform:translateY(20px); } }
+@keyframes evCrackTop { 0%,10%,20% { transform:rotate(-4deg); } 5%,15% { transform:rotate(4deg); } 27% { transform:none; } 42%,82% { transform:translate(22px,-16px) rotate(48deg); } 100% { transform:none; } }
+@keyframes evWobble { from { transform:rotate(-4deg); } to { transform:rotate(4deg); } }
+@keyframes evCracker { 0% { opacity:1; transform:none; } 8% { opacity:0; transform:scale(1.5); } 75% { opacity:0; transform:none; } 100% { opacity:1; } }
+@keyframes evSkin { to { transform:translateY(2px) scaleY(.9); } }
+@keyframes evStickL { 0%,100% { transform:none; } 45% { transform:rotate(-24deg); } }
+@keyframes evStickR { 0%,100% { transform:none; } 45% { transform:rotate(24deg); } }
+@keyframes evTurn { to { transform:rotate(180deg); } }
+@keyframes evBloom { 0% { transform:scale(.12) rotate(-60deg); } 65% { transform:scale(1.14) rotate(6deg); } 100% { transform:none; } }
+@keyframes evTurnabout { 0%,100% { transform:none; } 25%,75% { transform:scaleX(.08); } 50% { transform:scaleX(1); } }
+@keyframes evSquish { 40% { transform:scale(1.1,.8); } 70% { transform:scale(.96,1.07); } }
+@keyframes evCoin { 0%,100% { transform:none; } 25% { transform:translateY(calc(var(--h) * -.8)) scaleY(-1); } 50% { transform:translateY(calc(var(--h) * -1)) scaleY(1); } 75% { transform:translateY(calc(var(--h) * -.6)) scaleY(-1); } }
+@keyframes evTop {
+  0% { transform:none; } 8% { transform:translateY(-8px) scaleX(.2); } 16% { transform:translateX(-6px) scaleX(1) rotate(4deg); } 24% { transform:translateX(-10px) scaleX(.2); } 32% { transform:translateX(-6px) rotate(-4deg); }
+  40% { transform:scaleX(.2); } 48% { transform:translateX(8px) rotate(5deg); } 56% { transform:translateX(11px) scaleX(.2); } 64% { transform:translateX(5px) rotate(-7deg); } 74% { transform:rotate(12deg); } 84% { transform:rotate(-10deg); } 93% { transform:rotate(5deg); } 100% { transform:none; }
+}
+@keyframes evLetter { 0%,58% { opacity:0; } 70%,100% { opacity:1; } }
+@keyframes evPlunge { 0%,100% { transform:none; } 40%,75% { transform:translateX(24px); } }
+@keyframes evBall { 0% { transform:none; } 9% { transform:scale(1.12,.9); } 14% { opacity:1; transform:translateY(-10px) scale(1.12); } 17%,72% { opacity:0; transform:scale(.3); } 100% { opacity:1; transform:none; } }
+@keyframes evRoll { 0%,100% { transform:none; } 30% { transform:translateX(-24px); } 70% { transform:translateX(20px); } }
+@keyframes evWheelRoll { 0%,100% { transform:none; } 30% { transform:rotate(-125deg); } 70% { transform:rotate(104deg); } }
+@keyframes evMoonrise { 0%,100% { transform:none; } 32%,74% { transform:translateY(-38px) scale(1.04); } }
+@keyframes evPartL { 0%,100% { transform:none; } 24%,80% { transform:translateX(-15px) rotate(-5deg); } }
+@keyframes evPartR { 0%,100% { transform:none; } 24%,80% { transform:translateX(15px) rotate(5deg); } }
+@keyframes evPound { 0%,100% { transform:none; } 38% { transform:rotate(-20deg); } 62% { transform:rotate(20deg); } }
+@keyframes evDough { 0%,50%,100% { transform:none; } 65% { transform:scale(1.18,.6); } }
+@keyframes evRipple { 0%,100% { transform:none; } 30% { transform:skewX(9deg) scaleY(.9); } 65% { transform:skewX(-8deg) scaleY(1.04); } }
+@keyframes evButterfly { 0%,100% { transform:none; } 30% { transform:translate(calc(var(--dir) * 16px),-26px) rotate(14deg); } 65% { transform:translate(calc(var(--dir) * -12px),-36px) rotate(-12deg); } }
+@keyframes evFlutter { to { transform:scaleX(.35); } }
+@keyframes evBalloon { 0%,100% { transform:none; } 35% { transform:translateY(-34px) rotate(-5deg); } 65% { transform:translateY(-26px) rotate(6deg); } }
+
+/* Fireworks and wishing lanterns, drawn in the landscape's own sky. */
+.event-sky { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none; z-index:12; }
+.event-sky * { transform-box:view-box; }
+.sky-climb { animation:skyClimb var(--t) var(--d) cubic-bezier(.2,.55,.5,1) both; }
+.sky-trail { stroke-dasharray:32 200; stroke-dashoffset:32; animation:skyTrail var(--t) var(--d) cubic-bezier(.2,.55,.5,1) both; }
+.sky-glow { transform-box:fill-box !important; transform-origin:center; animation:skyGlow 1.5s var(--d) ease-out both; }
+.sky-streak { stroke-dasharray:36 200; stroke-dashoffset:36; animation:skyStreak var(--t) var(--d) cubic-bezier(.1,.7,.4,1) both; }
+.sky-dot { animation:skyDot var(--t) var(--d) both; }
+.sky-twinkle { transform-box:fill-box !important; transform-origin:center; animation:evTwinkle .6s var(--d) ease-out both; }
+.sky-lantern { animation:skyLantern 9s var(--d) both; }
+.sky-lantern > g { animation:skySway 2.6s ease-in-out infinite alternate; }
+@keyframes skyClimb { 0% { opacity:0; transform:translate(var(--x0),var(--y0)); } 5%,94% { opacity:1; } 100% { opacity:0; transform:translate(var(--x1),var(--y1)); } }
+@keyframes skyTrail { 0% { opacity:0; stroke-dashoffset:32; } 10%,80% { opacity:.85; } 100% { opacity:0; stroke-dashoffset:-100; } }
+@keyframes skyGlow { 0% { opacity:0; transform:scale(.15); } 14% { opacity:.6; } 100% { opacity:0; transform:scale(1); } }
+@keyframes skyStreak { 0% { opacity:0; stroke-dashoffset:36; } 4%,45% { opacity:1; } 100% { opacity:0; stroke-dashoffset:-72; } }
+@keyframes skyDot {
+  0% { opacity:0; transform:translate(0,0); animation-timing-function:cubic-bezier(.1,.75,.4,1); }
+  4% { opacity:1; animation-timing-function:cubic-bezier(.1,.75,.4,1); }
+  55% { opacity:1; transform:translate(var(--x),var(--y)); animation-timing-function:ease-in; }
+  100% { opacity:0; transform:translate(calc(var(--x) * 1.05),calc(var(--y) + var(--g))); }
+}
+@keyframes skyLantern { 0% { opacity:0; transform:translate(var(--x0),var(--y0)) scale(1); } 4%,78% { opacity:1; } 100% { opacity:0; transform:translate(var(--x1),var(--y1)) scale(.34); } }
+@keyframes skySway { from { transform:translateX(-7px) rotate(-3deg); } to { transform:translateX(7px) rotate(3deg); } }
+
+/* Reduced motion keeps the story: things appear and light up, but stay put. */
+@media (prefers-reduced-motion:reduce) {
+  .ev-flicker, .ev-hover, .is-on :is(.ev-stream,.ev-lid,.ev-flap,.ev-swing,.ev-jingle,.ev-shake,.ev-kick,.ev-bounce,.ev-pulse,.ev-whirl,.ev-swoop,.ev-boo,.ev-shadow-pulse,.ev-hathop,.ev-ears,.ev-bunnyhop,.ev-crack-top,.ev-crack-bottom,.ev-drumskin,.ev-stick-l,.ev-stick-r,.ev-turn,.ev-bloom,.ev-turnabout,.ev-squish,.ev-coinflip,.ev-top,.ev-plunge,.ev-roll,.ev-wheelroll,.ev-moonrise,.ev-part-l,.ev-part-r,.ev-pound,.ev-dough,.ev-ripple,.ev-butterfly,.ev-flutter,.ev-balloon,.ev-blink,.ev-flicker-soft) { animation:none; }
+  .is-on :is(.ev-twinkle,.ev-rise,.ev-rise-stay,.ev-hatch,.ev-ring,.ev-snow,.ev-swirl,.ev-splat) { animation:evStill 2.4s ease-in-out both; }
+  .is-on :is(.ev-draw,.ev-spray) { stroke-dashoffset:0; animation:evStill 2.4s ease-in-out both; }
+  .is-on .ev-fly { transform:translate(calc(var(--x) * .8),var(--y)); animation:evStill 2.4s ease-in-out both; }
+  .is-on :is(.ev-lid,.ev-flap) { animation:evAway 2.7s ease-in-out both; }
+  .is-on .ev-chase { animation-iteration-count:1; animation-duration:2.4s; }
+  .sky-climb, .sky-trail { animation:none; opacity:0; }
+  .sky-streak { stroke-dasharray:none; animation:evStill 2.4s ease-in-out both; }
+  .sky-dot { transform:translate(var(--x),var(--y)); animation:evStill 2.4s ease-in-out both; }
+  .sky-glow, .sky-twinkle { animation:evStill 2.4s ease-in-out both; }
+  .sky-lantern { transform:translate(var(--x1),var(--y1)) scale(.6); animation:evStill 5s ease-in-out both; }
+  .sky-lantern > g { animation:none; }
+}
+@keyframes evStill { 0%,100% { opacity:0; } 25%,70% { opacity:.9; } }
+@keyframes evAway { 0%,100% { opacity:1; } 25%,75% { opacity:0; } }

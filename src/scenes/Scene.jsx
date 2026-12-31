@@ -68,7 +68,7 @@ export function InteractiveObject({ sound, audio, label, className='', onActivat
 export function Scene({ worldSize, sceneIndex, playing, audio, onRotate, onGenreChange, genre='folk', genreTransition, onCelestialSettled, showBike, onOpenMap, bikeRef }) {
   const sceneRef = useRef(null);
   const advanceRef = useRef(onRotate);
-  const lastPointerAdvance = useRef(null);
+  const pointerAdvanced = useRef(false);
   advanceRef.current = onRotate;
   const scene = SCENES[sceneIndex];
   const SceneComponent = scene.component;
@@ -77,16 +77,18 @@ export function Scene({ worldSize, sceneIndex, playing, audio, onRotate, onGenre
   useEffect(() => {
     if(!onRotate)return;
     function handleCelestialTap(event) {
-      const sceneElement = sceneRef.current;
-      const world = sceneElement?.parentElement;
-      if (!world?.contains(event.target) || event.target.closest?.('.mixer,.performance-panel,.top-bar,.scenery-cloud,.event-toy')) return;
-      const previous = lastPointerAdvance.current;
-      if (event.type === 'click' && previous && performance.now() - previous.time < 800 && Math.hypot(event.clientX - previous.x, event.clientY - previous.y) < 2) {
+      // A tap advances on pointerdown. Its own click belongs to that tap even if
+      // the finger drifts, so it must never count as a second tap.
+      if (event.type === 'pointerdown') pointerAdvanced.current = false;
+      else if (pointerAdvanced.current && event.detail > 0) {
+        pointerAdvanced.current = false;
         event.preventDefault();
         event.stopImmediatePropagation();
-        lastPointerAdvance.current = null;
         return;
       }
+      const sceneElement = sceneRef.current;
+      const world = sceneElement?.parentElement;
+      if (!world?.contains(event.target) || event.target.closest?.('.mixer,.performance-panel,.top-bar,.scenery-cloud')) return;
       const control = sceneElement.querySelector('.celestial-control');
       if (!control) return;
       const bounds = control.getBoundingClientRect();
@@ -96,7 +98,7 @@ export function Scene({ worldSize, sceneIndex, playing, audio, onRotate, onGenre
         if (event.type === 'pointerdown') {
           event.preventDefault();
           event.stopImmediatePropagation();
-          lastPointerAdvance.current = { x: event.clientX, y: event.clientY, time: performance.now() };
+          pointerAdvanced.current = true;
           advanceRef.current();
           return;
         }
@@ -117,7 +119,7 @@ export function Scene({ worldSize, sceneIndex, playing, audio, onRotate, onGenre
     <SceneLayoutContext.Provider value={worldSize?{...worldSize,scene:scene.id}:null}>
       <SceneComponent key={`${scene.id}-objects-${playing?'play':'menu'}`} audio={sceneAudio} />
       {showBike&&<InteractiveObject sound="bikeBell" label="Open travel map with the bicycle" audio={sceneAudio} onActivate={onOpenMap} controlRef={bikeRef}/>}
-      {playing&&<EventObjects scene={scene.id} audio={sceneAudio} size={worldSize}/>}
+      {playing&&<EventObjects key={scene.id} scene={scene.id} audio={sceneAudio} size={worldSize} onPlaced={onCelestialSettled}/>}
     </SceneLayoutContext.Provider>
     {onRotate&&<CelestialControl scene={scene.id} phase={phase} settled={settled} />}
   </div>;

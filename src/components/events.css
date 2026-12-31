@@ -1,15 +1,30 @@
-.app-shell .start-overlay:has(.event-notice){justify-content:safe center;overflow-y:auto}
-.start-overlay:has(.event-notice)>*{flex-shrink:0}
-.event-notice{background:#fff6d7;color:#25354a;padding:6px 14px;border-radius:16px;font-weight:800;max-width:85vw}
-.event-notice a{color:#005d61;display:inline-block;padding:5px}
-.event-notice dialog{width:min(450px,90vw);max-height:85dvh;text-align:left;border:none;border-radius:20px;color:inherit;font-weight:600;overscroll-behavior:contain}
-.event-notice dialog::backdrop{background:#25354a99}
-.event-notice form{position:sticky;top:0;text-align:right}
-.event-notice button{font:inherit;padding:8px 16px;border:none;border-radius:18px;background:#255953;color:white}
-.event-toy{width:clamp(44px,min(9vw,16vh),96px);aspect-ratio:1;padding:0;border:2px solid #324945;border-radius:50%;background:#fff3c8;box-shadow:0 4px 0 #31494055;z-index:46;font-size:clamp(28px,min(6vw,10vh),62px);touch-action:manipulation;cursor:pointer}
-.event-toy span{display:block;line-height:1}
-.event-toy svg{display:block;width:90%;margin:auto}
-@media(prefers-reduced-motion:no-preference){
-  .event-toy .celebrate{animation:celebrate .6s ease-out}
-  @keyframes celebrate{from{transform:rotate(-180deg) scale(.55)}65%{transform:rotate(15deg) scale(1.25)}}
-}
+/* A quiet corner chip: the celebration is an extra, not a step before playing. */
+.event-notice{position:absolute;top:max(12px,var(--safe-top,0px));right:max(12px,var(--safe-right,0px));display:inline-flex;align-items:center;gap:7px;min-width:44px;min-height:44px;max-width:min(230px,30vw);padding:0 14px 0 12px;border:1px solid #427567;border-radius:22px;background:#f5fff7;color:#245d52;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.event-notice svg{flex:none;pointer-events:none}
+.event-notice span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.event-notice:focus-visible{outline:3px solid #a44132;outline-offset:2px}
+.has-practice-reminder .event-notice,.trial-menu .event-notice{justify-content:center;width:44px;padding:0}
+.has-practice-reminder .event-notice span,.trial-menu .event-notice span{display:none}
+.has-practice-reminder:has(.event-notice) .practice-menu-notice{inset-inline-end:max(64px,calc(var(--safe-right,0px) + 60px))}
+@media(max-width:700px){.event-notice{justify-content:center;width:44px;padding:0}.event-notice span{display:none}}
+@media(max-height:550px) and (orientation:landscape){.event-notice{top:max(6px,var(--safe-top,0px));right:max(6px,var(--safe-right,0px))}}
+
+.event-guide{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:none;border-radius:16px;background:#fffdf3;color:#25354a;text-align:left;font-size:15px;line-height:1.45;overflow:hidden}
+.event-guide[open]{display:flex}
+.event-guide::backdrop{background:#142d2c99}
+.event-guide-body{flex:1;min-height:0;max-height:calc(100dvh - 24px);padding:0 20px 18px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+.event-guide form{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -20px;padding:8px 10px 8px 20px;background:#fffdf3;border-bottom:1px solid #d9e2d2}
+.event-guide form button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.event-guide form button:focus-visible{outline:3px solid #a44132}
+.event-guide h2{margin:14px 0 0;font-size:21px}
+.event-guide p{margin:6px 0;color:inherit;font-size:inherit;font-weight:400}
+.event-guide .event-dates{color:#526a62;font-size:13px}
+.event-guide ul{display:grid;gap:8px;margin:10px 0 16px;padding:0;list-style:none}
+.event-guide li{display:flex;align-items:center;gap:14px}
+.event-guide li>span:last-child{display:grid}
+.event-guide small{color:#526a62;font-size:13px}
+.event-thumb{flex:none;width:80px;height:70px;padding:5px;border-radius:12px;background:#d5e6da}
+
+.scene .event-object{position:absolute;padding:0;border:0;background:none;z-index:44;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.scene .event-object:hover .event-art{filter:drop-shadow(0 2px 1px #38534f28) brightness(1.06)}
+.scene .event-object:focus-visible{outline:3px solid #294e77;outline-offset:3px;border-radius:12px}

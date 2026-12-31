@@ -143,9 +143,11 @@ export class Composition {
     this.state={root:null,genre:null,tiers:{},progression:null,offset:0,queued:null,phrases:{},roles:{},membership:'',movement:null,queuedMovement:null,previousMovement:null};
   }
 
+  get firstRetainedBar() {return this.plans.keys().next().value??this.nextBar;}
+
   invalidateFrom(bar) {
     if(!Number.isSafeInteger(bar)||bar<0)throw new RangeError('bar must be a nonnegative safe integer');
-    if(bar<(this.plans.keys().next().value??this.nextBar))throw new RangeError('bar is outside retained composition history');
+    if(bar<this.firstRetainedBar)throw new RangeError('bar is outside retained composition history');
     const first=[...this.plans.keys()].find(value=>value>=bar);
     if(first===undefined)return;
     // Restore the saved random/state checkpoint before dropping this bar and all dependent plans.

@@ -18,7 +18,7 @@ function caregiverZoom(event) {
 }
 
 function inScrollableArea(event) {
-  return Boolean(elementTarget(event)?.closest('.mixer,.parent-guide-content,.child-menu'));
+  return Boolean(elementTarget(event)?.closest('.mixer,.parent-guide-content,.child-menu,.event-guide'));
 }
 
 function block(event) {

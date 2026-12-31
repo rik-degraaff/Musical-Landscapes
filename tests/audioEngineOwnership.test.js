@@ -145,6 +145,21 @@ test('scene changes finish captured old-key events and next bar uses the latest 
   assert.equal(Tone.Transport.state,'started');
 });
 
+test('scene keys change on the first request after the transport has run silently for many bars', async () => {
+  const { engine, runtime } = setup();
+  await engine.init();engine.setSceneKey('A');engine.playEvent=()=>{};
+  for(let bar=0;bar<30;bar++){runtime.ticks=bar*768;engine.scheduleBar(1,bar);}
+  for(const root of ['E','Fm','A']){
+    engine.setSceneKey(root);
+    assert.equal(engine.root,root);assert.equal(engine.playbackRoot,root);
+  }
+  runtime.ticks=30*768;engine.scheduleBar(1,30);
+  assert.equal(engine.scheduledBars.get(30).plan.root,'A');
+  engine.holdTempo(true);engine.setSceneKey('E');engine.holdTempo(false);
+  runtime.ticks=31*768;engine.setInstrumentActive('piano',true);engine.scheduleBar(1,32);
+  assert.equal(engine.scheduledBars.get(32).plan.root,'E');
+});
+
 test('held manual voices and their controls keep the audible key until the next downbeat', async () => {
   const { engine, runtime } = setup();
   await engine.init();engine.setSceneKey('A');engine.setManualInstrument('piano');

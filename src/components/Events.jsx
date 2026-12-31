@@ -1,13 +1,24 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {PartyPopper,X} from 'lucide-react';
 import {TRIAL_SCENES} from '../utils/editions';
-import {activeEvents} from '../data/events';
+import {activeEvents,EVENT_TOYS} from '../data/events';
+import {ENVIRONMENTS,sceneEnvironment} from '../data/environments';
+import {eventObjectGeometry,EVENT_SLOTS} from '../utils/eventComposition';
 import {SCENES} from '../scenes/Scene';
+import {EventArt} from '../scenes/EventArt';
+import {EventSky} from '../scenes/EventSky';
 import './events.css';
+
+const SHOW_LIFE=11500,SHOW_LIMIT=4;
 
 function useEvents(){
   const [events,setEvents]=useState(()=>activeEvents());
   useEffect(()=>{
-    const refresh=()=>setEvents(activeEvents());
+    // Keep the same list until the date changes it, so scenes are not disturbed.
+    const refresh=()=>setEvents(current=>{
+      const next=activeEvents();
+      return next.map(event=>event.id).join()===current.map(event=>event.id).join()?current:next;
+    });
     const timer=setInterval(refresh,60000);
     document.addEventListener('visibilitychange',refresh);
     return ()=>{
@@ -23,70 +34,71 @@ export function EventNotice({trial}){
   const events=useEvents();
   const guide=useRef(null);
   if(!events.length)return null;
-  return <div className="event-notice">
-    Happening now · {events.map(event=>event.name).join(' + ')}{' '}
-    <a href="#event-guide" onClick={e=>{e.preventDefault();guide.current.showModal();}}>Learn more</a>
-    <dialog id="event-guide" ref={guide} aria-label="Current celebrations">
-      <form method="dialog"><button>Close</button></form>
-      {events.map(({name,about,start,end,objects})=><section key={name}>
-        <h2>{name}</h2>
-        FarmJam event · {dateLabel.format(start)} – {dateLabel.format(end)}
-        <p>{about}</p>
-        Tap these objects to discover a surprise.
-        <ul>{objects.map(([id,label])=><li key={id}>
-          {id.startsWith('jungle-')?'Jungle':id.startsWith('arctic-')?'Arctic':'Farm'} · {SCENES.find(scene=>scene.id===id).name} — {label}{trial&&!TRIAL_SCENES.includes(id)&&' (full game)'}
-        </li>)}</ul>
-      </section>)}
-      {trial&&<p>The trial includes Sunny Farm and Sleepy Night.</p>}
-      Dates can vary by community.
+  const names=events.map(event=>event.name).join(' + ');
+  return <>
+    <button type="button" className="event-notice" aria-haspopup="dialog" aria-label={`Celebration guide: ${names}`} title={names} onClick={()=>guide.current.showModal()}>
+      <PartyPopper size={18} aria-hidden="true"/><span>{names}</span>
+    </button>
+    <dialog className="event-guide" ref={guide} aria-label="Current celebrations" onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close();}}>
+      <div className="event-guide-body">
+        <form method="dialog"><strong>Celebrations</strong><button aria-label="Close"><X size={20}/></button></form>
+        {events.map(({id,name,about,start,end,objects})=><section key={id}>
+          <h2>{name}</h2>
+          <p className="event-dates">In FarmJam {dateLabel.format(start)} – {dateLabel.format(end)}</p>
+          <p>{about}</p>
+          <p>Find these in the landscapes and tap them:</p>
+          <ul>{objects.map(({scene,type,label,does})=><li key={scene}>
+            <span className="event-thumb"><EventArt type={type}/></span>
+            <span><strong>{label}</strong><small>{ENVIRONMENTS[sceneEnvironment(scene)].name} · {SCENES.find(value=>value.id===scene).name}{trial&&!TRIAL_SCENES.includes(scene)&&' (full game)'}</small><span>{does}.</span></span>
+          </li>)}</ul>
+        </section>)}
+        {trial&&<p>The trial includes Sunny Farm and Sleepy Night.</p>}
+        <p className="event-dates">Dates can vary by community.</p>
+      </div>
     </dialog>
-  </div>;
+  </>;
 }
 
-// Choose an open spot after the resident, visitor and instrument targets mount.
-function place(button){
-  const bounds=button.parentElement.getBoundingClientRect();
-  const obstacles=[...document.querySelectorAll('.top-bar button, .landscape-world button')]
-    .filter(el=>!el.matches('.event-toy') || (el.compareDocumentPosition(button)&Node.DOCUMENT_POSITION_FOLLOWING))
-    .map(el=>el.getBoundingClientRect());
-  const side=button.offsetWidth;
-  let best=Infinity;
-  for(let y=bounds.height*.78-side/2;y>=4;y-=8){
-    for(let x=6;x<=bounds.width-side-6;x+=8){
-      const left=bounds.left+x,top=bounds.top+y;
-      const overlap=obstacles.reduce((sum,b)=>sum+
-        Math.max(0,Math.min(left+side+4,b.right)-Math.max(left-4,b.left))*
-        Math.max(0,Math.min(top+side+4,b.bottom)-Math.max(top-4,b.top)),0);
-      const score=overlap+Math.abs(x+side/2-bounds.width*.32)/bounds.width+(bounds.height-y)/bounds.height;
-      if(score<best){
-        best=score;
-        button.style.left=x+'px';
-        button.style.top=y+'px';
-      }
-    }
+function EventToy({object:{type,label},geometry,audio,onShow}) {
+  const [turn,setTurn]=useState(0);
+  const {x,y,width,height,floe}=geometry;
+  function tap(event) {
+    event.stopPropagation();
+    const {sound,sky,launch}=EVENT_TOYS[type];
+    audio.playSceneSound(sound);
+    if(sky)onShow({kind:sky,turn,from:{x:x+(launch[0]/160-.5)*width,y:y+(launch[1]/140-.5)*height}});
+    setTurn(value=>value+1);
   }
-}
-
-function Toy({object,audio,size}){
-  const [count,setCount]=useState(0);
-  const ref=useRef(null);
-  const [id,label,icon,surprise]=object;
-  useLayoutEffect(()=>place(ref.current),[size,object]);
-  function tap(e){
-    e.stopPropagation();
-    setCount(value=>value+1);
-    audio.playSceneSound(id.startsWith('arctic')?'iceChimes':id.startsWith('jungle')?'bambooChimes':'bell');
-  }
-  return <button type="button" ref={ref} className="event-toy" aria-label={label} onClick={tap}>
-    <span aria-hidden="true" key={count} className={count?'celebrate':''}>
-      {icon==='dreidel'?<svg viewBox="0 0 60 60"><path fill="#558ed9" stroke="#25354a" strokeWidth="2.5" strokeLinejoin="round" d="M26 15V4h8v11h16v28L30 57 10 43V15Z"/><text x="30" y="37" fill="white" fontSize="24" textAnchor="middle">{'נגהש'[count%4]}</text></svg>:
-       icon==='paper'?<svg viewBox="0 0 60 60">{['#da5460','#008878','#ac59bd'].map((color,i)=><g key={color} transform={`translate(${i*20} ${count%2?6:14})`}><rect width="19" height="30" rx="4" fill={color}/><path fill="white" d="M9 5l6 10-6 10-6-10Z"/></g>)}</svg>:
-       count%2?surprise:icon}
-    </span>
+  return <button type="button" className="event-object" data-event-object={type} aria-label={label} title={label} onClick={tap}
+    style={{left:`${x-width/2}px`,top:`${y-height/2}px`,width:`${width}px`,height:`${height}px`}}>
+    <EventArt type={type} turn={turn} floe={floe}/>
   </button>;
 }
 
-export function EventObjects({scene,audio,size}){
-  return useEvents().flatMap(event=>event.objects.filter(([id])=>id===scene)
-    .map(object=><Toy key={event.name+scene} object={object} audio={audio} size={size}/>));
+// Mounted per scene, so a show never carries on into the next landscape.
+export function EventObjects({scene,audio,size,onPlaced}){
+  const [shows,setShows]=useState([]);
+  const timers=useRef(new Set());
+  const nextKey=useRef(0);
+  useEffect(()=>()=>timers.current.forEach(clearTimeout),[]);
+  const objects=useEvents().flatMap(event=>event.objects.filter(object=>object.scene===scene).map(object=>({...object,event:event.id}))).slice(0,EVENT_SLOTS);
+  const placed=objects.map(object=>object.type).join();
+  const lastPlaced=useRef(placed);
+  useLayoutEffect(()=>{
+    // A celebration can begin at midnight during play: instruments make room for it.
+    if(lastPlaced.current===placed)return;
+    lastPlaced.current=placed;
+    onPlaced?.();
+  },[placed]);
+  if(!objects.length)return null;
+  function launch(show) {
+    const key=nextKey.current++;
+    setShows(current=>[...current.slice(1-SHOW_LIMIT),{...show,key}]);
+    const timer=setTimeout(()=>{timers.current.delete(timer);setShows(current=>current.filter(value=>value.key!==key));},SHOW_LIFE);
+    timers.current.add(timer);
+  }
+  return <>
+    {shows.length>0&&<EventSky shows={shows} size={size}/>}
+    {objects.map((object,slot)=><EventToy key={object.event} object={object} geometry={eventObjectGeometry(scene,slot,size)} audio={audio} onShow={launch}/>)}
+  </>;
 }

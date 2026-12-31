@@ -88,6 +88,6 @@ The installable web app caches its shell and bundled audio after a successful on
 
 ## Holiday discoveries
 
-Look for **Happening now** on the main menu. Choose **Learn more** to read about each celebration, see its play dates and find the objects by environment and scene. Tap an object again to repeat its reaction. The guide works offline. Trial families can explore Sunny Farm and Sleepy Night.
+During a celebration, a small button with its name appears in the top right corner of the main menu. Tap it to read about the celebration, see its play dates and find each object by environment and scene. In the landscape, tap an object to see and hear its reaction; tap again to repeat it. At New Year, rockets, Roman candles and firework boxes launch into the night sky, and rockets burst in a new shape each time. With reduced motion, objects light up and fade instead of moving. The guide works offline. Trial families can explore Sunny Farm and Sleepy Night.
 
 Events start three local calendar days early and finish three days after the last day. Overlapping events appear together. FarmJam uses Western Easter, the Chinese calendar for Lunar New Year and Mid-Autumn, the first daytime date for Hanukkah, and the Umm al-Qura estimate for Eid al-Fitr. Local observances can vary.

@@ -316,10 +316,12 @@ export class AudioEngine {
     this.root = root;
     this.onHarmonyChange?.(null);
     const playing=this.ready&&Tone.Transport.state==='started'&&this.barIndex>0&&!this.backgrounded&&!this.tempoHeld&&!this.practiceSession&&(Object.values(this.active).some(Boolean)||this.manualVoices.size>0||this.retiringVoices.size>0||Object.values(this.nodes).some(node=>node.samplerVoices?.voices.size>0));
-    const ticks=playing?Tone.Transport.getTicksAtTime(Tone.immediate()):0;
+    const ticks=this.barIndex>0?Tone.Transport.getTicksAtTime(Tone.immediate()):0;
     const bar=Math.max(0,Math.floor(ticks/(Tone.Transport.PPQ*4)));
     const future=playing?this.scheduledBars.get(bar+1):null;
-    this.composition.invalidateFrom(playing?bar+1:bar);
+    // The transport keeps counting bars while no instrument plays, but the
+    // composer only retains recent ones. Never replan from before that window.
+    this.composition.invalidateFrom(playing?bar+1:Math.max(bar,this.composition.firstRetainedBar));
     if(!playing)this.barRoot=root;
     if(this.ready){
       if(!playing){

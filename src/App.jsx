@@ -38,6 +38,8 @@ import {useEdition} from './components/EditionContext.js';
 import {useTrialPreferences} from './components/useTrialPreferences.js';
 import {SCENE_VISITORS} from './utils/sceneVisitors.js';
 import {TRIAL_SCENES,editionAllowsTravel} from './utils/editions.js';
+import {SCENE_SOUNDS} from './audio/sceneSounds.js';
+import {eventSounds} from './data/events.js';
 
 const sceneIndexFor=id=>SCENES.findIndex(scene=>scene.id===id);
 const trialSceneSounds=['moo','tractor','bell','owl',...TRIAL_SCENES.flatMap(scene=>SCENE_VISITORS[scene].map(visitor=>visitor.sound))];
@@ -154,7 +156,7 @@ export default function App({developmentPreview}={}) {
     startInProgress.current=true;
     setLoading(true); setError(null);
     try {
-      if(!audioRef.current)audioRef.current = new AudioEngine(trial?{instruments:settings.selected,sceneSounds:trialSceneSounds}:undefined);
+      if(!audioRef.current)audioRef.current = new AudioEngine({...(trial?{instruments:settings.selected}:{}),sceneSounds:[...(trial?trialSceneSounds:SCENE_SOUNDS),...eventSounds()]});
       const engine=audioRef.current;
       engine.onAudioStatus=status=>{if(mounted.current&&audioRef.current===engine)setAudioStatus(status);};
       engine.onSceneKeyChange=root=>{if(mounted.current&&audioRef.current===engine)setPerformanceRoot(root);};
@@ -364,7 +366,7 @@ export default function App({developmentPreview}={}) {
     const artSize=node=>{const art=node.querySelector('.instrument-illustration')?.getBoundingClientRect();return art?.width?{width:art.width,height:art.height}:null;};
     const size=artSize(element)??rect;
     const insetX=(rect.width-size.width)/2,insetY=(rect.height-size.height)/2;
-    const others=[...worldRef.current.querySelectorAll('.instrument,.interactive-object,#young-musician,.celestial-control[data-settled="true"]'),...document.querySelectorAll('.mixer-button,.metronome-mini,.caregiver-help-corner')];
+    const others=[...worldRef.current.querySelectorAll('.instrument,.interactive-object,.event-object,#young-musician,.celestial-control[data-settled="true"]'),...document.querySelectorAll('.mixer-button,.metronome-mini,.caregiver-help-corner')];
     const obstacles=others.filter(other=>other!==element).map(other=>{
       const bounds=other.getBoundingClientRect();
       const peer=other.id.startsWith('instrument-')?stateRef.current[other.id.slice(11)]:null;
@@ -400,8 +402,8 @@ export default function App({developmentPreview}={}) {
     discovered('landscape');
     const cycle=trial?TRIAL_SCENES:environment.scenes;
     const next=sceneIndexFor(cycle[(cycle.indexOf(scene.id)+1)%cycle.length]);
-    audioRef.current?.setSceneKey(SCENES[next].root);
     setSceneIndex(next);
+    audioRef.current?.setSceneKey(SCENES[next].root);
   }
 
   function openMap() {
@@ -420,10 +422,10 @@ export default function App({developmentPreview}={}) {
     if(!editionAllowsTravel(trial)||destination===environmentId)return;
     const next=ENVIRONMENTS[destination];
     const morning=sceneIndexFor(next.scenes[0]);
-    audioRef.current?.setSceneKey(SCENES[morning].root);
-    audioRef.current?.setGenre(next.defaultGenre);
     setGenre(next.defaultGenre);
     setSceneIndex(morning);
+    audioRef.current?.setSceneKey(SCENES[morning].root);
+    audioRef.current?.setGenre(next.defaultGenre);
   }
 
   function changeGenre(next) {
