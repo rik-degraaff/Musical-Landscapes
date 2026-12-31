@@ -1,4 +1,5 @@
 import React,{useEffect} from 'react';
+import {t} from '../i18n/index.js';
 import {noteMidi,trumpetInput} from '../utils/autoplay';
 import {fluteInput} from '../utils/wind';
 
@@ -22,10 +23,10 @@ export function HarmonyHints({hostRef,plan,root,name,profile,options}) {
       clear();
       if(!available)return;
       for(const control of host.querySelectorAll('.note-key,.panflute-pipe,.playable-string')){
-        const note=/ ([A-G]#?\d+)$/.exec(control.getAttribute('aria-label')??'')?.[1];
+        const note=control.dataset.note;
         if(note&&tones.includes(pitchClass(note)))mark(control,note);
       }
-      if(matchingChord)for(const control of host.querySelectorAll('.chord-control'))if(control.getAttribute('aria-label')===`Hold ${name} chord ${matchingChord.name}`)mark(control);
+      if(matchingChord)for(const control of host.querySelectorAll('.chord-control'))if(control.dataset.chord===matchingChord.name)mark(control);
       if(name==='flute'){
         const target=matchingNotes.map(fluteInput).find(input=>input&&input.register<profile.fluteRegisters);
         if(target){
@@ -43,8 +44,8 @@ export function HarmonyHints({hostRef,plan,root,name,profile,options}) {
     };
     update();
     const observer=new MutationObserver(update);
-    observer.observe(host,{subtree:true,childList:true,attributes:true,attributeFilter:['aria-label']});
+    observer.observe(host,{subtree:true,childList:true,attributes:true,attributeFilter:['data-note','data-chord']});
     return ()=>{observer.disconnect();clear();};
   },[hostRef,plan,root,name,profile,mode]);
-  return available&&mode==='name'&&profile.level==='Advanced'?<output className="harmony-next-name" aria-label="Next chord" role="status" aria-live="polite">Next: {chord.name}</output>:null;
+  return available&&mode==='name'&&profile.level==='Advanced'?<output className="harmony-next-name" aria-label={t('Next chord')} role="status" aria-live="polite">{t('Next: {chord}',{chord:chord.name})}</output>:null;
 }

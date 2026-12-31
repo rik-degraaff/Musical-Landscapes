@@ -1,4 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {t} from '../i18n/index.js';
 import { DAY_PHASES, nextDayPhase, celestialPosition } from '../utils/dayCycle';
 
 export function useCelestialPhase(scene, onSettled) {
@@ -42,6 +43,6 @@ export function useCelestialPhase(scene, onSettled) {
 
 export function CelestialControl({ scene, phase, settled, onAdvance }) {
   const position = celestialPosition(phase);
-  return <button data-settled={settled} className={`celestial-control ${position.moon ? 'is-moon' : 'is-sun'}`} onClick={onAdvance} aria-label="Change landscape" title={position.moon ? 'Moon: change landscape' : 'Sun: change landscape'} style={{ left: `${position.x}%`, top: `max(36px, ${position.y}%)` }}>
+  return <button data-settled={settled} className={`celestial-control ${position.moon ? 'is-moon' : 'is-sun'}`} onClick={onAdvance} aria-label={t('Change landscape')} title={position.moon ? t('Moon: change landscape') : t('Sun: change landscape')} style={{ left: `${position.x}%`, top: `max(36px, ${position.y}%)` }}>
   </button>;
 }

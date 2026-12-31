@@ -1,4 +1,5 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {t} from '../i18n/index.js';
 import {AudioLines,Check,Hand,Headphones,ListMusic,Music,RotateCcw,Square,Users} from 'lucide-react';
 import {PRACTICE_ACTIVITIES,guidedExercise,practiceOpening,rhythmEcho} from '../utils/guidedPractice';
 import {attemptSummary,createTimingAttempt,expireSteps,practiceDisplayOptions,scoreTimedInput,timingInvitation} from '../utils/practice';
@@ -42,8 +43,8 @@ export function GuidedPracticeView({
   const [instruction,Icon]=phaseInstructions[activity==='hear'&&phase==='done'?'copy':phase];
   const noteNames=(cue?.notes??[cue?.note]).filter(Boolean).join(' + ');
   const copyInstruction=cue?.fingering?.length
-    ?`Pluck string ${cue.fingering[0].string+1}.`
-    :`Play ${noteNames}.`;
+    ?t('Pluck string {number}.',{number:cue.fingering[0].string+1})
+    :t('Play {notes}.',{notes:noteNames});
   const listening=phase==='example'||phase==='count';
   const running=listening||phase==='response'||phase==='playing';
   const copy=activity==='copy',rhythm=activity==='rhythm',band=activity==='band';
@@ -58,49 +59,49 @@ export function GuidedPracticeView({
     header={<header className={`practice-topbar guided-header${caregiverNotice?' has-caregiver-notice':''}`}>
       <HelpButton onOpen={onHelp}/><SoundHelpButton status={audioStatus} muted={soundMuted} onOpen={onSoundHelp}/>
       {caregiverNotice}
-      <span className="guided-instrument" aria-label={AVAILABLE_INSTRUMENTS[name].label}><InstrumentArt type={name}/></span>
-      <Action icon={ListMusic} aria-label="Choose an activity" aria-expanded={chooser} onClick={onToggleChooser}>Activities</Action>
+      <span className="guided-instrument" aria-label={t(AVAILABLE_INSTRUMENTS[name].label)}><InstrumentArt type={name}/></span>
+      <Action icon={ListMusic} aria-label={t('Choose an activity')} aria-expanded={chooser} onClick={onToggleChooser}>{t('Activities')}</Action>
       <PracticeExit onClose={onClose}/>
     </header>}
-    readout={chooser&&<section className="guided-chooser" aria-label="Practice activity choices">
-      <div className="guided-choices">{PRACTICE_ACTIVITIES.map(({id,label})=><Action key={id} icon={activityIcons[id]} aria-pressed={activity===id} onClick={()=>onChoose(id)}>{label}</Action>)}</div>
+    readout={chooser&&<section className="guided-chooser" aria-label={t('Practice activity choices')}>
+      <div className="guided-choices">{PRACTICE_ACTIVITIES.map(({id,label})=><Action key={id} icon={activityIcons[id]} aria-pressed={activity===id} onClick={()=>onChoose(id)}>{t(label)}</Action>)}</div>
       <div className="guided-tools">
         <PracticeSelectors name={fullName} onInstrument={onInstrument} phrasePrompt onPhrase={onPhrase} phrases={fullProfile.phrases}/>
-        <Action icon={Music} onClick={onFull}>{trial?'Phrase practice':'Full practice'}</Action>
-        {hasDetails&&<Action icon={ListMusic} aria-pressed={details} onClick={onDetails}>{details?'Hide details':'Show details'}</Action>}
+        <Action icon={Music} onClick={onFull}>{trial?t('Phrase practice'):t('Full practice')}</Action>
+        {hasDetails&&<Action icon={ListMusic} aria-pressed={details} onClick={onDetails}>{details?t('Hide details'):t('Show details')}</Action>}
       </div>
     </section>}
     transport={!chooser&&<div className="guided-sidebar">
       <div className={`guided-prompt ${phase==='ready'?'practice-sr-only':''}`} data-turn={phase} role="status">
         <span className="guided-turn-icon"><Icon aria-hidden="true"/></span>
-        <strong>{notice??(hear&&phase==='done'?'Your turn':instruction)}</strong>
+        <strong>{t(notice??(hear&&phase==='done'?'Your turn':instruction))}</strong>
         {phase==='copy'&&cue&&<span className="practice-sr-only">{copyInstruction}</span>}
-        {phase==='response'&&<span className="practice-sr-only">Play any sound with the beat.</span>}
+        {phase==='response'&&<span className="practice-sr-only">{t('Play any sound with the beat.')}</span>}
       </div>
       {options.playbackNotes&&noteNames&&<span className="guided-note-name">{noteNames}</span>}
       {older&&!running&&<div className="guided-tools">
         <PracticeSelectors name={fullName} onInstrument={onInstrument} phrasePrompt onPhrase={onPhrase} phrases={fullProfile.phrases}/>
       </div>}
       <div className="guided-actions">
-        {running&&<Action icon={Square} onClick={onStop}>Stop</Action>}
-        {!running&&!copy&&<Action icon={ActivityIcon} primary={!(hear&&phase==='done')} className={hear?'practice-hear-action':''} onClick={onStart}>{startLabel}</Action>}
-        {hear&&phase==='done'&&<Action icon={Hand} primary onClick={onCopy}>My turn</Action>}
-        {copy&&phase==='copy'&&<Action icon={Headphones} aria-label="Hear this sound" onClick={onReplay}>Listen</Action>}
-        {copy&&completed&&<Action icon={RotateCcw} primary={shared} aria-label="Copy it again" onClick={onCopy}>Again</Action>}
-        {copy&&completed&&canExtend&&<Action icon={Music} primary aria-label={count===1?'Try two sounds':'Try three sounds'} onClick={onExtend}>More sounds</Action>}
-        {copy&&completed&&<Action icon={Headphones} aria-label="Hear it again" onClick={onHearAgain}>Listen</Action>}
-        {copy&&completed&&!shared&&<Action icon={AudioLines} primary={!canExtend} onClick={()=>onChoose('rhythm')}>Tap the rhythm</Action>}
-        {copy&&phase==='paused'&&<Action icon={Hand} primary onClick={onCopy}>My turn</Action>}
-        {rhythm&&completed&&<Action icon={AudioLines} onClick={onEasier}>Try a steady beat</Action>}
-        {rhythm&&completed&&<Action icon={Users} onClick={()=>onChoose('band')}>Play with the band</Action>}
-        {band&&!running&&<Action icon={Music} onClick={()=>onFull(3)}>Phrase challenge</Action>}
+        {running&&<Action icon={Square} onClick={onStop}>{t('Stop')}</Action>}
+        {!running&&!copy&&<Action icon={ActivityIcon} primary={!(hear&&phase==='done')} className={hear?'practice-hear-action':''} onClick={onStart}>{t(startLabel)}</Action>}
+        {hear&&phase==='done'&&<Action icon={Hand} primary onClick={onCopy}>{t('My turn')}</Action>}
+        {copy&&phase==='copy'&&<Action icon={Headphones} aria-label={t('Hear this sound')} onClick={onReplay}>{t('Listen')}</Action>}
+        {copy&&completed&&<Action icon={RotateCcw} primary={shared} aria-label={t('Copy it again')} onClick={onCopy}>{t('Again')}</Action>}
+        {copy&&completed&&canExtend&&<Action icon={Music} primary aria-label={count===1?t('Try two sounds'):t('Try three sounds')} onClick={onExtend}>{t('More sounds')}</Action>}
+        {copy&&completed&&<Action icon={Headphones} aria-label={t('Hear it again')} onClick={onHearAgain}>{t('Listen')}</Action>}
+        {copy&&completed&&!shared&&<Action icon={AudioLines} primary={!canExtend} onClick={()=>onChoose('rhythm')}>{t('Tap the rhythm')}</Action>}
+        {copy&&phase==='paused'&&<Action icon={Hand} primary onClick={onCopy}>{t('My turn')}</Action>}
+        {rhythm&&completed&&<Action icon={AudioLines} onClick={onEasier}>{t('Try a steady beat')}</Action>}
+        {rhythm&&completed&&<Action icon={Users} onClick={()=>onChoose('band')}>{t('Play with the band')}</Action>}
+        {band&&!running&&<Action icon={Music} onClick={()=>onFull(3)}>{t('Phrase challenge')}</Action>}
       </div>
-      {phase==='count'&&<div className="guided-steps" aria-label={`Lead-in ${leadBeat+1} of 2`}>{[0,1].map(index=><span key={index} data-state={index===leadBeat?'current':undefined}/>)}</div>}
-      {phase!=='count'&&(rhythm||copy)&&<div aria-label="Actions" className="guided-steps">{Array.from({length:count},(_,index)=>{
+      {phase==='count'&&<div className="guided-steps" aria-label={t('Lead-in {number} of 2',{number:leadBeat+1})}>{[0,1].map(index=><span key={index} data-state={index===leadBeat?'current':undefined}/>)}</div>}
+      {phase!=='count'&&(rhythm||copy)&&<div aria-label={t('Actions')} className="guided-steps">{Array.from({length:count},(_,index)=>{
         const result=rhythm?beats?.[index]:index<step?'complete':null;
         const current=phase==='copy'&&index===step||phase==='response'&&index===nextBeat||phase==='example'&&index===cue?.eventIndex;
         return <span key={index} data-state={result??(current?'current':undefined)} aria-current={current?'step':undefined}>
-          {result==='complete'?<Check size={16} aria-label="Complete"/>:null}
+          {result==='complete'?<Check size={16} aria-label={t('Complete')}/>:null}
         </span>;
       })}</div>}
     </div>}

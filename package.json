@@ -22,6 +22,7 @@
     "test:production:built": "playwright test --config=playwright.production.config.js",
     "samples:download": "node scripts/download-instruments.mjs",
     "scenery:download": "node scripts/download-scene-recordings.mjs",
+    "i18n:missing": "node scripts/i18n-missing.mjs",
     "audio:analyze": "node scripts/analyze-audio.mjs",
     "audio:balance": "node scripts/calibrate-mix.mjs"
   },

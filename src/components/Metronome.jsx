@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {t} from '../i18n/index.js';
 import {useDismissible} from './useDismissible';
 import './metronome.css';
 import {MetronomeMini,MetronomeMechanism,MetronomeSoundButton} from './MetronomeArtwork';
@@ -33,7 +34,7 @@ export function Metronome({audio,open,onOpen,onClose,disabled}) {
     setTempo(audio.setTempo(value));
   }
   return <div ref={container} inert={disabled} aria-hidden={disabled} className={`metronome-widget ${open?'is-open':''} ${holding?'is-held':''}`} style={{'--beat-period':`${60/tempo}s`}}>
-    {!open?<MetronomeMini tempo={tempo} angle={holding?0:swing*16} onOpen={onOpen}/>:<section className="metronome-menu" role="dialog" aria-label="Metronome">
+    {!open?<MetronomeMini tempo={tempo} angle={holding?0:swing*16} onOpen={onOpen}/>:<section className="metronome-menu" role="dialog" aria-label={t('Metronome')}>
       <MetronomeMechanism tempo={tempo} angle={holding?0:swing*12} railRef={rail} weightProps={{
         onPointerDown:event=>{if(event.button!==0||pointer.current!==null)return;event.preventDefault();event.currentTarget.setPointerCapture(event.pointerId);pointer.current=event.pointerId;setHolding(true);audio.holdTempo(true);},
         onPointerMove:event=>{if(pointer.current===event.pointerId)update(event);},
@@ -41,7 +42,7 @@ export function Metronome({audio,open,onOpen,onClose,disabled}) {
         onKeyDown:event=>{if(['ArrowUp','ArrowDown','Home','End'].includes(event.key)){event.preventDefault();audio.holdTempo(true);setHolding(true);setTempo(audio.setTempo(event.key==='Home'?40:event.key==='End'?208:audio.tempo+(event.key==='ArrowDown'?1:-1)));}},
         onKeyUp:event=>{if(['ArrowUp','ArrowDown','Home','End'].includes(event.key))finish();},onBlur:finish
       }}/>
-      <output className="metronome-tempo" aria-label="Tempo">{tempo} BPM</output>
+      <output className="metronome-tempo" aria-label={t('Tempo')}>{tempo} BPM</output>
       <MetronomeSoundButton sound={sound} onClick={()=>{audio.setMetronomeSound(!sound);setSound(!sound);}}/>
     </section>}
   </div>;

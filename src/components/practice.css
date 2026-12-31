@@ -241,7 +241,7 @@
 }
 
 /* Guided play keeps the instrument and its current action in the same view. */
-.practice-room .practice-exit,
+.practice-room .practice-exit { width:auto; min-width:44px; min-height:44px; flex-shrink:0; }
 .practice-room .caregiver-help-button,
 .practice-room .sound-help-button { min-width:44px; min-height:44px; flex-shrink:0; }
 .guided-header { min-height:54px; height:auto; gap:6px; padding:4px 8px; }

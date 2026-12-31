@@ -42,6 +42,7 @@ import {SCENE_VISITORS} from './utils/sceneVisitors.js';
 import {TRIAL_SCENES,editionAllowsTravel} from './utils/editions.js';
 import {SCENE_SOUNDS} from './audio/sceneSounds.js';
 import {eventSounds} from './data/events.js';
+import {t,useLanguage} from './i18n/index.js';
 
 const sceneIndexFor=id=>SCENES.findIndex(scene=>scene.id===id);
 const trialSceneSounds=['moo','tractor','bell','owl',...TRIAL_SCENES.flatMap(scene=>SCENE_VISITORS[scene].map(visitor=>visitor.sound))];
@@ -55,6 +56,7 @@ function initialInstruments(selected, preview = false,catalog=INSTRUMENTS) {
 }
 
 export default function App({developmentPreview}={}) {
+  useLanguage();
   const {trial,catalog,openMembership,membershipOpen}=useEdition();
   const trialPreferences=useTrialPreferences(trial);
   const audioRef = useRef(developmentPreview?.audio ?? null);
@@ -498,9 +500,9 @@ export default function App({developmentPreview}={}) {
       onGenreChange={trial?undefined:()=>changeGenre(environment.genres[(environment.genres.indexOf(genre)+1)%environment.genres.length])}
       onRotate={rotateScene} onCelestialSettled={()=>{if(started)for(const name of Object.keys(catalog))settle(name);}}
       showBike={showBike} onOpenMap={developmentPreview?undefined:openMap} bikeRef={bikeRef}/>
-    {started&&<YoungMusician child={musician} winter={environmentId==='arctic'} equipped={equipped?INSTRUMENTS[equipped].label:null} accepting={nearChild} onPractice={practiceEnabled?enterPractice:undefined}/>}
+    {started&&<YoungMusician child={musician} winter={environmentId==='arctic'} equipped={equipped?t(INSTRUMENTS[equipped].label):null} accepting={nearChild} onPractice={practiceEnabled?enterPractice:undefined}/>}
     <div className="instrument-layer">
-      {settings.selected.map(name=>{const i=instruments[name];return <Instrument key={name} name={name} label={i.label} x={i.x} y={i.y} active={i.active} equipped={equipped===name} sliding={dragging!==name} onEquip={()=>equip(name)} onToggle={toggle}
+      {settings.selected.map(name=>{const i=instruments[name];return <Instrument key={name} name={name} label={t(i.label)} x={i.x} y={i.y} active={i.active} equipped={equipped===name} sliding={dragging!==name} onEquip={()=>equip(name)} onToggle={toggle}
         onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={pointerCancel}/>;}) }
     </div>
     </div>

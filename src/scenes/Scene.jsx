@@ -1,4 +1,5 @@
 import {EventObjects} from '../components/Events';
+import {t} from '../i18n/index.js';
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { FarmScene } from './FarmScene';
 import { GardenScene } from './GardenScene';
@@ -56,7 +57,7 @@ export function InteractiveObject({ sound, audio, label, className='', onActivat
     setPulse(true);
   };
   const delay = Math.max(-0.1, (startsAt - performance.now()) / 1000);
-  return <>{REACTIONS[sound] && <style href={`reaction-${sound}`} precedence="reactions">{reactionCss(sound)}</style>}<button ref={controlRef} type="button" aria-label={label} aria-haspopup={onActivate?'dialog':undefined} title={label} data-sound={sound} data-habitat={OBJECT_PLACEMENT[sound]?.habitat} style={size?sceneObjectStyle(sound,size):undefined} className={`interactive-object ${className} ${pulse?'is-tapped':''}`} onClick={tap}>
+  return <>{REACTIONS[sound] && <style href={`reaction-${sound}`} precedence="reactions">{reactionCss(sound)}</style>}<button ref={controlRef} type="button" aria-label={t(label)} aria-haspopup={onActivate?'dialog':undefined} title={t(label)} data-sound={sound} data-habitat={OBJECT_PLACEMENT[sound]?.habitat} style={size?sceneObjectStyle(sound,size):undefined} className={`interactive-object ${className} ${pulse?'is-tapped':''}`} onClick={tap}>
     <span key={taps} className={`object-reaction ${pulse ? 'reacting' : ''}`} style={sound === 'water' ? { animationDuration: `${WATER_DURATION}s`, animationDelay: `${delay}s` } : undefined} onAnimationEnd={event => { if(event.target === event.currentTarget) setPulse(false); }}><ObjectArt type={sound} /></span>
     {pulse && (sound === 'water' ? <svg key={`effect-${taps}`} className="object-effect water-drops" viewBox="0 0 160 140" aria-hidden="true">
       {WATER_DROP_TIMES.map(impact => <g key={impact}>
@@ -120,7 +121,7 @@ export function Scene({ worldSize, sceneIndex, playing, audio, onRotate, onGenre
     <LandscapeArt key={scene.id} worldSize={worldSize} scene={scene.id} phase={phase} genre={genre} genreTransition={genreTransition} onGenreChange={onGenreChange}/>
     <SceneLayoutContext.Provider value={worldSize?{...worldSize,scene:scene.id}:null}>
       <SceneComponent key={`${scene.id}-objects-${playing?'play':'menu'}`} audio={sceneAudio} />
-      {showBike&&<InteractiveObject sound="bikeBell" label="Open travel map with the bicycle" audio={sceneAudio} onActivate={onOpenMap} controlRef={bikeRef}/>}
+      {showBike&&<InteractiveObject sound="bikeBell" label={t('Open travel map with the bicycle')} audio={sceneAudio} onActivate={onOpenMap} controlRef={bikeRef}/>}
       {playing&&<EventObjects key={scene.id} scene={scene.id} audio={sceneAudio} size={worldSize} onPlaced={onCelestialSettled}/>}
     </SceneLayoutContext.Provider>
     {onRotate&&<CelestialControl scene={scene.id} phase={phase} settled={settled} />}

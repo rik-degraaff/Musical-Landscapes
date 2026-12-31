@@ -3,6 +3,7 @@ import App from '../App.jsx';
 import {EditionContext} from '../components/EditionContext.js';
 import {FULL_EDITION,TRIAL_CATALOG} from '../utils/editions.js';
 import {useMembership} from './useMembership.js';
+import {useLanguage} from '../i18n/index.js';
 import {MembershipDialog} from './MembershipDialog.jsx';
 
 const inviteKey='farmjam-pending-invite-v1';
@@ -23,6 +24,7 @@ function readArrival() {
 }
 
 export function PwaApp() {
+  useLanguage();
   const [arrival]=useState(readArrival);
   const [invite,setInvite]=useState(arrival.invite);
   const [open,setOpen]=useState(Boolean(arrival.invite||arrival.checkout));

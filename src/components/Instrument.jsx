@@ -1,4 +1,5 @@
 import React from 'react';
+import {t} from '../i18n/index.js';
 import { InstrumentArt } from './InstrumentArt';
 import { NoteParticles } from './NoteParticles';
 
@@ -26,7 +27,7 @@ export function Instrument({
       tabIndex={0}
       aria-label={label}
       aria-pressed={active}
-      title={equipped?'Tap to toggle music; double-tap to practice; drag away to put down':label}
+      title={equipped?t('Tap to toggle music; double-tap to practice; drag away to put down'):label}
       onClick={event=>{if(event.detail===0)onToggle(name);}}
       onKeyDown={event => {
         if(!event.repeat&&event.key.toLowerCase()==='e'){event.preventDefault();onEquip();return;}

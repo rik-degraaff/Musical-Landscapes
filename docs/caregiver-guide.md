@@ -30,6 +30,10 @@ The age range suggests a starting complexity, adapts the first view in practice,
 
 Use the pencil beside a profile to change its name, age range, and appearance. These edits remain a draft until saved. Cancel discards the draft. Deleting a profile requires a separate confirmation and removes its settings from this device or browser. Profiles are stored locally.
 
+## Language
+
+FarmJam starts in your device’s language when it is supported, and otherwise in English. To change it, open **Settings** and use **Language** at the top. This setting is always written in English and is visible on every Settings tab, so you can find it again after choosing a language you cannot read. **Device language** follows the device again. The choice applies to everyone who plays on this device.
+
 ## Settings in the full version
 
 From the child menu, open **Settings** without starting audio. The tabs are:

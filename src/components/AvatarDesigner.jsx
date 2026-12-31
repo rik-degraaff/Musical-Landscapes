@@ -1,4 +1,5 @@
 import React from 'react';
+import {t} from '../i18n/index.js';
 import {Copy} from 'lucide-react';
 import {AVATAR_OPTIONS,AVATAR_COLORS,normalizeAvatar} from '../utils/children';
 import {ChildAvatar} from './ChildAvatar';
@@ -11,20 +12,20 @@ const COLOR_LABELS={skin:['Light','Warm','Tan','Deep','Light golden','Golden bei
 export function AvatarDesigner({avatar,age='5to7',onChange,name=''}) {
   const look=normalizeAvatar(avatar);
   const update=(field,value)=>onChange({...look,[field]:value});
-  const styles=(field,label)=><fieldset className="avatar-style-options"><legend>{label}</legend><div>{AVATAR_OPTIONS[field].map(value=><label key={value} className={look[field]===value?'is-selected':''}><input type="radio" name={`avatar-${field}`} value={value} checked={look[field]===value} onChange={()=>update(field,value)}/><ChildAvatar avatar={{...look,[field]:value}} age={age} aria-hidden="true" role="presentation"/><span>{STYLE_LABELS[value]}</span></label>)}</div></fieldset>;
+  const styles=(field,label)=><fieldset className="avatar-style-options"><legend>{t(label)}</legend><div>{AVATAR_OPTIONS[field].map(value=><label key={value} className={look[field]===value?'is-selected':''}><input type="radio" name={`avatar-${field}`} value={value} checked={look[field]===value} onChange={()=>update(field,value)}/><ChildAvatar avatar={{...look,[field]:value}} age={age} aria-hidden="true" role="presentation"/><span>{t(STYLE_LABELS[value])}</span></label>)}</div></fieldset>;
   const palette=(key,label)=>{
     const field=key==='hair'?'hairColor':key;
-    return <fieldset className="avatar-palette"><legend>{label}</legend><div>{AVATAR_COLORS[key].map((color,index)=><label key={color} className={look[field]===color?'is-selected':''} style={{'--swatch':color}} title={`${label}: ${COLOR_LABELS[key][index]}`}><input type="radio" name={`avatar-${field}`} value={color} aria-label={`${label}: ${COLOR_LABELS[key][index]}`} checked={look[field]===color} onChange={()=>update(field,color)}/><span aria-hidden="true"/></label>)}</div></fieldset>;
+    return <fieldset className="avatar-palette"><legend>{t(label)}</legend><div>{AVATAR_COLORS[key].map((color,index)=><label key={color} className={look[field]===color?'is-selected':''} style={{'--swatch':color}} title={`${t(label)}: ${t(COLOR_LABELS[key][index])}`}><input type="radio" name={`avatar-${field}`} value={color} aria-label={`${t(label)}: ${t(COLOR_LABELS[key][index])}`} checked={look[field]===color} onChange={()=>update(field,color)}/><span aria-hidden="true"/></label>)}</div></fieldset>;
   };
   return <div className="avatar-designer">
-    <div className="avatar-live-preview"><ChildAvatar avatar={look} age={age} aria-label={name?`${name}'s avatar`:'Child avatar preview'}/>{name&&<strong>{name}</strong>}</div>
+    <div className="avatar-live-preview"><ChildAvatar avatar={look} age={age} aria-label={name?t('{name}\'s avatar',{name}):t('Child avatar preview')}/>{name&&<strong>{name}</strong>}</div>
     <div className="avatar-designer-options">
       {styles('hair','Hair style')}
       <div className="avatar-palette-row">{palette('hair','Hair color')}{palette('eyes','Eye color')}{palette('skin','Skin tone')}</div>
       {styles('top','Top style')}
       <div className="avatar-palette-row">{palette('topPrimary','Top primary color')}{palette('topSecondary','Top secondary color')}</div>
       {styles('bottom','Bottom style')}
-      <button type="button" className="avatar-match-colors" title="Match both bottom colors to the top" onClick={()=>onChange({...look,bottomPrimary:look.topPrimary,bottomSecondary:look.topSecondary})}><Copy size={16}/>Match top colors</button>
+      <button type="button" className="avatar-match-colors" title={t('Match both bottom colors to the top')} onClick={()=>onChange({...look,bottomPrimary:look.topPrimary,bottomSecondary:look.topSecondary})}><Copy size={16}/>{t('Match top colors')}</button>
       <div className="avatar-palette-row">{palette('bottomPrimary','Bottom primary color')}{palette('bottomSecondary','Bottom secondary color')}</div>
     </div>
   </div>;

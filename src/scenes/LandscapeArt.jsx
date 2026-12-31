@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import {t} from '../i18n/index.js';
 import { celestialPosition } from '../utils/dayCycle';
 import { ART } from '../data/artStyle';
 import { landscapeMetrics, habitatAnchor, landmarkGeometry, cloudLayouts } from '../utils/sceneComposition';
@@ -94,7 +95,7 @@ export function LandscapeArt({ scene, phase, worldSize, genre='folk', genreTrans
       {dusk && <g fill="#fff6d8" opacity=".7"><circle cx="210" cy="105" r="2.5"/><circle cx="420" cy="78" r="2"/><circle cx="800" cy="118" r="2.5"/><circle cx="1250" cy="90" r="2"/></g>}
       <g fill="none" stroke="#638b93" strokeWidth="3" strokeLinecap="round"><path d="M415 142q10-12 20 0q10-12 20 0 M476 170q8-10 16 0q8-10 16 0" /></g>
     </>}
-    <g className={`scenery-cloud${cloudPulse?' is-tapped':''}`} {...(onGenreChange?{role:'button',tabIndex:0,'aria-label':'Change music weather',onClick:changeWeather,onKeyDown:event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();changeWeather(event);}}}:{'aria-hidden':true})} onAnimationEnd={()=>setCloudPulse(false)} fill={cloudColor}>
+    <g className={`scenery-cloud${cloudPulse?' is-tapped':''}`} {...(onGenreChange?{role:'button',tabIndex:0,'aria-label':t('Change music weather'),onClick:changeWeather,onKeyDown:event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();changeWeather(event);}}}:{'aria-hidden':true})} onAnimationEnd={()=>setCloudPulse(false)} fill={cloudColor}>
       {cloudLayouts(size,scene).map(({x,y,scale},index)=><CloudShape key={index} index={index} x={x/size.width*1440} y={y/size.height*900} stretch={stretch} scale={cloudScale[index]*scale*900/size.height} opacity={cloudOpacity[index]}/>)}
     </g>
     {/* Wishing lanterns rise here, behind the hills. */}

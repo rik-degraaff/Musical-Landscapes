@@ -1,4 +1,5 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
+import {t} from '../i18n/index.js';
 import {InstrumentActions} from './GameButtons';
 import { AVAILABLE_INSTRUMENTS as INSTRUMENTS } from '../utils/music';
 import { PIANO_NOTES, MARIMBA_NOTES } from '../utils/performance';
@@ -14,7 +15,7 @@ import {useInputReset} from './useInputReset';
 import {equippedProfile} from '../utils/difficulty';
 import {HarmonyHints} from './HarmonyHints';
 
-export function PressControl({ label, className='', onPress, onRelease=()=>{}, onActivate, children, style, swipeNote, demoPressed=false, held=false }) {
+export function PressControl({ label, className='', onPress, onRelease=()=>{}, onActivate, children, style, swipeNote, note=swipeNote, chord, demoPressed=false, held=false }) {
   const owners=useRef(new Set());
   const [pressed,setPressed]=useState(false);
   const buttonRef=useRef(null);
@@ -30,7 +31,7 @@ export function PressControl({ label, className='', onPress, onRelease=()=>{}, o
     return ()=>{window.clearTimeout(activationTimer.current);for(const token of [...owners.current])releaseRef.current(token);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);window.removeEventListener('pointermove',lostMouse,true);};
   },[]);
   useInputReset(()=>{window.clearTimeout(activationTimer.current);const held=[...owners.current];owners.current.clear();setPressed(false);held.forEach(onRelease);});
-  return <button ref={buttonRef} type="button" aria-label={label} aria-pressed={pressed||held} data-practice-cue={demoPressed||undefined} data-swipe-note={swipeNote} className={`${className} ${pressed||demoPressed?'pressed':''}`} style={style}
+  return <button ref={buttonRef} type="button" aria-label={label} aria-pressed={pressed||held} data-practice-cue={demoPressed||undefined} data-swipe-note={swipeNote} data-note={note} data-chord={chord} className={`${className} ${pressed||demoPressed?'pressed':''}`} style={style}
     onClick={event=>{
       // Pointer/swipe and held-key paths already played. Accessibility activation
       // sends a click without either path, so give it one bounded owned pulse.
@@ -54,7 +55,7 @@ function Keyboard({ audio, notes, kind, options, cue, focused }) {
   return <div ref={kind==='flute'?undefined:surface} className={`manual-keyboard ${kind}${focused?' focused-keyboard':''}`} style={{'--white-count':focused?notes.length:whiteCount}}>
     {notes.map(note=>{
       const sharp=note.includes('#');if(!sharp)whiteIndex++;
-      return <PressControl key={note} swipeNote={kind==='flute'?undefined:note} demoPressed={cue?.note===note||Boolean(cue?.notes?.includes(note))} label={`${kind==='marimba'?'Marimba bar':kind==='flute'?'Flute note':'Piano key'} ${note}`} className={`note-key ${sharp?'sharp-key':'natural-key'}`}
+      return <PressControl key={note} swipeNote={kind==='flute'?undefined:note} demoPressed={cue?.note===note||Boolean(cue?.notes?.includes(note))} note={note} label={t(kind==='marimba'?'Marimba bar {note}':kind==='flute'?'Flute note {note}':'Piano key {note}',{note})} className={`note-key ${sharp?'sharp-key':'natural-key'}`}
         style={focused?undefined:sharp?{left:`${Math.min((whiteIndex+.68)/whiteCount*100,100-.64/whiteCount*100)}%`,width:`${.64/whiteCount*100}%`}:{gridColumn:whiteIndex+1}}
         onPress={token=>kind==='marimba'?audio.manualStrike(note,`${note}-${token}`):audio.manualNoteOn(note,`${note}-${token}`)}
         onRelease={token=>{if(kind!=='marimba')audio.manualNoteOff(`${note}-${token}`);}}><span hidden={!options.noteLabels}>{note}</span>{kind==='marimba'&&<i className="bar-bolt"/>}</PressControl>;
@@ -66,7 +67,7 @@ function Drums({ audio, options, profile, cue }) {
   const pads=[['hat','Hi-hat'],['crash','Crash cymbal'],['ride','Ride cymbal'],['tom','High tom'],['floorTom','Floor tom'],['rim','Rim'],['snare','Snare'],['kick','Kick drum'],['clap','Hand clap'],['shaker','Shaker']];
   return <div className="manual-drums">
     <svg className="drum-stands" viewBox="0 0 1000 230" preserveAspectRatio="none" aria-hidden="true"><g stroke="#7c9495" strokeWidth="5" fill="none"><path d="M130 45v130l-55 45m55-45l55 45M835 45v130l-55 45m55-45l55 45M340 87v75l-55 45m55-45l45 45M680 87v75l-50 45m50-45l50 45M475 156l-32 61m115-61l32 61"/></g></svg>
-    {pads.filter(([hit])=>profile.hits.includes(hit)).map(([hit,label])=><PressControl key={hit} demoPressed={cue?.note===hit||Boolean(cue?.notes?.includes(hit))} label={label} className={`drum-pad pad-${hit}`} onPress={token=>audio.manualNoteOn(hit,`${hit}-${token}`,hit==='hat'?.5:.7)}><span hidden={!options.noteLabels}>{label}</span><b className="drum-lug one"/><b className="drum-lug two"/></PressControl>)}
+    {pads.filter(([hit])=>profile.hits.includes(hit)).map(([hit,label])=><PressControl key={hit} demoPressed={cue?.note===hit||Boolean(cue?.notes?.includes(hit))} label={t(label)} className={`drum-pad pad-${hit}`} onPress={token=>audio.manualNoteOn(hit,`${hit}-${token}`,hit==='hat'?.5:.7)}><span hidden={!options.noteLabels}>{t(label)}</span><b className="drum-lug one"/><b className="drum-lug two"/></PressControl>)}
   </div>;
 }
 
@@ -119,7 +120,7 @@ export function PerformancePanel({ name, audio, root, onClose, options={complexi
     }
     const notes=cue.notes??[cue.note];
     for(const button of panelRef.current.querySelectorAll('.note-key,.drum-pad')) {
-      if(notes.some(note=>button.getAttribute('aria-label')?.endsWith(` ${note}`))||button.classList.contains(`pad-${cue.note}`))flashInput(button,name==='piano'?cue.duration*1000:0,'autoplay-hit');
+      if(notes.some(note=>button.dataset.note===note)||button.classList.contains(`pad-${cue.note}`))flashInput(button,name==='piano'?cue.duration*1000:0,'autoplay-hit');
     }
     if(['guitar','ukulele'].includes(name))(cue.fingering??guitarInputs(notes)).forEach(input=>flashInput(panelRef.current.querySelectorAll('.playable-string')[input.string],0,'autoplay-hit'));
   },[cue,name]);
@@ -128,8 +129,8 @@ export function PerformancePanel({ name, audio, root, onClose, options={complexi
     window.addEventListener('blur',stop);document.addEventListener('visibilitychange',hidden);
     return ()=>{if(audio.manualInstrument===name)stop();window.removeEventListener('blur',stop);document.removeEventListener('visibilitychange',hidden);};
   },[audio]);
-  return <section ref={panelRef} inert={settingsOpen} className={`performance-panel performance-${name}`} aria-label={`${INSTRUMENTS[name].label} play surface`}>
+  return <section ref={panelRef} inert={settingsOpen} className={`performance-panel performance-${name}`} aria-label={t('{instrument} play surface',{instrument:t(INSTRUMENTS[name].label)})}>
     <InstrumentSurface name={name} audio={audio} root={root} options={options} profile={profile} cue={cue}/>
-    <header><h2>{INSTRUMENTS[name].label}</h2><HarmonyHints hostRef={panelRef} plan={harmonyPlan} root={root} name={name} profile={profile} options={options}/><output className="autoplay-notes" hidden={!options.playbackNotes}>{autoplay?(cue?.notes??(cue?.note?[cue.note]:[])).join(' + '):''}</output><InstrumentActions onNext={nextPhrase} onReturn={onClose} canNext={profile.phrases.length>=2}/></header>
+    <header><h2>{t(INSTRUMENTS[name].label)}</h2><HarmonyHints hostRef={panelRef} plan={harmonyPlan} root={root} name={name} profile={profile} options={options}/><output className="autoplay-notes" hidden={!options.playbackNotes}>{autoplay?(cue?.notes??(cue?.note?[cue.note]:[])).join(' + '):''}</output><InstrumentActions onNext={nextPhrase} onReturn={onClose} canNext={profile.phrases.length>=2}/></header>
   </section>;
 }

@@ -17,6 +17,7 @@ Start with [README.md](README.md) for setup and [docs/architecture.md](docs/arch
 - Preserve authored, deterministic music behavior and the current scene-change downbeat boundary.
 - Follow the shared illustration palette, contour/detail hierarchy, habitat anchors, and responsive size tiers in `docs/visual-standards.md`. Inspect assets in the full landscape as well as in isolation.
 - Keep genre tone and articulation in composition style data and movement plans. Bound within-genre colour below genre differences, blend at existing transitions, and route manual and sampled voices through the same owned tone path. Keep accents gentle for young children; do not add distortion or unbounded gain.
+- Pass every visible or spoken text through `src/i18n` and keep all dictionaries complete. Keep the Language setting itself in English and visible on every Settings tab.
 - Select the smallest relevant checks from `docs/contributing.md`. Do not report historical gate results as current verification.
 
 ## Efficient validation

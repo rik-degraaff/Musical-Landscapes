@@ -1,4 +1,5 @@
 import React,{useLayoutEffect,useRef,useState} from 'react';
+import {t} from '../i18n/index.js';
 import {X} from 'lucide-react';
 import {ENVIRONMENTS} from '../data/environments';
 import {BikeRider,MAP_DESTINATIONS,MAP_RIDE_POINTS,MAP_ROUTES,MAP_HEIGHT,MAP_WIDTH,TravelMapArt} from './TravelMapArt';
@@ -82,16 +83,16 @@ export function TravelMap({child,environment,onDepart,onArrive,onClose}) {
         </div>)}
       </div>
       <div className="travel-map-content">
-        <h2 id="travel-map-title">Travel map</h2>
-        <button ref={closeButton} type="button" className="travel-map-close" aria-label="Close travel map" onClick={close}><X size={24}/></button>
+        <h2 id="travel-map-title">{t('Travel map')}</h2>
+        <button ref={closeButton} type="button" className="travel-map-close" aria-label={t('Close travel map')} onClick={close}><X size={24}/></button>
         {Object.entries(MAP_DESTINATIONS).map(([id,{x,y}])=><button type="button" className="travel-map-place" key={id} data-place={id}
           style={{left:`${x/MAP_WIDTH*100}%`,top:`${y/MAP_HEIGHT*100}%`}}
           aria-current={id===environment?'location':undefined} aria-disabled={id===origin||phase!=='ready'}
-          onClick={()=>depart(id)}><span>{ENVIRONMENTS[id].name}</span></button>)}
+          onClick={()=>depart(id)}><span>{t(ENVIRONMENTS[id].name)}</span></button>)}
         <div ref={rider} className="travel-map-rider" data-direction={direction} aria-hidden="true">
           <BikeRider child={child} travelling={moving} winter={origin==='arctic'||destination==='arctic'}/>
         </div>
-        <p className="travel-map-caption" role="status">{moving?`Riding to the ${ENVIRONMENTS[destination].name}…`:phase==='closing'&&environment!==origin?`Arrived at the ${ENVIRONMENTS[environment].name}`:'Choose where to ride'}</p>
+        <p className="travel-map-caption" role="status">{moving?t('Riding to the {place}…',{place:t(ENVIRONMENTS[destination].name)}):phase==='closing'&&environment!==origin?t('Arrived at the {place}',{place:t(ENVIRONMENTS[environment].name)}):t('Choose where to ride')}</p>
       </div>
     </div>
   </dialog>;

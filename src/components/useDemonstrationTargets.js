@@ -8,7 +8,7 @@ export function elementLocation(host,element,x=.5,y=.5) {
 
 export function cueControl(host,cue) {
   const notes=cue?.notes??[cue?.note];
-  return [...host.querySelectorAll('.note-key,.drum-pad,.panflute-pipe')].find(button=>notes.some(note=>note&&(button.getAttribute('aria-label')?.endsWith(` ${note}`)||button.classList.contains(`pad-${note}`))))
+  return [...host.querySelectorAll('.note-key,.drum-pad,.panflute-pipe')].find(button=>notes.some(note=>note&&(button.dataset.note===note||button.classList.contains(`pad-${note}`))))
     ??host.querySelector('.playable-string,.flute-key-Eb,.trumpet-embouchure');
 }
 

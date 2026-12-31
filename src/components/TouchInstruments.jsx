@@ -1,4 +1,5 @@
 import React,{useRef} from 'react';
+import {t} from '../i18n/index.js';
 import {useSwipeNotes} from './useSwipeNotes';
 import './touch-instruments.css';
 
@@ -12,10 +13,10 @@ export function TouchInstrument({name,audio,profile,options,cue,PressControl}) {
   const attack=(note,token)=>harp?audio.manualStrike(note,`${note}-${token}`,.65):audio.manualNoteOn(note,token,.6);
   useSwipeNotes(surface,attack,(_,token)=>{if(!harp)audio.manualNoteOff(token);});
   const active=Boolean(cue?.note||cue?.notes?.length);
-  return <div ref={surface} className={`touch-instrument touch-${name} ${active?'is-sounding':''}`} role="group" aria-label={harp?'Harp strings':'Accordion keys'}>
+  return <div ref={surface} className={`touch-instrument touch-${name} ${active?'is-sounding':''}`} role="group" aria-label={harp?t('Harp strings'):t('Accordion keys')}>
     {!harp&&<div className="accordion-bellows" aria-hidden="true"><i/><i/><i/><i/><i/></div>}
     <div className="touch-note-bank" style={{'--note-columns':columns,'--note-rows':Math.ceil(notes.length/columns)}}>
-      {notes.map((note,index)=><PressControl key={note} label={`${harp?'Harp string':'Accordion key'} ${note}`} swipeNote={note}
+      {notes.map((note,index)=><PressControl key={note} label={t(harp?'Harp string {note}':'Accordion key {note}',{note})} swipeNote={note}
         className={`note-key ${harp?'harp-string':'accordion-key'} ${note.includes('#')?'accidental-note':'scale-note'}`}
         style={{'--string-height':`${94-(index%columns)/Math.max(1,columns-1)*34}%`}}
         demoPressed={cue?.note===note||Boolean(cue?.notes?.includes(note))}

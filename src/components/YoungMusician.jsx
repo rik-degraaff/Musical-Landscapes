@@ -1,4 +1,5 @@
 import React,{useEffect,useRef} from 'react';
+import {t} from '../i18n/index.js';
 import {ChildAvatar} from './ChildAvatar';
 import {AGE_SIZES,DEFAULT_AVATAR} from '../utils/children';
 
@@ -28,7 +29,7 @@ export function YoungMusician({ child,equipped, accepting,onPractice,winter }) {
     document.addEventListener('pointerdown',down,true);document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',cancel,true);
     return ()=>{document.removeEventListener('pointerdown',down,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cancel,true);};
   },[]);
-  return <div ref={element} id="young-musician" data-child-name={child?.name} style={{scale:AGE_SIZES[child?.age]??1}} className={`young-musician ${equipped?'equipped':''} ${accepting?'accepting':''}`} role={onPractice?'button':undefined} tabIndex={onPractice?0:undefined} aria-label={onPractice?(equipped?`Practice with ${equipped}`:'Enter practice room'):undefined} title={onPractice?'Double-tap to practice':undefined} onClick={event=>{if(event.detail===0)onPractice?.();}} onKeyDown={event=>{if(!event.repeat&&['Enter',' '].includes(event.key)){event.preventDefault();onPractice?.();}}}>
+  return <div ref={element} id="young-musician" data-child-name={child?.name} style={{scale:AGE_SIZES[child?.age]??1}} className={`young-musician ${equipped?'equipped':''} ${accepting?'accepting':''}`} role={onPractice?'button':undefined} tabIndex={onPractice?0:undefined} aria-label={onPractice?(equipped?t('Practice with {instrument}',{instrument:equipped}):t('Enter practice room')):undefined} title={onPractice?t('Double-tap to practice'):undefined} onClick={event=>{if(event.detail===0)onPractice?.();}} onKeyDown={event=>{if(!event.repeat&&['Enter',' '].includes(event.key)){event.preventDefault();onPractice?.();}}}>
     <YoungMusicianArt child={child} winter={winter}/>
   </div>;
 }

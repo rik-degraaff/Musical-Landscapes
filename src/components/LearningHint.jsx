@@ -1,4 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {t} from '../i18n/index.js';
 import {Lightbulb} from 'lucide-react';
 import {GesturePointer} from './GesturePointer';
 import {gestureFrame} from '../utils/gestures';
@@ -6,7 +7,7 @@ import './live-coach.css';
 import {AVAILABLE_INSTRUMENTS as INSTRUMENTS} from '../utils/music';
 
 export function LearningBeacon({hint,onOpen}) {
-  return <button key={hint.id} className="learning-beacon" aria-label={`Learn something new: ${hint.title}`} onClick={onOpen}><Lightbulb size={21}/><span>Something to try</span></button>;
+  return <button key={hint.id} className="learning-beacon" aria-label={t('Learn something new: {title}',{title:t(hint.title)})} onClick={onOpen}><Lightbulb size={21}/><span>{t('Something to try')}</span></button>;
 }
 
 export function LearningHint({hint,instruments,equipped,practice,suspended,onComplete,onClose}) {
@@ -59,7 +60,7 @@ export function LearningHint({hint,instruments,equipped,practice,suspended,onCom
       if(event.type==='keydown'&&(event.repeat||!['Enter',' '].includes(event.key)))return;
       if(event.type==='pointerdown'&&event.button!==0)return;
       if(step==='ready') {
-        if(event.target.closest('.practice-hear-action')||event.target.closest('.practice-run-button')?.getAttribute('aria-label')==='Start repeating')onComplete(hint.id);
+        if(event.target.closest('.practice-hear-action')||event.target.closest('.practice-run-button')?.dataset.run==='repeat')onComplete(hint.id);
         return;
       }
       if(stringed&&step==='play') {
@@ -90,11 +91,11 @@ export function LearningHint({hint,instruments,equipped,practice,suspended,onCom
   if(suspended)return null;
   return <div className={`live-coach ${practice?'coach-in-practice':''}`} data-hint={hint.id} data-step={step}>
     {frame&&<><GesturePointer frame={frame} className="coach-hand"/>{frame.reduced&&frame.end&&<svg className="coach-route" aria-hidden="true"><path d={`M${frame.start.x},${frame.start.y} L${frame.end.x},${frame.end.y}`}/><circle cx={frame.end.x} cy={frame.end.y} r="12"/></svg>}</>}
-    <div className="coach-caption" style={!practice&&frame?.captionBottom?{top:'auto',bottom:8}:undefined}><p role="status">{text}</p><button onClick={()=>setReplay(value=>value+1)}>Replay gesture</button><button onClick={onClose}>Stop hint</button></div>
+    <div className="coach-caption" style={!practice&&frame?.captionBottom?{top:'auto',bottom:8}:undefined}><p role="status">{t(text)}</p><button onClick={()=>setReplay(value=>value+1)}>{t('Replay gesture')}</button><button onClick={onClose}>{t('Stop hint')}</button></div>
   </div>;
 }
 
 export function PlayActions({instruments,onEquip,onPractice}) {
   const [instrument,setInstrument]=useState(instruments[0]);
-  return <section><h3>Try it from here</h3><div className="learning-actions"><label>Instrument <select aria-label="Instrument to play yourself" value={instrument} onChange={event=>setInstrument(event.target.value)}>{instruments.map(id=><option key={id} value={id}>{INSTRUMENTS[id].label}</option>)}</select></label><button className="learning-action" onClick={()=>onEquip(instrument)}>Play it yourself</button>{onPractice&&<button className="learning-action" onClick={onPractice}>Open practice</button>}</div><p>{onPractice?'These buttons offer another way to equip an instrument or visit practice.':'Use this to equip an instrument.'}</p></section>;
+  return <section><h3>{t('Try it from here')}</h3><div className="learning-actions"><label>{t('Instrument')} <select aria-label={t('Instrument to play yourself')} value={instrument} onChange={event=>setInstrument(event.target.value)}>{instruments.map(id=><option key={id} value={id}>{t(INSTRUMENTS[id].label)}</option>)}</select></label><button className="learning-action" onClick={()=>onEquip(instrument)}>{t('Play it yourself')}</button>{onPractice&&<button className="learning-action" onClick={onPractice}>{t('Open practice')}</button>}</div><p>{onPractice?t('These buttons offer another way to equip an instrument or visit practice.'):t('Use this to equip an instrument.')}</p></section>;
 }

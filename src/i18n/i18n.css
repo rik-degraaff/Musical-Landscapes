@@ -1,0 +1,9 @@
+/* The heading may shrink, but the language setting must stay visible at every size. */
+.settings-dialog .settings-head h2 { min-width:0;overflow:hidden; }
+.language-picker { display:flex;align-items:center;gap:6px;flex:none;margin-inline:8px;font-size:13px;font-weight:800; }
+.settings-dialog .language-picker select { width:min(190px,28vw);min-height:28px;padding:2px 6px;border:1px solid #a87b24;border-radius:6px;background:#fffdf4;color:#334e42;font:inherit; }
+/* Reading areas mirror for right-to-left scripts. Landscapes, keys, strings and beats keep their real order. */
+[data-text-direction=rtl] :is(.settings-dialog,.parent-guide,.trial-menu-note,.start-empty,.save-status,.coach-caption,.practice-visit-trigger,.guided-prompt) { direction:rtl; }
+[data-text-direction=rtl] :is(.guide-illustration,.gesture-demo .guide-illustration,.settings-dialog input[type=range],.settings-volume output) { direction:ltr; }
+/* Letter spacing breaks joined scripts, and capitals do not exist in them. */
+:is([lang=ar],[lang=hi],[lang=bn]) :is(h1,h2,h3,p,span,strong,small,button,label,legend) { letter-spacing:0; }

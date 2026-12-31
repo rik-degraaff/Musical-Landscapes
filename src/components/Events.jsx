@@ -1,4 +1,5 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {t,currentLanguage} from '../i18n/index.js';
 import {createPortal} from 'react-dom';
 import {PartyPopper} from 'lucide-react';
 import {CaregiverDialog} from './CaregiverDialog';
@@ -31,31 +32,37 @@ function useEvents(){
   return events;
 }
 
-const dateLabel=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',timeZone:'UTC'});
+// Keeps the device's regional format when it already uses the chosen language.
+function dateFormatter() {
+  const language=currentLanguage();
+  const regional=new Intl.DateTimeFormat().resolvedOptions().locale.split('-')[0]===language;
+  return new Intl.DateTimeFormat(regional?undefined:language,{month:'short',day:'numeric',timeZone:'UTC'});
+}
 export function EventNotice({trial}){
   const events=useEvents();
   const [open,setOpen]=useState(false);
   if(!events.length)return null;
-  const names=events.map(event=>event.name).join(' + ');
+  const names=events.map(event=>t(event.name)).join(' + ');
+  const dateLabel=dateFormatter();
   return <>
-    <button type="button" className="event-notice" aria-haspopup="dialog" aria-label={`Celebration guide: ${names}`} title={names} onClick={()=>setOpen(true)}>
+    <button type="button" className="event-notice" aria-haspopup="dialog" aria-label={t('Celebration guide: {names}',{names})} title={names} onClick={()=>setOpen(true)}>
       <PartyPopper size={18} aria-hidden="true"/><span>{names}</span>
     </button>
     {/* Outside the start menu: a dialog nested in that scroller can lose one-finger scrolling. */}
-    {open&&createPortal(<CaregiverDialog title="Current celebrations" onClose={()=>setOpen(false)} footer={<button onClick={()=>setOpen(false)}>Back to main menu</button>}>
+    {open&&createPortal(<CaregiverDialog title={t('Current celebrations')} onClose={()=>setOpen(false)} footer={<button onClick={()=>setOpen(false)}>{t('Back to main menu')}</button>}>
       <div className="event-guide">
         {events.map(({id,name,about,start,end,objects})=><section key={id}>
-          <h3>{name}</h3>
-          <p className="event-dates">In FarmJam {dateLabel.format(start)} – {dateLabel.format(end)}</p>
-          <p>{about}</p>
-          <p>Find these in the landscapes and tap them:</p>
+          <h3>{t(name)}</h3>
+          <p className="event-dates">{t('In FarmJam {start} – {end}',{start:dateLabel.format(start),end:dateLabel.format(end)})}</p>
+          <p>{t(about)}</p>
+          <p>{t('Find these in the landscapes and tap them:')}</p>
           <ul>{objects.map(({scene,type,label,does})=><li key={scene}>
             <span className="event-thumb"><EventArt type={type}/></span>
-            <span><strong>{label}</strong><small>{ENVIRONMENTS[sceneEnvironment(scene)].name} · {SCENES.find(value=>value.id===scene).name}{trial&&!TRIAL_SCENES.includes(scene)&&' (full game)'}</small><span>{does}.</span></span>
+            <span><strong>{t(label)}</strong><small>{t(ENVIRONMENTS[sceneEnvironment(scene)].name)} · {t(SCENES.find(value=>value.id===scene).name)}{trial&&!TRIAL_SCENES.includes(scene)&&` ${t('(full game)')}`}</small><span>{t('{action}.',{action:t(does)})}</span></span>
           </li>)}</ul>
         </section>)}
-        {trial&&<p>The trial includes Sunny Farm and Sleepy Night.</p>}
-        <p className="event-dates">Dates can vary by community.</p>
+        {trial&&<p>{t('The trial includes Sunny Farm and Sleepy Night.')}</p>}
+        <p className="event-dates">{t('Dates can vary by community.')}</p>
       </div>
     </CaregiverDialog>,document.body)}
   </>;
@@ -82,7 +89,7 @@ function EventToy({object:{type,label},geometry,audio,onShow}) {
     if(sky)onShow({kind:sky,turn,from:{x:x+(from[0]/160-.5)*width,y:y+(from[1]/140-.5)*height,unit:width/160}},event.currentTarget);
     setTapped({turn:turn+1,flights});
   }
-  return <button type="button" className="event-object" data-event-object={type} aria-label={label} title={label} onClick={tap}
+  return <button type="button" className="event-object" data-event-object={type} aria-label={t(label)} title={t(label)} onClick={tap}
     style={{left:`${x-width/2}px`,top:`${y-height/2}px`,width:`${width}px`,height:`${height}px`}}>
     <EventArt type={type} turn={turn} flights={flights} floe={floe}/>
   </button>;

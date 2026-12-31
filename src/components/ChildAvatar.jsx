@@ -1,4 +1,5 @@
 import React from 'react';
+import {t} from '../i18n/index.js';
 import {ART} from '../data/artStyle';
 import {AGE_SIZES,normalizeAvatar} from '../utils/children';
 
@@ -24,7 +25,7 @@ export function ChildAvatar({avatar,age='5to7',className='',winter=false,...prop
   const bodySize=AGE_SIZES[age]??AGE_SIZES['5to7'];
   const outline=ART.ink;
   const attributes=Object.fromEntries(Object.entries(look).map(([key,value])=>[`data-avatar-${key.replace(/[A-Z]/g,letter=>`-${letter.toLowerCase()}`)}`,value]));
-  return <svg viewBox="0 0 130 170" xmlns="http://www.w3.org/2000/svg" className={`child-avatar ${className}`} strokeLinecap="round" strokeLinejoin="round" role="img" aria-label="Child avatar" data-age={age} data-avatar-winter={winter?true:undefined} {...attributes} {...props}>
+  return <svg viewBox="0 0 130 170" xmlns="http://www.w3.org/2000/svg" className={`child-avatar ${className}`} strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={t('Child avatar')} data-age={age} data-avatar-winter={winter?true:undefined} {...attributes} {...props}>
     <ellipse data-avatar-region="shadow" cx="65" cy={79+83*bodySize} rx={25*bodySize} ry="4" fill={ART.ink} opacity=".12"/>
     <g data-avatar-part="hair-back" data-avatar-style={look.hair}>
     {look.hair==='ponytail'&&<path d="M88 29C118 20 123 58 101 78L93 68C105 55 105 42 90 42Z" fill={look.hairColor} stroke={outline} strokeWidth="2"/>}

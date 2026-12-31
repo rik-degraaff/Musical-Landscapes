@@ -1,6 +1,6 @@
 // Each discovery is [scene, artwork, name, what a tap does]. Artwork lives in
 // src/scenes/EventArt.jsx; EVENT_TOYS pairs it with a sound and any sky show.
-const events = {
+export const EVENTS = {
   christmas: ['Christmas', 'Christians celebrate the birth of Jesus. Many families decorate trees and exchange gifts.',
     ['farm','present','Wrapped present','The lid lifts and a teddy bear pops up'],
     ['dawn','tree','Christmas tree','The lights switch on one by one'],
@@ -107,7 +107,7 @@ export function activeEvents(now = new Date()) {
   const result = [];
   function add(id,date,length=1) {
     if(today < date-3*day || today > date+(length+2)*day)return;
-    const [name,about,...objects] = events[id];
+    const [name,about,...objects] = EVENTS[id];
     result.push({id,name,about,objects:objects.map(([scene,type,label,does])=>({scene,type,label,does})),start:new Date(date-3*day),end:new Date(date+(length+2)*day)});
   }
   for(let offset=-10;offset<=3;offset++){

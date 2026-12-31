@@ -1,4 +1,5 @@
 import React,{useState} from 'react';
+import {t} from '../i18n/index.js';
 import {Play,RotateCcw} from 'lucide-react';
 import {GuideIllustration} from './GuideIllustration';
 import './learning.css';
@@ -13,8 +14,8 @@ export function GestureDemo({gesture='tap',target='instrument',instrument='piano
   const kind=target==='weather'?'weather':target==='sun'?'sun':target==='metronome'?'metronome':target==='avatar'?'profile':gesture==='drag'?'equip':'surface';
   return <figure className="gesture-demo">
     <GuideIllustration key={replay} kind={kind} instrument={instrument} child={child} gesture={gesture} demonstrating={playing}/>
-    <figcaption>{instruction}</figcaption>
-    <button type="button" onClick={()=>{setPlaying(true);setReplay(value=>value+1);}}>{playing?<RotateCcw size={16}/>:<Play size={16}/>}<span>{playing?'Replay demonstration':'Show me'}</span></button>
-    <p className="gesture-static-note">Follow the hand. Numbered marks show where a movement starts and ends. Try it when you return to play.</p>
+    <figcaption>{t(instruction)}</figcaption>
+    <button type="button" onClick={()=>{setPlaying(true);setReplay(value=>value+1);}}>{playing?<RotateCcw size={16}/>:<Play size={16}/>}<span>{playing?t('Replay demonstration'):t('Show me')}</span></button>
+    <p className="gesture-static-note">{t('Follow the hand. Numbered marks show where a movement starts and ends. Try it when you return to play.')}</p>
   </figure>;
 }

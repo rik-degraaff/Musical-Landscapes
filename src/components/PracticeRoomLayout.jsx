@@ -1,4 +1,5 @@
 import React from 'react';
+import {t} from '../i18n/index.js';
 import {Hand,Music} from 'lucide-react';
 import {PracticeRoomArt} from './PracticeRoomArt';
 import {YoungMusicianArt} from './YoungMusician';
@@ -11,13 +12,13 @@ import './practice.css';
 
 /** One header and spatial arrangement for live practice and passive guide state. */
 export function PracticeRoomHeader({child,name,selected,companions={},phrases,phraseIndex,onInstrument,onPhrase,onHelp,onSoundHelp,audioStatus,soundMuted,onClose,metronome,onGuided}) {
-  return <header className="practice-topbar"><HelpButton onOpen={onHelp}/><SoundHelpButton status={audioStatus} muted={soundMuted} onOpen={onSoundHelp}/><h1 className="practice-room-title"><Music size={22}/>Farm Practice</h1>
-    <div className="practice-lineup" role="group" aria-label="Musician and instruments">
-      <div className="practice-musician" data-child-name={child?.name}><YoungMusicianArt child={child}/><InstrumentArt type={name}/><span>{INSTRUMENTS[name].label}</span></div>
-      <div className="practice-neighbors" aria-label="Other landscape instruments">{selected.filter(instrument=>instrument!==name).map(instrument=><button key={instrument} className={companions[instrument]!==undefined?'is-accompanying':''} aria-label={`Switch to ${INSTRUMENTS[instrument].label}`} title={companions[instrument]!==undefined?`${INSTRUMENTS[instrument].label}, phrase ${companions[instrument]+1}`:`Practice ${INSTRUMENTS[instrument].label}`} onClick={()=>onInstrument(instrument)}><InstrumentArt type={instrument}/></button>)}</div>
+  return <header className="practice-topbar"><HelpButton onOpen={onHelp}/><SoundHelpButton status={audioStatus} muted={soundMuted} onOpen={onSoundHelp}/><h1 className="practice-room-title"><Music size={22}/>{t('Farm Practice')}</h1>
+    <div className="practice-lineup" role="group" aria-label={t('Musician and instruments')}>
+      <div className="practice-musician" data-child-name={child?.name}><YoungMusicianArt child={child}/><InstrumentArt type={name}/><span>{t(INSTRUMENTS[name].label)}</span></div>
+      <div className="practice-neighbors" aria-label={t('Other landscape instruments')}>{selected.filter(instrument=>instrument!==name).map(instrument=><button key={instrument} className={companions[instrument]!==undefined?'is-accompanying':''} aria-label={t('Switch to {instrument}',{instrument:t(INSTRUMENTS[instrument].label)})} title={companions[instrument]!==undefined?t('{instrument}, phrase {number}',{instrument:t(INSTRUMENTS[instrument].label),number:companions[instrument]+1}):t('Practice {instrument}',{instrument:t(INSTRUMENTS[instrument].label)})} onClick={()=>onInstrument(instrument)}><InstrumentArt type={instrument}/></button>)}</div>
     </div>
     <PracticeSelectors name={name} onInstrument={onInstrument} phraseIndex={phraseIndex} onPhrase={onPhrase} phrases={phrases}/>
-    {metronome}{onGuided&&<button className="practice-guided-switch" aria-label="Guided practice" title="Guided practice" onClick={onGuided}><Hand size={18}/></button>}<PracticeExit onClose={onClose}/>
+    {metronome}{onGuided&&<button className="practice-guided-switch" aria-label={t('Guided practice')} title={t('Guided practice')} onClick={onGuided}><Hand size={18}/></button>}<PracticeExit onClose={onClose}/>
   </header>;
 }
 

@@ -1,4 +1,5 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
+import {t} from '../i18n/index.js';
 import {editionPracticeProfile} from '../utils/practiceComposition';
 import {useEdition} from './EditionContext';
 import {noteMidi} from '../utils/autoplay';
@@ -41,7 +42,7 @@ export function PracticeRoom({initialInstrument,child,audio,onClose,blocked,...p
     return ()=>window.removeEventListener('keydown',navigate);
   },[]);
   const shared={...props,child,audio,name,onInstrument:setName,onClose,blocked,room,roomProps:{
-    role:'dialog','aria-modal':true,'aria-label':'Farm practice room',inert:blocked,
+    role:'dialog','aria-modal':true,'aria-label':t('Farm practice room'),inert:blocked,
   }};
   return full
     ?<FullPractice {...shared} initialStage={full.stage} initialPhrase={full.phrase} challenge={full.challenge} onGuided={()=>setFull(null)}/>
@@ -97,7 +98,7 @@ function FullPractice({child,audio,audioStatus,soundMuted,onSoundHelp,name,onIns
     const bounds=room.current.getBoundingClientRect();
     const surface=room.current.querySelector('.practice-surface-host').getBoundingClientRect();
     const controls=[...room.current.querySelectorAll('.practice-surface-host button')];
-    const control=controls.find(button=>button.getAttribute('data-swipe-note')===note||button.getAttribute('aria-label')?.endsWith(` ${note}`)||button.classList.contains(`pad-${note}`));
+    const control=controls.find(button=>button.dataset.note===note||button.classList.contains(`pad-${note}`));
     const target=control?.getBoundingClientRect();
     const recent=inputLocation.current;
     const point=recent&&performance.now()-recent.time<500?recent:target?{x:target.left+target.width/2,y:target.top+target.height*.55}:{x:surface.left+surface.width/2,y:surface.top+surface.height*.6};
@@ -255,8 +256,8 @@ function FullPractice({child,audio,audioStatus,soundMuted,onSoundHelp,name,onIns
       onInstrument={instrument=>{cancel();setPhraseIndex(0);onInstrument(instrument);}} onPhrase={index=>{cancel();setPhraseIndex(index);}} onHelp={()=>onHelp(name,stage)} onClose={onClose} onGuided={onGuided}
       metronome={<Metronome audio={audio} open={metronomeOpen} onOpen={()=>setMetronomeOpen(true)} onClose={()=>setMetronomeOpen(false)}/>}/>}
     notice={caregiverNotice} stage={stage} onStage={index=>{cancel();setStage(index);}}
-    readout={<PracticeReadout target={stage===1&&complete?'Finished':countingIn?(beat<0?'Ready':`Count ${beat+1}`):options.playbackNotes?targetNotes.join(' + ')||'Ready':'Ready'} accessibleCue={options.playbackNotes?undefined:targetNotes.join(' and ')} feedback={feedback}><PracticeProgress beat={beat} progress={progress} max={steps.length}/></PracticeReadout>}
-    transport={<><PracticeTransport stage={stage} running={running} finite={finite} summary={summary} complete={complete} onToggle={()=>running?stopAttempt():startAttempt()} onRestart={reset} onNext={()=>{if(stage===3){onClose();return;}cancel();setStage(stage+1);}}/>{summary&&!running&&stage>1&&<details className="practice-attempt-details"><summary>Attempt details</summary>{summary.hits} of {summary.total} actions · {summary.percent}%</details>}</>}
+    readout={<PracticeReadout target={stage===1&&complete?'Finished':countingIn?(beat<0?'Ready':t('Count {number}',{number:beat+1})):options.playbackNotes?targetNotes.join(' + ')||'Ready':'Ready'} accessibleCue={options.playbackNotes?undefined:targetNotes.join(` ${t('and')} `)} feedback={feedback}><PracticeProgress beat={beat} progress={progress} max={steps.length}/></PracticeReadout>}
+    transport={<><PracticeTransport stage={stage} running={running} finite={finite} summary={summary} complete={complete} onToggle={()=>running?stopAttempt():startAttempt()} onRestart={reset} onNext={()=>{if(stage===3){onClose();return;}cancel();setStage(stage+1);}}/>{summary&&!running&&stage>1&&<details className="practice-attempt-details"><summary>{t('Attempt details')}</summary>{t('{hits} of {total} actions',summary)} · {summary.percent}%</details>}</>}
     phraseTrack={<PracticePhraseTrack showNotes={options.playbackNotes} events={stage===1?steps:phrase.events} current={stage===1?(complete?-1:step):(target?.eventIndex??-1)} preview={invitation&&!invitation.open?invitation.cue.eventIndex:-1} completed={stage===1?step:0} results={stage>1?results:[]}/>}
     surface={<div className="practice-surface-host" data-timed-cue={stage===0&&Boolean(cue)}><PracticeDuration remaining={cue?1:0}/><InstrumentSurface key={`${name}:${phraseIndex}:${stage}`} name={name} audio={audio} root={root} options={options} profile={profile} cue={target} practice/></div>}
     feedback={<PracticeFeedback items={feedbackItems} onExpire={expireFeedback}/>}

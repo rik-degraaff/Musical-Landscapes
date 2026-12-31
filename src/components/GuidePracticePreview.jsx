@@ -2,6 +2,7 @@ import React,{useRef} from 'react';
 import {PracticeRoomHeader,PracticeRoomLayout} from './PracticeRoomLayout';
 import {ScaledGamePreview} from './ScaledGamePreview';
 import {PracticeProgress,PracticeTransport,PracticeReadout,PracticePhraseTrack,PracticeDuration} from './PracticeRoomControls';
+import {t} from '../i18n/index.js';
 import {MetronomeMini} from './MetronomeArtwork';
 import {DEFAULT_INSTRUMENTS} from '../utils/music';
 import {GuideInstrumentSurface,silentAudio} from './GuideInstrumentSurface';
@@ -86,7 +87,7 @@ function GuidePracticeRoom({instrument,child,stage='Listen',focus,detail=false,e
     header={<PracticeRoomHeader child={child} name={instrument} selected={selected} companions={companions} phrases={profile.phrases} phraseIndex={phraseIndex} onInstrument={noop} onPhrase={noop} onHelp={noop} onClose={noop} onGuided={noop}
       metronome={<div className="metronome-widget"><MetronomeMini angle={state.running&&!reduced?-Math.cos(elapsed/600*Math.PI)*16:0}/></div>}/>}
     stage={exit?2:index} onStage={noop}
-    readout={<PracticeReadout target={state.countIn?`Count ${state.beat+1}`:state.complete?'Finished':(displayOptions.playbackNotes&&notes)||'Ready'} feedback={{tone:state.complete?'correct':'pending',text:exit?action:state.feedback}}><PracticeProgress progress={state.progress} max={phrase.events.length} beat={index===1?-1:state.beat}/></PracticeReadout>}
+    readout={<PracticeReadout target={state.countIn?t('Count {number}',{number:state.beat+1}):state.complete?'Finished':(displayOptions.playbackNotes&&notes)||'Ready'} feedback={{tone:state.complete?'correct':'pending',text:exit?action:state.feedback}}><PracticeProgress progress={state.progress} max={phrase.events.length} beat={index===1?-1:state.beat}/></PracticeReadout>}
     transport={<PracticeTransport stage={exit?2:index} running={exit?exitStep===0:state.running} summary={exit&&exitStep===1?{hits:2,total:4,percent:50}:null} complete={state.complete} onToggle={noop} onRestart={noop} onNext={noop}/>}
     phraseTrack={<PracticePhraseTrack showNotes={displayOptions.playbackNotes} events={phrase.events} current={state.cue?state.index:-1} completed={state.progress}/>}
     surface={<div className="practice-surface-host" data-timed-cue={index===0&&!!state.cue} style={{'--cue-remaining':`${state.remaining*100}%`}}><PracticeDuration remaining={state.remaining}/><GuideInstrumentSurface instrument={instrument} options={displayOptions} practice cue={state.cue} bare/></div>}
