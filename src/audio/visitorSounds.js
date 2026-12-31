@@ -1,10 +1,9 @@
-import {whistle, strike, drop, splash, air, WOOD, CRYSTAL, renderSound} from './foley.js';
+import {whistle, strike, drop, splash, air, wingbeat, WOOD, CRYSTAL, renderSound} from './foley.js';
 
 export const VISITOR_SOUNDS = ['sheep', 'horse', 'bee', 'woodpecker', 'duck', 'otter', 'cicada', 'balloon', 'fox', 'badger', 'moth', 'shootingStar', 'dove', 'deer'];
 
 export const VISITOR_RECORDINGS = {
   sheep: { file: 'visitor-sheep.mp3', url: 'https://cdn.freesound.org/previews/710/710300_201532-hq.mp3', source: 'https://freesound.org/people/michaelperfect/sounds/710300/', license: 'CC0-1.0', verified: '2026-10-11', duration: 1.825, gain: 0.85, fadeIn: 0.015, fadeOut: 0.08 },
-  horse: { file: 'visitor-horse.mp3', url: 'https://cdn.freesound.org/previews/656/656661_14434814-hq.mp3', source: 'https://freesound.org/people/dontwanttobehere/sounds/656661/', license: 'CC0-1.0', verified: '2026-10-11', offset: 0.5, duration: 5.4, fadeIn: 0.025, fadeOut: 0.12 },
   duck: { file: 'visitor-duck.mp3', url: 'https://cdn.freesound.org/previews/719/719115_11244040-hq.mp3', source: 'https://freesound.org/people/OwennewO/sounds/719115/', license: 'CC0-1.0', verified: '2026-10-11', duration: 1.254, fadeIn: 0.015, fadeOut: 0.06 },
   fox: { file: 'visitor-fox.mp3', url: 'https://cdn.freesound.org/previews/537/537587_11971718-hq.mp3', source: 'https://freesound.org/people/craigsays/sounds/537587/', license: 'CC0-1.0', verified: '2026-10-11', offset: 6.3, duration: 2.8, fadeIn: 0.03, fadeOut: 0.12 },
   dove: { file: 'visitor-dove.mp3', url: 'https://cdn.freesound.org/previews/607/607243_887696-hq.mp3', source: 'https://freesound.org/people/D4XX/sounds/607243/', license: 'CC0-1.0', verified: '2026-10-11', duration: 1.598, fadeIn: 0.025, fadeOut: 0.1 },
@@ -16,6 +15,9 @@ export const VISITOR_FOLEY = {
     whistle(.04, .13, [1250,1900], { overtone: .22, gain: .5 }), whistle(.22, .17, [1500,2100,1500], { overtone: .22, gain: .5 }),
     [.5,.68,.86,1.04].map((at,index) => [strike(at, 830 + index % 2 * 60, WOOD, { gain: .85, click: .4 }), drop(at + .03, 700, { gain: .2 })]),
     splash(.4, { size: .6, gain: .5 }), splash(1.3, { size: .9, gain: .85 }), [1.74,1.82].map(at => drop(at, 620, { gain: .3 })),
+  ] },
+  moth: { duration: 1.8, space: .08, description: 'Soft, papery wingbeats, one for every flap.', sounds: [
+    [.04,.17,.3,.43,.56,.76,.89,1.02,1.15,1.34,1.47].map((at,index) => wingbeat(at, .12, 620, { gain: .7 + index % 3 * .15 })),
   ] },
   shootingStar: { duration: 2.6, space: .55, description: 'A breath of wind, a falling whistle and a trail of glass notes.', sounds: [
     whistle(.04, 1.05, [[0,2300],[.5,1350],[1,620]], { overtone: .06, breath: .25, vibrato: [8,.012], level: [0,1,.7,0], attack: .1, release: .3, gain: .4 }),

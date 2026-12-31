@@ -9,7 +9,7 @@ import {EventArt} from '../scenes/EventArt';
 import {EventSky} from '../scenes/EventSky';
 import './events.css';
 
-const SHOW_LIFE=11500,SHOW_LIMIT=4;
+const SHOW_LIFE=19500,SHOW_LIMIT=4;
 
 function useEvents(){
   const [events,setEvents]=useState(()=>activeEvents());

@@ -6,7 +6,7 @@ import ffmpeg from 'ffmpeg-static';
 import { SAMPLE_LIBRARY, DRUM_SAMPLES, sampleUrls } from '../src/audio/sampleLibrary.js';
 import { EVENT_SOUNDS, createEventSample } from '../src/audio/eventSounds.js';
 import { SCENE_SOUNDS, FIELD_RECORDINGS, createSceneSample, WATER_DROP_TIMES, WATER_DURATION } from '../src/audio/sceneSounds.js';
-import { SCENERY_RECORDINGS } from './scenery-recordings.mjs';
+import { LEVEL_CHANGES, SCENERY_RECORDINGS } from './scenery-recordings.mjs';
 import { editRecording } from './edit-recording.mjs';
 
 const root = new URL('../', import.meta.url);
@@ -68,18 +68,18 @@ for (const type of SCENE_SOUNDS) {
   wav(createSceneSample(type, rate), path(`public/audio/scenery/${type}.wav`));
 }
 
-for (const type of EVENT_SOUNDS) if (shouldRender(type)) wav(createEventSample(type, rate), path(`public/audio/scenery/${type}.wav`));
+for (const type of EVENT_SOUNDS) if (shouldRender(type) && !Object.hasOwn(SCENERY_RECORDINGS, type)) wav(createEventSample(type, rate), path(`public/audio/scenery/${type}.wav`));
 
 const files = [
   ...Object.keys(SAMPLE_LIBRARY).flatMap(name => Object.values(sampleUrls(name)).map(file => ({ file: `instruments/${file}`, group: name, target: -20 }))),
   ...Object.values(DRUM_SAMPLES).map(sample => ({ file: `instruments/drums/${sample.file}`, group: 'drums', target: -20 })),
-  ...[...SCENE_SOUNDS, ...EVENT_SOUNDS].map(type => ({ file: `scenery/${type}.wav`, group: type, target: type === 'water' ? -26 : -23 })),
+  ...[...SCENE_SOUNDS, ...EVENT_SOUNDS].map(type => ({ file: `scenery/${type}.wav`, group: type, target: type === 'water' ? -26 : -23 + (LEVEL_CHANGES[type] ?? 0) })),
 ];
 const report = {};
 const previous = process.argv.includes('--preserve-existing') ? JSON.parse(readFileSync(path('src/audio/audioLevels.json'),'utf8')) : {};
 for (const { file, group, target } of files) {
   const sha256 = createHash('sha256').update(readFileSync(path(`public/audio/${file}`))).digest('hex');
-  if (previous[file]?.sha256 === sha256) {
+  if (previous[file]?.sha256 === sha256 && previous[file].target === target) {
     report[file] = previous[file];
     continue;
   }

@@ -1,3 +1,5 @@
+import { air, creak, drop, splash } from '../src/audio/foley.js';
+
 // Real recordings behind the scenery sounds, and how each one is cut.
 //
 // clips: [from, to, at, gain = 1, speed = 1, file = the first file]. `from` and `to`
@@ -6,6 +8,7 @@
 // match the movements in src/scenes/reactions.js.
 // low/high: the band that is kept (Hz). clean: how far steady background noise is
 // turned down (dB). fade: seconds in and out of every cut.
+// foley: [gain, sounds] from src/audio/foley.js, laid under the cuts.
 const freesound = (id, by, preview, title) => ({ title, by, license: 'CC0-1.0', source: `https://freesound.org/people/${encodeURIComponent(by)}/sounds/${id}/`, url: preview });
 export const RECORDING_FILES = {
   'airplane-251971': freesound(251971, 'clif_creates', 'https://cdn.freesound.org/previews/251/251971_3530854-hq.mp3', 'Propeller Plane'),
@@ -17,7 +20,6 @@ export const RECORDING_FILES = {
   'bambooChimes-587294': freesound(587294, 'laffik', 'https://cdn.freesound.org/previews/587/587294_2305630-hq.mp3', 'bamboo wind chimes.wav'),
   'bat-546823': freesound(546823, 'Gammelsmurfen778', 'https://cdn.freesound.org/previews/546/546823_8947290-hq.mp3', 'Bat wings'),
   'bee-466795': freesound(466795, 'Breviceps', 'https://cdn.freesound.org/previews/466/466795_9159316-hq.mp3', 'Bumblebee'),
-  'bell-76405': freesound(76405, 'dsp9000', 'https://cdn.freesound.org/previews/76/76405_1020096-hq.mp3', 'Old Church Bell.wav'),
   'bird-827197': freesound(827197, 'JW_Audio', 'https://cdn.freesound.org/previews/827/827197_13183432-hq.mp3', 'BIRDSong_Blackcap, Recording 9 _JW Audio'),
   'chameleon-721074': freesound(721074, 'OZØNA', 'https://cdn.freesound.org/previews/721/721074_15644292-hq.mp3', 'Tongue pop'),
   'chimes-437336': freesound(437336, 'giddster', 'https://cdn.freesound.org/previews/437/437336_1738686-hq.mp3', 'Wind chimes 2 (loud)'),
@@ -44,8 +46,6 @@ export const RECORDING_FILES = {
   'macaw-875522': freesound(875522, 'loganzsound', 'https://cdn.freesound.org/previews/875/875522_16682330-hq.mp3', 'Macaw Squawks'),
   'monkey-400086': freesound(400086, 'Radio_fragola_gorizia', 'https://cdn.freesound.org/previews/400/400086_7681954-hq.mp3', 'monkeys3.wav'),
   'moose-486554': freesound(486554, 'gleith', 'https://cdn.freesound.org/previews/486/486554_2795485-hq.mp3', 'Moose_Elk.mp3'),
-  'morpho-402781': freesound(402781, 'FunWithSound', 'https://cdn.freesound.org/previews/402/402781_6456158-hq.mp3', 'Butterfly Wings Fluttering 1.wav'),
-  'moth-131340': freesound(131340, 'nahmandub', 'https://cdn.freesound.org/previews/131/131340_1513948-hq.mp3', 'Flying moth 2.wav'),
   'muskOx-873888': freesound(873888, 'timpet55', 'https://cdn.freesound.org/previews/873/873888_13154243-hq.mp3', 'Bison'),
   'orangutan-400085': freesound(400085, 'Radio_fragola_gorizia', 'https://cdn.freesound.org/previews/400/400085_7681954-hq.mp3', 'chimpanzee.wav'),
   'owl-655380': freesound(655380, 'faxfaxfax', 'https://cdn.freesound.org/previews/655/655380_12156778-hq.mp3', 'Tawny Owl'),
@@ -59,7 +59,6 @@ export const RECORDING_FILES = {
   'sled-369506': freesound(369506, 'Selector', 'https://cdn.freesound.org/previews/369/369506_270868-hq.mp3', 'Sleigh bells hit'),
   'snake-540162': freesound(540162, 'schreibsel', 'https://cdn.freesound.org/previews/540/540162_7898982-hq.mp3', 'Snake hissing.mp3'),
   'snowGoose-551469': freesound(551469, 'bittermelonheart', 'https://cdn.freesound.org/previews/551/551469_11910076-hq.mp3', 'Snow Geese'),
-  'snowShelter-681611': freesound(681611, 'bodallasfan888', 'https://cdn.freesound.org/previews/681/681611_14659423-hq.mp3', 'Snow Shovel; Driveway.wav'),
   'snowballs-167080': freesound(167080, 'Julien_Matthey', 'https://cdn.freesound.org/previews/167/167080_1535323-hq.mp3', 'JM_IMPACT_01c - Snow on cement.wav'),
   'snowballs-167081': freesound(167081, 'Julien_Matthey', 'https://cdn.freesound.org/previews/167/167081_1535323-hq.mp3', 'JM_IMPACT_01b - Snow on cement.wav'),
   'snowman-543385': freesound(543385, 'alexo400', 'https://cdn.freesound.org/previews/543/543385_9067890-hq.mp3', 'FOOT_STEPS_SNOW_HEAVY.wav'),
@@ -70,8 +69,15 @@ export const RECORDING_FILES = {
   'toucan-845715': freesound(845715, 'TheKingOfGeeks360', 'https://cdn.freesound.org/previews/845/845715_15895934-hq.mp3', 'Toucans - Keel-billed Toucan'),
   'tractor-149193': freesound(149193, 'videog', 'https://cdn.freesound.org/previews/149/149193_2688492-hq.mp3', 'tractor idling'),
   'treeFrog-620971': freesound(620971, 'fredrummer', 'https://cdn.freesound.org/previews/620/620971_13508740-hq.mp3', 'TreeFrog.wav'),
-  'vineSwing-664929': freesound(664929, 'vestibule-door', 'https://cdn.freesound.org/previews/664/664929_14100561-hq.mp3', 'rope leathery creaking.wav'),
-  'waterwheel-257745': freesound(257745, 'FillSoko', 'https://cdn.freesound.org/previews/257/257745_3025911-hq.mp3', 'water wheel'),
+  'cow-513565': freesound(513565, 'spurioustransients', 'https://cdn.freesound.org/previews/513/513565_2898771-hq.mp3', 'Cow moo #8'),
+  'creak-618084': freesound(618084, 'sit_walk', 'https://cdn.freesound.org/previews/618/618084_11204664-hq.mp3', '2022-02-06 wood creak 2.wav'),
+  'horse-149024': freesound(149024, 'foxen10', 'https://cdn.freesound.org/previews/149/149024_2581089-hq.mp3', 'Horse_Whinny.wav'),
+  'leaves-722981': freesound(722981, 'SamsCollegeAccount', 'https://cdn.freesound.org/previews/722/722981_15435613-hq.mp3', 'Leaves Rustling'),
+  'paper-632220': freesound(632220, 'golovlev.sound', 'https://cdn.freesound.org/previews/632/632220_3784464-hq.mp3', 'paper, thin, tracing, blueprint, rustle.wav'),
+  'rocket-336008': freesound(336008, 'Rudmer_Rotteveel', 'https://cdn.freesound.org/previews/336/336008_4921277-hq.mp3', 'Whistle and Explosion Single_Firework'),
+  'sleighBells-478601': freesound(478601, 'se2001', 'https://cdn.freesound.org/previews/478/478601_8472935-hq.mp3', 'Sleigh Bells Shaking'),
+  'squirt-571210': freesound(571210, 'TRP', 'https://cdn.freesound.org/previews/571/571210_97550-hq.mp3', '180916 Water gun squirts.wav'),
+  'waterwheel-885975': freesound(885975, 'hoshisato', 'https://cdn.freesound.org/previews/885/885975_17756109-hq.mp3', 'Rhythmic Wooden Waterwheel Turning in Stream'),
   'windmill-345846': freesound(345846, 'pcwvdmark', 'https://cdn.freesound.org/previews/345/345846_4622540-hq.mp3', 'Inside a traditional Dutch windmill, 2'),
   'windsock-448975': freesound(448975, 'GeorgeHopkins', 'https://cdn.freesound.org/previews/448/448975_1920058-hq.mp3', 'flag.wav'),
   'woodpecker-428146': freesound(428146, 'naturenotesuk', 'https://cdn.freesound.org/previews/428/428146_7455632-hq.mp3', 'Great Spotted Woodpecker'),
@@ -83,29 +89,27 @@ export const RECORDING_FILES = {
 };
 
 export const SCENERY_RECORDINGS = {
+  moo: { files: ['cow-513565'], duration: 3, low: 140, high: 5000, clean: 20, fade: [.12, .7], clips: [[6.95, 9.85, .03]] },
   // Farm
   tractor: { files: ['tractor-149193'], duration: 2.5, low: 45, high: 5000, clean: 0, fade: [.12, .45], clips: [[2, 4.45, .03]] },
   bird: { files: ['bird-827197'], duration: 1.75, low: 1200, clips: [[.12, .5, .03], [2.03, 2.56, .45], [4.05, 4.62, .97]] },
   frog: { files: ['frog-532235'], duration: 1.75, low: 180, high: 5000, clean: 16, fade: [.04, .1], clips: [[11.5, 12.15, .05], [12.3, 12.98, .9]] },
   windmill: { files: ['windmill-345846'], duration: 2.5, low: 90, high: 6000, clean: 6, fade: [.15, .4], clips: [[23.7, 26.1, .03]] },
-  bell: { files: ['bell-76405'], duration: 2.8, low: 120, clean: 6, fade: [.004, .8], clips: [[0, 2.75, .03]] },
   owl: { files: ['owl-655380'], duration: 2.2, low: 200, high: 4000, clips: [[4.58, 6.75, .02]] },
   chimes: { files: ['chimes-437336'], duration: 2.9, low: 300, high: 8000, fade: [.01, .8], clips: [[1.12, 3.95, .03]] },
   airplane: { files: ['airplane-251971'], duration: 3, low: 60, high: 5000, clean: 0, fade: [.7, 1], clips: [[12, 14.95, .03]] },
-  bat: { files: ['bat-546823'], duration: 1.8, firm: 9, low: 160, high: 7000, clips: [[6.7, 8.45, .03]] },
-  hedgehog: { files: ['hedgehog-528183'], duration: 2, low: 200, high: 7000, fade: [.04, .2], clips: [[.4, 2.36, .03]] },
+  bat: { files: ['bat-546823'], duration: 1.8, low: 160, high: 5500, fade: [.03, .25], clips: [[6.7, 8.45, .03]] },
+  hedgehog: { files: ['leaves-722981', 'hedgehog-528183'], duration: 2, low: 300, high: 7500, clean: 8, fade: [.05, .25], clips: [[2.05, 2.8, .04], [.12, .55, .8, .5], [.8, 1.35, 1.35, .45], [.9, 1.9, .9, .3, 1, 'hedgehog-528183']] },
   // Farm visitors
   bee: { files: ['bee-466795'], duration: 2.2, low: 110, high: 4500, clean: 8, fade: [.15, .35], clips: [[1.22, 3.36, .03]] },
   woodpecker: { files: ['woodpecker-428146'], duration: 1.6, low: 450, high: 4500, clean: 16, clips: [[2.45, 3.15, .02], [17.5, 18.2, .82, .9]] },
   cicada: { files: ['cicada-320113'], duration: 2.2, low: 1800, high: 7500, clean: 0, fade: [.4, .7], clips: [[8, 10.15, .03]] },
   balloon: { files: ['balloon-778358'], duration: 2.4, low: 60, high: 6000, clean: 0, fade: [.05, .3], clips: [[12.72, 13.72, .1], [13.9, 14.85, 1.32]] },
   badger: { files: ['badger-527390'], duration: 2.2, firm: 9, low: 700, high: 8000, clean: 14, fade: [.05, .25], clips: [[4.6, 6.75, .03]] },
-  moth: { files: ['moth-131340'], duration: 1.8, low: 110, high: 5000, fade: [.03, .2], clips: [[.32, 2.08, .02]] },
   deer: { files: ['deer-351113'], duration: 2.4, low: 220, high: 6000, clips: [[2.86, 3.76, .04], [5.27, 6.2, 1.36]] },
   // Jungle
   macaw: { files: ['macaw-875522'], duration: 1.75, low: 400, high: 5500, clips: [[.07, .5, .03], [.83, 1.27, .5], [2.63, 3.06, 1.16]] },
   toucan: { files: ['toucan-845715'], duration: 1.7, low: 400, high: 6000, clean: 14, clips: [[.16, .47, .04], [.76, 1.09, .4], [1.39, 1.72, .75], [.16, .47, 1.12, .9, .97]] },
-  morpho: { files: ['morpho-402781'], duration: 1.8, low: 900, high: 7500, clean: 16, fade: [.05, .25], clips: [[8.3, 10.05, .03]] },
   crocodile: { files: ['crocodile-527844'], duration: 2.1, low: 45, high: 4000, clean: 6, fade: [.08, .35], clips: [[4.35, 6.42, .02]] },
   monkey: { files: ['monkey-400086'], duration: 1.6, low: 220, high: 6000, clips: [[6.18, 6.33, .05, .6], [6.35, 6.5, .24, .7], [6.55, 6.71, .43, .75], [6.78, 7, .68], [7.13, 7.35, .93], [7.47, 7.76, 1.2]] },
   treeFrog: { files: ['treeFrog-620971'], duration: 1.6, low: 700, high: 7000, clean: 14, clips: [[.08, .4, .04], [1.23, 1.58, .36], [1.88, 2.23, .86], [2.48, 2.8, 1.2]] },
@@ -117,15 +121,17 @@ export const SCENERY_RECORDINGS = {
   tiger: { files: ['tiger-263115'], duration: 2.15, low: 70, high: 4500, clean: 14, fade: [.03, .2], clips: [[1.02, 2.4, .05], [1.55, 2.05, 1.5, .45, .94]] },
   leopard: { files: ['tiger-67357'], duration: 1.95, low: 90, high: 4500, clean: 14, fade: [.03, .12], clips: [[.22, .6, .05, 1, 1.12], [.4, .8, .49, .8, 1.05], [.22, .6, .93, .95, 1.1], [.4, .8, 1.37, .7, 1.03]] },
   gorilla: { files: ['gorilla-367821'], duration: 2, firm: 9, low: 55, high: 4500, clean: 12, fade: [.004, .1], clips: [[14.86, 16.7, .03]] },
-  orangutan: { files: ['orangutan-400085'], duration: 2.1, low: 220, high: 5500, fade: [.03, .25], clips: [[5.03, 7.08, .03]] },
+  orangutan: { files: ['orangutan-400085'], duration: 2.9, low: 130, high: 4200, fade: [.04, .35], clips: [[5.03, 7.08, .04, 1, .73]] },
   jungleOwl: { files: ['jungleOwl-465697'], duration: 2.1, low: 220, high: 4000, clean: 16, fade: [.03, .15], clips: [[2.07, 2.42, .05], [.17, 1.35, .62]] },
   fruitBat: { files: ['fruitBat-754020', 'bat-546823'], duration: 1.8, low: 900, high: 8000, clips: [[28.47, 29.1, .3], [1.37, 1.66, 1], [6.7, 8.4, .03, .35, 1, 'bat-546823']] },
   chameleon: { files: ['chameleon-721074'], duration: 2, firm: 9, low: 150, clips: [[0, .3, .2, .25, 1.5], [0, .3, .42, .3, 1.7], [0, .9, 1.08]] },
   snake: { files: ['snake-540162'], duration: 2, low: 1500, high: 8000, clean: 14, fade: [.06, .15], clips: [[.95, 2.4, .04], [.95, 1.5, 1.42, .6]] },
   cockatoo: { files: ['cockatoo-535815'], duration: 1.8, low: 450, high: 5500, clips: [[.02, .44, .03], [2.2, 2.66, .46], [.86, 1.55, .97, .9]] },
   peacock: { files: ['peacock-688203'], duration: 2.25, low: 350, high: 6000, clips: [[.32, 1.1, .04], [1.34, 2.05, .81]] },
-  waterwheel: { files: ['waterwheel-257745'], duration: 2.25, low: 80, high: 7000, clean: 0, fade: [.2, .5], clips: [[3, 5.2, .03]] },
-  vineSwing: { files: ['vineSwing-664929'], duration: 2.3, low: 120, high: 6000, clips: [[.6, 1.7, .05], [2.72, 3.85, 1.12]] },
+  waterwheel: { files: ['waterwheel-885975', 'creak-618084'], duration: 4.8, low: 180, high: 6500, clean: 0, fade: [.3, .7], clips: [[2, 6.7, .03, .55], [.3, .9, .5, .3, .62, 'creak-618084'], [1, 1.5, 1.75, .26, .55, 'creak-618084'], [.3, .9, 2.8, .28, .58, 'creak-618084']],
+    foley: [.6, [.35, .95, 1.55, 2.15, 2.75, 3.35, 3.95].map((at, index) => splash(at, { size: .75 + index % 3 * .15, gain: .55, bubbles: 10 }))] },
+  vineSwing: { files: ['creak-618084', 'leaves-722981'], duration: 2.3, low: 200, high: 6500, clean: 8, fade: [.08, .22], clips: [[.25, .9, .08, .5, .7], [1, 1.5, 1.2, .45, .66], [1.95, 2.8, .1, .5, 1, 'leaves-722981'], [.75, 1.6, 1.1, .5, 1, 'leaves-722981']],
+    foley: [.5, [creak(.1, .8, [150, 190, 140], { gain: .5 }), creak(1.2, .75, [165, 205, 145], { gain: .45 }), air(.1, .95, [320, 720, 300], { level: [0, 1, 0], gain: .8 }), air(1.05, 1, [320, 680, 300], { level: [0, 1, 0], gain: .8 })]] },
   bambooChimes: { files: ['bambooChimes-587294'], duration: 2.25, firm: 9, low: 250, clean: 14, fade: [.01, .5], clips: [[3.88, 6.05, .03]] },
   // Arctic
   sled: { files: ['sled-450847', 'sled-369506'], duration: 2.15, low: 120, high: 8000, fade: [.06, .3], clips: [[2.4, 4.5, .02, .8], ...[.08, .5, .9, 1.36].map((at, index) => [0, .75, at, .5 - index * .06, 1, 'sled-369506'])] },
@@ -136,8 +142,8 @@ export const SCENERY_RECORDINGS = {
   puffin: { files: ['puffin-736425'], duration: 1.85, low: 200, high: 4500, clean: 14, fade: [.05, .25], clips: [[1.6, 3.4, .03]] },
   snowGoose: { files: ['snowGoose-551469'], duration: 1.9, low: 450, high: 5000, clean: 8, fade: [.1, .4], clips: [[7.05, 8.9, .03]] },
   reindeer: { files: ['reindeer-758377'], duration: 2.05, low: 260, high: 4500, clean: 16, fade: [.03, .25], clips: [[4.62, 5.7, .04], [4.7, 5.25, 1.42, .5]] },
-  snowman: { files: ['snowman-543385'], duration: 2.15, low: 70, high: 7000, clips: [[.03, .4, .04], [1.18, 1.55, .34], [2.58, 3.1, .62, .6], [3.88, 4.55, 1.44]] },
-  muskOx: { files: ['muskOx-873888'], duration: 2.2, low: 55, high: 4000, clips: [[.72, 1.95, .05], [.1, .6, 1.4, .7]] },
+  snowman: { files: ['snowman-543385'], duration: 2.9, low: 70, high: 5500, fade: [.02, .1], clips: [[.03, .4, .05, .8, .85], [1.18, 1.55, .5, .8, .85], [2.58, 3.1, .92, .5, .85], [3.88, 4.55, 2.02, .9, .85]] },
+  muskOx: { files: ['muskOx-873888'], duration: 2.2, firm: 9, low: 120, high: 4500, clips: [[.72, 1.95, .05], [.1, .6, 1.4, .8]] },
   moose: { files: ['moose-486554'], duration: 2.15, low: 120, high: 4500, clean: 14, clips: [[.83, 2.1, .05], [13.32, 13.8, 1.58, .5]] },
   arcticFox: { files: ['visitor-fox'], duration: 1.9, low: 300, high: 5500, clean: 14, fade: [.02, .15], clips: [[15.08, 15.68, .03, 1, 1.25], [17.2, 17.9, .55, 1, 1.3]] },
   icicles: { files: ['icicles-677718'], duration: 2.45, firm: 9, low: 200, high: 8500, fade: [.01, .5], clips: [[5.05, 7.45, .03]] },
@@ -147,11 +153,24 @@ export const SCENERY_RECORDINGS = {
   lantern: { files: ['lantern-516740'], duration: 2.2, low: 250, high: 8000, clips: [[3.9, 4.6, .04], [8.75, 9.2, .9, .7], [9.8, 10.25, 1.35, .5]] },
   raven: { files: ['raven-328846'], duration: 1.85, low: 380, high: 5000, clean: 14, clips: [[1.47, 1.86, .03], [2.02, 2.42, .43], [2.62, 3.02, .95, .7]] },
   windsock: { files: ['windsock-448975'], duration: 2.2, low: 90, high: 6000, fade: [.06, .35], clips: [[8.72, 10.88, .02]] },
-  iceChimes: { files: ['iceChimes-193823'], duration: 2.7, low: 300, high: 9500, fade: [.003, .5], clips: [[.05, 1.5], [.18, 1.89], [.4, 2.25], [.54, 3], [.86, 1.89], [1.1, 1.5], [1.44, 2.25], [1.82, 3]].map(([at, speed], index) => [7.27, 8.9, at, .9 - index * .07, speed]) },
+  iceChimes: { files: ['iceChimes-193823'], duration: 2.7, low: 400, high: 12000, fade: [.003, .5], clips: [[.05, 1.5], [.18, 1.89], [.4, 2.25], [.54, 3], [.86, 1.89], [1.1, 1.5], [1.44, 2.25], [1.82, 3]].map(([at, speed], index) => [7.27, 8.9, at, .9 - index * .07, speed * 1.5]) },
   beluga: { files: ['beluga-noaa'], duration: 2.2, low: 700, high: 7000, clean: 18, fade: [.03, .15], clips: [[18.86, 19.47, .04], [27.72, 28.8, .66, .8], [21.5, 22.05, 1.36, .5]] },
   iceberg: { files: ['iceberg-342546'], duration: 2.35, low: 80, high: 8000, clips: [[.4, .72, .06, .5], [1.28, 1.72, .32, .6], [3.88, 4.55, .68], [4.78, 5.1, 1.4, .5], [5.92, 6.2, 1.72, .3]] },
-  orca: { files: ['orca-noaa'], duration: 2.35, low: 1000, high: 7000, clean: 18, fade: [.05, .4], clips: [[9.5, 11.75, .05]] },
+  orca: { files: ['orca-noaa'], duration: 3.1, low: 1000, high: 7000, clean: 18, fade: [.05, 1.3], clips: [[9.5, 12.5, .05]] },
   snowmobile: { files: ['snowmobile-560873'], duration: 2.35, low: 60, high: 5000, clean: 0, fade: [.2, .5], clips: [[2.95, 5.25, .03]] },
   seagull: { files: ['seagull-166707'], duration: 1.95, low: 600, high: 6000, clean: 14, clips: [[4.32, 4.62, .04], [4.82, 5.12, .37], [1.98, 2.24, .71], [2.29, 2.53, .95], [2.6, 2.84, 1.17], [2.92, 3.17, 1.38]] },
-  snowShelter: { files: ['snowShelter-681611'], duration: 2.15, low: 200, high: 7000, clips: [[.38, .65, .05], [.38, .65, .37, .9], [.8, 1.72, .6, .6], [8.48, 8.75, 1.5, .7]] },
+  horse: { files: ['horse-149024'], duration: 3.4, low: 220, high: 7000, clean: 14, fade: [.04, .3], clips: [[3.38, 6.68, .03]] },
+
+  // Holidays
+  fireworkRocket: { files: ['rocket-336008'], duration: 2.3, low: 90, high: 9000, clean: 0, fade: [.012, .3], clips: [[.2, 1.12, .02, .4], [1.15, 2.38, .93]] },
+  eventSleighBells: { files: ['sleighBells-478601'], duration: 2, low: 1200, high: 12000, clean: 10, fade: [.02, .35], clips: [[40.02, 41.95, .02]] },
+  eventPaper: { files: ['paper-632220'], duration: 2.2, low: 350, high: 7500, clean: 8, fade: [.08, .35], clips: [[.2, 1.95, .03], [3.65, 4.5, 1.3, .45]] },
+  eventSquirt: { files: ['squirt-571210'], duration: 1.8, low: 750, high: 9000, clean: 18, fade: [.03, .2], clips: [[2.2, 2.95, .05], [7.15, 7.95, .45, .8]],
+    foley: [.55, [.62, .7, .81, .9, 1.02, 1.13, 1.27, 1.42].map((at, index) => drop(at, 620 + index * 5 % 7 * 110, { gain: .7 - index * .06, seconds: .022 }))] },
+};
+
+// Louder or softer than the shared level, in dB, for sounds that carry too well or too little.
+export const LEVEL_CHANGES = {
+  bat: -7, hedgehog: -9, snowman: -4, snowballs: -7, muskOx: 3, moth: -5, morpho: -4,
+  eventPowder: -8, eventSugar: -9, eventPaper: -2, eventSpooky: -2,
 };

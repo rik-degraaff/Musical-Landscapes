@@ -40,8 +40,8 @@ test('foley rejects recording IDs, unknown IDs and invalid sample rates', () => 
 
 test('scene audio registers all visitors and forwards only original foley to the generator', () => {
   assert.deepEqual(SCENE_SOUNDS.slice(-14), VISITOR_SOUNDS);
-  assert.deepEqual(Object.keys(VISITOR_RECORDINGS), ['sheep', 'horse', 'duck', 'fox', 'dove']);
-  assert.deepEqual(Object.keys(VISITOR_FOLEY).sort(), ['otter', 'shootingStar']);
+  assert.deepEqual(Object.keys(VISITOR_RECORDINGS), ['sheep', 'duck', 'fox', 'dove']);
+  assert.deepEqual(Object.keys(VISITOR_FOLEY).sort(), ['moth', 'otter', 'shootingStar']);
   for (const type of VISITOR_SOUNDS) {
     if (Object.hasOwn(SCENERY_RECORDINGS, type)) {
       assert.throws(() => createSceneSample(type), /Unknown landscape sound/);

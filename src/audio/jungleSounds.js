@@ -1,4 +1,4 @@
-import {voice,whistle,air,strike,grains,drop,splash,CRYSTAL,renderSound} from './foley.js';
+import {voice,whistle,air,strike,grains,drop,splash,CRYSTAL,renderSound,wingbeat} from './foley.js';
 
 // Throat resonances: [frequency, sharpness, level]. Bigger animals sit lower.
 
@@ -13,9 +13,15 @@ const foley={
     voice(.82,.78,[82,96,74],{throat:[[360,4,1],[820,5,.4]],rough:.25,breath:.25,warmth:1100,attack:.1,release:.2,gain:2.04}),
     air(.82,.78,900,{beat:[24,.8],gain:.18}),
   ]},
+  morpho:{duration:1.8,space:.12,sounds:[
+    // Broad, slow wings: deeper and further apart than the moth.
+    [.06,.27,.48,.69,.95,1.21,1.45].map((at,index)=>wingbeat(at,.2,360,{gain:.8+index%2*.2})),
+  ]},
   sloth:{duration:2.2,sounds:[
-    // A long, sleepy yawn.
-    voice(.18,1.35,[[0,330],[.35,520],[1,250]],{throat:[[[420,900,430],5,1],[[1500,1250,900],7,.5]],breath:.3,rough:.06,warmth:1500,vibrato:[5,.012],attack:.25,release:.4,level:[.5,1,.35]}),
+    // A long, sleepy yawn that starts as a drowsy, breathy rasp.
+    air(.08,.75,[[0,520],[.5,1000],[1,800]],{q:1.1,level:[[0,0],[.35,1],[1,0]],attack:.18,release:.3,gain:1.1}),
+    voice(.1,.6,[96,128,190],{throat:[[430,3,1],[1050,4,.6],[2200,5,.2]],rough:.85,growl:.35,breath:.7,warmth:1500,attack:.18,release:.3,level:[.4,1,0],gain:1.1}),
+    voice(.18,1.35,[[0,330],[.35,520],[1,250]],{throat:[[[420,900,430],5,1],[[1500,1250,900],7,.5]],breath:.55,rough:.3,warmth:1300,vibrato:[5,.012],attack:.5,release:.4,level:[.5,1,.35]}),
     air(1.52,.5,[900,420],{level:[0,1,0],gain:.45}),grains(.1,.3,9,1500,{gain:.25}),grains(1.6,.4,10,1300,{gain:.22}),
   ]},
   firefly:{duration:1.9,space:.4,sounds:[

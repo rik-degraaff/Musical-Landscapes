@@ -22,7 +22,11 @@ function Fly({x,y,dx=0,up=50,fall=34,d=0,t=1.3,r=0,children}) {
   return <g transform={`translate(${x} ${y})`}><g className="ev-fly" style={{'--x':`${dx}px`,'--y':`${-up}px`,'--f':`${fall}px`,'--r':`${r}deg`,'--d':`${d}s`,'--t':`${t}s`}}>{children}</g></g>;
 }
 /** Something that rises from behind a box front, waits and slips back. */
-const Rise=({h=40,d=.2,t=2.4,children})=><g className="ev-rise" style={{'--h':`${h}px`,'--d':`${d}s`,'--t':`${t}s`}}>{children}</g>;
+function Rise({h=40,d=.2,t=2.4,floor=122,children}) {
+  const inside=useId();
+  // Nothing may show below the box it hides in.
+  return <><clipPath id={inside}><path d={`M-60-120H220V${floor}H-60Z`}/></clipPath><g clipPath={`url(#${inside})`}><g className="ev-rise" style={{'--h':`${h}px`,'--d':`${d}s`,'--t':`${t}s`}}>{children}</g></g></>;
+}
 const Star=({x=0,y=0,r=6,fill=ART.gold,...props})=><path transform={`translate(${x} ${y}) scale(${r/10})`} d="M0-10L2.9-3.6 9.7-3 4.6 1.6 6.1 8.4 0 4.8-6.1 8.4-4.6 1.6-9.7-3-2.9-3.6Z" fill={fill} stroke="none" {...props}/>;
 const Heart=({x=0,y=0,s=1,...props})=><path transform={`translate(${x} ${y}) scale(${s})`} d="M0 9C-15-2-11-13-4-12-1-11.5 0-8 0-7 0-8 1-11.5 4-12 11-13 15-2 0 9Z" {...props}/>;
 const Sparkle=({x,y,r=5,d=0,fill=ART.paper})=><g transform={`translate(${x} ${y})`}><path className="ev-twinkle" style={later(d)} d={`M0 ${-r}Q${r*.15} ${-r*.15} ${r} 0Q${r*.15} ${r*.15} 0 ${r}Q${-r*.15} ${r*.15} ${-r} 0Q${-r*.15} ${-r*.15} 0 ${-r}Z`} fill={fill} stroke="none"/></g>;
@@ -81,9 +85,9 @@ function Rocket({x,color,shade,tilt=0,y=0}) {
     <Detail><path d="M4 80q7 4 3 10"/></Detail>
   </g>;
 }
-function LanternPost({children}) {
-  return <><Shadow x={72} w={34}/><path d="M34 128V24Q34 12 48 12H84" stroke={ART.ink} strokeWidth="8.5"/><path d="M34 128V24Q34 12 48 12H84" stroke={ART.wood} strokeWidth="4.5"/><path d="M24 128H46" stroke={ART.ink} strokeWidth="5"/>
-    <g className="ev-swing" style={at(82,14)}>{children}</g></>;
+function LanternPost({reach=84,fixed,children}) {
+  return <><Shadow x={72} w={34}/><path d={`M34 128V24Q34 12 48 12H${reach}`} stroke={ART.ink} strokeWidth="8.5"/><path d={`M34 128V24Q34 12 48 12H${reach}`} stroke={ART.wood} strokeWidth="4.5"/><path d="M24 128H46" stroke={ART.ink} strokeWidth="5"/>
+    <g className="ev-swing" style={at(82,14)}>{children}</g>{fixed}</>;
 }
 function Bunny({body=ART.paper,inner=ART.pink}) {
   return <>
@@ -98,11 +102,24 @@ function DiyaLamp({x,y,s=1,d}) {
   </g>;
 }
 
-const FACES=[
-  <g key="a"><path d="M52 76L66 80 56 88ZM108 76L94 80 104 88ZM76 88L80 81 84 88Z"/><path d="M52 98Q80 112 108 98 102 118 80 118 58 118 52 98Z"/></g>,
-  <g key="b"><circle cx="60" cy="82" r="8"/><circle cx="100" cy="82" r="8"/><circle cx="80" cy="107" r="10"/></g>,
-  <g key="c"><path d="M50 82Q60 70 69 82L65 86Q59 79 54 86ZM91 82Q100 70 110 82L106 86Q100 79 95 86ZM76 92L80 85 84 92Z"/><path d="M50 97Q80 107 110 97 106 122 80 121 54 122 50 97Z"/><path d="M71 102.5h9v8h-9Z" fill={ART.coral}/></g>,
-];
+const PUMPKIN_FACE="M51 77L68 83 57 90ZM109 77L92 83 103 90ZM76 91L80 83 84 91ZM50 98Q59 104 66 103L69 109 75 105Q80 106 85 105L91 109 94 103Q101 104 110 98 105 119 80 119T50 98Z";
+function PumpkinGlow() {
+  const light=useId();
+  return <g className="ev-light" stroke="none"><radialGradient id={light} gradientUnits="userSpaceOnUse" cx="80" cy="110" r="52"><stop offset="0" stopColor="#fffce8"/><stop offset=".35" stopColor="#ffec9e"/><stop offset=".75" stopColor="#ffd05e"/><stop offset="1" stopColor="#f7a83c"/></radialGradient>
+    <g className="ev-candle"><path d={PUMPKIN_FACE} fill={`url(#${light})`}/></g></g>;
+}
+// One side of the four-sided top. Seen from the front, a side turned by `angle`
+// moves sideways and narrows, and its point still meets the others at the tip.
+function DreidelFace({letter,side,angle}) {
+  const turned=angle===undefined?undefined:angle*Math.PI/180,wide=turned&&Math.cos(turned),across=turned&&Math.sin(turned)*28;
+  const spin=side===undefined?undefined:{'--d':`${-.42*side/4}s`};
+  const fill=letter%2?ART.blueShade:ART.blue;
+  return <>
+    <g className={spin&&'ev-side-point'} style={spin} transform={turned&&`matrix(${wide} 0 ${-across/42} 1 ${80-80*wide+across*3} 0)`}><path d="M52 84H108L80 126Z" fill={fill}/></g>
+    <g className={spin&&'ev-side'} style={spin} transform={turned&&`matrix(${wide} 0 0 1 ${80-80*wide+across} 0)`}><path d="M52 36H108V84H52Z" fill={fill}/><path d="M57 42H103V79H57Z" stroke={ART.cream} strokeWidth="2"/>
+      <text x="80" y="71" textAnchor="middle" fontSize="32" fontWeight="800" fill={ART.paper} stroke="none">{LETTERS[letter%4]}</text></g>
+  </>;
+}
 const LETTERS=['נ','ג','ה','ש'];
 
 // `turn` counts taps, so repeat taps can change a colour, face or letter.
@@ -116,8 +133,8 @@ const DRAW={
     <Star x={80} y={111} r={9} fill={ART.gold}/><path d="M28 96H132" strokeWidth="6"/><path d="M29 96H131" stroke={ART.wood} strokeWidth="2.5"/>
   </>,
   fountain:({turn})=>{const colors=SPARKS[(turn+SPARKS.length-1)%SPARKS.length];return <><Shadow w={38}/>
-    <Halo x={80} y={44} r={48} fill={colors[0]}/><g className="ev-jet">{[-30,-20,-10,-3,4,11,21,31].map((dx,i)=><path key={dx} className="ev-stream" pathLength="100" d={`M80 60Q${80+dx*.45} ${-24+Math.abs(dx)*.7} ${80+dx*1.5} ${14+Math.abs(dx)}`} stroke={colors[i%2]} strokeWidth="3" opacity=".9"/>)}</g>
-    <Sparks x={80} y={62} colors={colors} up={74} count={72} time={2.7}/>
+    <Halo x={80} y={8} r={74} fill={colors[0]}/><g className="ev-jet">{[-30,-20,-10,-3,4,11,21,31].map((dx,i)=><path key={dx} className="ev-stream" pathLength="100" d={`M80 60Q${80+dx*.4} ${-128+Math.abs(dx)*1.2} ${80+dx*1.7} ${-46+Math.abs(dx)*1.7}`} stroke={colors[i%2]} strokeWidth="3" opacity=".9"/>)}</g>
+    <Sparks x={80} y={60} colors={colors} up={148} wide={56} count={96} time={2.7}/>
     <path d="M70 60H90L108 118H52Z" fill={ART.teal}/><path d="M66.5 73L95 79 98 90 63 82ZM60 94L101.5 101 105 111 57 103Z" fill={ART.gold} strokeWidth="1.5"/>
     <path d="M46 117H114V127H46Z" fill={ART.coral}/><path d="M70 60Q80 54 90 60 80 66 70 60Z" fill={ART.tealShade}/><Detail><path d="M82 59q8-3 6-11"/></Detail>
     <Star x={80} y={90} r={8} fill={ART.paper}/>
@@ -146,7 +163,7 @@ const DRAW={
     <g stroke={GLOW} strokeWidth="2.5">{Array.from({length:8},(_,i)=><path key={i} d="M80 100V95" transform={`rotate(${i*45} 80 105)`}/>)}</g><circle cx="80" cy="105" r="2.5" fill={GLOW} stroke="none"/>
     <Star x={52} y={105} r={6}/><Star x={108} y={105} r={6}/><Detail><path d="M126 86q12 0 10 14"/></Detail>
   </>,
-  skyLantern:({turn})=><><Shadow w={34}/><g className="ev-launched" key={turn}><Halo x={80} y={82} r={52}/><PaperLantern/></g></>,
+  skyLantern:({turn})=><><Shadow w={34}/><g className="ev-liftoff" key={turn} style={at(80,112)}><Halo x={80} y={82} r={52} stay/><PaperLantern/></g></>,
   popper:()=><><Shadow w={40}/>
     <Confetti x={104} y={42} count={26} up={52} wide={62}/>
     {[[ART.coral,'M100 44Q112 18 96 4T112-26'],[ART.teal,'M104 46Q130 34 128 12T156-6'],[ART.gold,'M108 50Q132 58 146 40T172 44']].map(([color,d],i)=><path key={color} className="ev-draw" pathLength="100" style={later(i*.06)} d={d} stroke={color} strokeWidth="4"/>)}
@@ -187,11 +204,11 @@ const DRAW={
     {[[70,46],[94,46],[82,66],[70,86],[94,86]].map(([x,y],i)=><g key={i} className="ev-jingle" style={{...at(x,y-9),...later(i*.05)}}><circle cx={x} cy={y} r="11" fill={ART.gold}/><Detail><path d={`M${x-7} ${y+3}h14M${x} ${y+3}v5`}/></Detail><path d={`M${x-5} ${y-4}q2-3 5-3`} stroke={ART.paper} strokeWidth="2"/></g>)}
     <Bow x={83} y={22} fill={ART.leaf}/></LanternPost>,
   // ── Halloween ────────────────────────────────────────────────────────
-  pumpkin:({turn})=><><Shadow w={50}/><Halo x={80} y={92} r={58}/><g className="ev-bounce" style={at(80,127)}>
+  pumpkin:()=><><Shadow w={50}/><g className="ev-candle"><Halo x={80} y={100} r={62} fill="#ffc46b" stay/></g>
     <path d="M76 58Q74 40 90 34L96 40Q86 46 88 58Z" fill={ART.leafShade}/><path d="M92 44q18-10 22 2-10 8-22-2" fill={ART.leaf}/>
     <ellipse cx="50" cy="92" rx="26" ry="33" fill={ART.goldShade}/><ellipse cx="110" cy="92" rx="26" ry="33" fill={ART.goldShade}/><ellipse cx="64" cy="92" rx="26" ry="35" fill={FLAME}/><ellipse cx="96" cy="92" rx="26" ry="35" fill={FLAME}/><ellipse cx="80" cy="92" rx="25" ry="36" fill="#f0b56d"/>
-    <g fill={ART.ink} stroke="none">{FACES[turn%3]}</g><g className="ev-light" fill={GLOW} stroke="none"><g className="ev-flicker-soft">{FACES[turn%3]}</g></g>
-  </g></>,
+    <path d={PUMPKIN_FACE} fill={ART.ink} strokeWidth="2"/><PumpkinGlow/><path d={PUMPKIN_FACE} stroke={ART.woodShade} strokeWidth="2.2"/>
+  </>,
   candy:()=><><Shadow w={38}/>{Array.from({length:9},(_,i)=><Fly key={i} x={80} y={66} dx={(i-4)*17} up={48+i%3*16} fall={66} d={.05+i%4*.09} t={1.6} r={(i%2?1:-1)*220}><Sweet color={CONFETTI[i%5]}/></Fly>)}
     <path d="M48 66Q52 20 80 20T112 66" strokeWidth="6"/><path d="M48 66Q52 20 80 20T112 66" stroke={ART.softInk} strokeWidth="2.5"/>
     <g transform="translate(62 62) rotate(-20)"><Sweet color={ART.coral}/></g><g transform="translate(98 61) rotate(25)"><Sweet color={ART.teal}/></g><g transform="translate(80 58)"><Sweet color={ART.violet}/></g>
@@ -216,8 +233,12 @@ const DRAW={
     <g className="ev-crack-bottom" style={at(80,124)}><path d="M44 88L56 96 66 86 78 97 90 86 102 96 116 88Q118 126 80 126T44 88Z" fill={ART.pink}/><path d="M49 108Q56 116 64 108T80 108 96 108 111 108" stroke={ART.paper} strokeWidth="4"/></g>
     <g className="ev-crack-top" style={at(114,86)}><path d="M44 88Q46 34 80 26 114 34 116 88L102 96 90 86 78 97 66 86 56 96Z" fill={ART.pink}/><path d="M50 66Q58 58 65 66T80 66 95 66 110 66" stroke={ART.teal} strokeWidth="5"/><g fill={ART.gold} stroke="none"><circle cx="66" cy="50" r="4"/><circle cx="80" cy="44" r="4"/><circle cx="94" cy="50" r="4"/></g><Detail stroke={ART.coralShade}><path d="M44 88L56 96 66 86 78 97 90 86 102 96 116 88"/></Detail></g>
   </>,
-  snowBunny:()=><><Shadow w={50}/><g className="ev-bunnyhop" style={at(80,126)}><g transform="translate(0 -4)"><Bunny body="#eef3f1" inner={ART.teal}/></g>
-    <path d="M32 126Q34 92 62 90T80 96 98 90 128 126Z" fill="#eef3f1"/><path d="M50 112q-6-10 5-13 11 0 9 12M110 112q6-10-5-13-11 0-9 12" fill={ART.paper}/><Detail stroke="#a9c3c8" strokeWidth="2.5"><path d="M44 122q14-6 26 0m18 0q16-5 28 0"/></Detail><path d="M58 91q22 11 44 0l2 8q-24 12-48 0Z" fill={ART.coral}/><path d="M92 98l6 18 9-3-6-18Z" fill={ART.coral}/></g>
+  snowBunny:()=><><Shadow w={46}/><g className="ev-bunnyhop" style={at(80,126)}>
+    <circle cx="117" cy="110" r="10" fill={ART.paper}/><path d="M80 82Q115 84 116 110Q116 127 97 127H63Q44 127 44 110Q45 84 80 82Z" fill="#eef3f1"/><path d="M56 116Q80 128 104 116Q102 124 94 124H66Q58 124 56 116Z" fill="#c9dadd" stroke="none"/>
+    <ellipse cx="62" cy="122" rx="14" ry="6.5" fill={ART.paper}/><ellipse cx="98" cy="122" rx="14" ry="6.5" fill={ART.paper}/><g fill={ART.ink} stroke="none"><circle cx="80" cy="102" r="2.6"/><circle cx="80" cy="112" r="2.6"/></g>
+    <path d="M60 97Q56 108 64 110 71 109 69 99ZM100 97Q104 108 96 110 89 109 91 99Z" fill={ART.paper}/>
+    <path d="M90 90L98 112 108 108 99 87Z" fill={ART.coral}/><Detail stroke={ART.cream}><path d="M97 105l8-3"/></Detail><path d="M57 84Q80 98 103 84L105 92Q80 107 55 92Z" fill={ART.coral}/>
+    <g transform="translate(0 -6)"><Bunny body="#eef3f1" inner={ART.teal}/></g></g>
     {Array.from({length:10},(_,i)=><Fly key={i} x={44+i*8} y={122} dx={(i-4.5)*9} up={18+i%3*10} fall={24} d={.35+i%2*.5} t={.9}><circle r={3+i%2} fill={ART.paper} stroke="none"/></Fly>)}</>,
   // ── Lunar New Year ───────────────────────────────────────────────────
   redEnvelope:()=><><Shadow w={36}/>
@@ -249,8 +270,8 @@ const DRAW={
     {[[12,52,15,[ART.violet,ART.teal]],[12,37,13,[ART.coral,ART.pink]],[8,21,12,[ART.gold,FLAME]]].map(([n,r,size,colors],ring)=><g key={r} className="ev-bloom" style={{...at(0,0),...later((2-ring)*.28)}}>{Array.from({length:n},(_,i)=><path key={i} transform={`rotate(${i*360/n}) translate(0 ${-r})`} d={`M0 ${size*.9}Q${-size*.85} 0 0 ${-size*.9}Q${size*.85} 0 0 ${size*.9}Z`} fill={colors[(i+turn)%2]} strokeWidth="2"/>)}</g>)}
     <circle r="11" fill={RED}/><circle r="5" fill={GLOW} strokeWidth="1.5"/></g>{Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return <Sparkle key={i} x={Math.cos(a)*62} y={Math.sin(a)*62} r={11} d={.7+i*.08} fill={GLOW}/>;})}</g>,
   diyas:()=><><Shadow w={66}/>{[[38,104,.74,.25],[122,104,.74,.5],[80,96,.8,.75]].map(([x,y,s,d])=><DiyaLamp key={x} x={x} y={y} s={s} d={d}/>)}<DiyaLamp x={58} y={113} s={.92} d={0}/><DiyaLamp x={102} y={113} s={.92} d={1}/></>,
-  starLantern:()=><LanternPost><Halo x={82} y={58} r={54} stay/><path d="M82 14V24" strokeWidth="3"/><g className="ev-turnabout" style={at(82,58)}><path d="M82 22L94 42 117 40 106 60 117 79 94 77 82 97 70 77 47 79 58 60 47 40 70 42Z" fill={ART.coral}/><path d="M82 34L98 48 98 70 82 84 66 70 66 48Z" fill={ART.gold}/><g className="ev-light"><path d="M82 40L94 50 94 68 82 78 70 68 70 50Z" fill={GLOW} stroke="none"/></g><Detail><path d="M82 34V84M66 48L98 70M98 48L66 70"/></Detail></g>
-    {[70,82,94].map((x,i)=><g key={x} className="ev-swing" style={{...at(x,i===1?97:80),'--a':'10deg'}}><path d={`M${x} ${i===1?97:80}V${i===1?122:112}`} stroke={i===1?ART.gold:ART.teal} strokeWidth="4" strokeDasharray="7 2"/></g>)}</LanternPost>,
+  starLantern:()=><LanternPost><Halo x={82} y={58} r={54} stay/><path d="M82 14V24" strokeWidth="3"/><g className="ev-turnabout" style={at(82,58)}><path d="M82 22L94 42 117 40 106 60 117 79 94 77 82 97 70 77 47 79 58 60 47 40 70 42Z" fill={ART.coral}/><path d="M82 34L98 48 98 70 82 84 66 70 66 48Z" fill={ART.gold}/><g className="ev-light"><path d="M82 40L94 50 94 68 82 78 70 68 70 50Z" fill={GLOW} stroke="none"/></g><Detail><path d="M82 34V84M66 48L98 70M98 48L66 70"/></Detail>
+    {[70,82,94].map((x,i)=><g key={x} className="ev-swing" style={{...at(x,i===1?97:80),'--a':'10deg'}}><path d={`M${x} ${i===1?97:80}V${i===1?122:112}`} stroke={i===1?ART.gold:ART.teal} strokeWidth="4" strokeDasharray="7 2"/></g>)}</g></LanternPost>,
   // ── Hanukkah ─────────────────────────────────────────────────────────
   doughnut:()=><><Shadow w={56}/><path d="M28 116H132Q124 128 80 128T28 116Z" fill={ART.blue}/><path d="M24 112H136V118H24Z" fill={ART.paper}/>
     {[[54,96],[106,96],[80,68]].map(([x,y],i)=><g key={i} className="ev-squish" style={{...at(x,y+18),...later(.35+i*.12)}}><path d={`M${x-27} ${y}Q${x-27} ${y-18} ${x} ${y-19}T${x+27} ${y}Q${x+26} ${y+17} ${x} ${y+17}T${x-27} ${y}Z`} fill={ART.wood}/><path d={`M${x-25} ${y+1}Q${x} ${y+8} ${x+25} ${y+1}`} stroke={ART.cream} strokeWidth="5"/><path d={`M${x-10} ${y-15}Q${x-9} ${y-23} ${x} ${y-22}T${x+10} ${y-15}Q${x+7} ${y-5} ${x+2} ${y-11}Q${x-5} ${y-2} ${x-10} ${y-15}Z`} fill={RED} strokeWidth="2"/>
@@ -262,19 +283,19 @@ const DRAW={
     {[[50,112],[110,112],[80,112],[64,100],[96,100],[80,88]].map(([x,y],i)=><g key={i} className="ev-coinflip" style={{...at(x,y),...later(i*.09),'--h':`${34+i*9}px`}}><path d={`M${x-20} ${y}V${y+7}Q${x} ${y+19} ${x+20} ${y+7}V${y}`} fill={ART.goldShade}/><ellipse cx={x} cy={y} rx="20" ry="9.5" fill={ART.gold}/><ellipse cx={x} cy={y} rx="14" ry="6" stroke={ART.goldShade} strokeWidth="1.5"/></g>)}
     <g className="ev-swing" style={{...at(80,82),'--a':'7deg'}}><circle cx="80" cy="50" r="30" fill={ART.gold}/><circle cx="80" cy="50" r="23" stroke={ART.goldShade} strokeWidth="2"/><path d="M80 35L93 58H67ZM80 65L67 42H93Z" stroke={ART.goldShade} strokeWidth="3"/><path d="M60 38Q65 29 75 26" stroke={ART.paper} strokeWidth="3"/></g>
     <Sparkle x={106} y={28} r={9} d={.1} fill={ART.paper}/><Sparkle x={46} y={60} r={7} d={.35} fill={ART.paper}/><Sparkle x={122} y={90} r={8} d={.55} fill={ART.paper}/></>,
-  dreidel:({turn})=><><Shadow w={26}/><g className="ev-top" style={at(80,126)}><path d="M74 12H86V36H74Z" fill={ART.wood}/><path d="M46 36H114V84L80 126 46 84Z" fill={ART.blue}/><path d="M94 36H114V84L80 126 94 84Z" fill={ART.blueShade}/><path d="M46 84H114" strokeWidth="1.5"/><path d="M52 43H88V78H52Z" stroke={ART.cream} strokeWidth="2"/>
-      <text className="ev-letter" key={turn} x="70" y="71" textAnchor="middle" fontSize="32" fontWeight="800" fill={ART.paper} stroke="none">{LETTERS[turn%4]}</text></g>
+  dreidel:({turn})=><><Shadow w={26}/><g className="ev-top" style={at(80,126)}><path d="M75 12H85V38H75Z" fill={ART.wood}/><ellipse cx="80" cy="12" rx="5" ry="2.2" fill={ART.gold} strokeWidth="2"/>
+      <g className="ev-top-rest"><DreidelFace letter={turn} angle={-28}/><DreidelFace letter={turn+1} angle={62}/></g>
+      <g className="ev-top-spin" key={turn}>{[0,1,2,3].map(side=><DreidelFace key={side} letter={turn+side} side={side}/>)}</g></g>
     <g className="ev-spinlines" stroke={ART.paper} strokeWidth="3"><path d="M30 58Q38 72 60 74M130 58Q122 72 100 74M38 92Q48 102 62 104M122 92Q112 102 98 104"/></g></>,
   // ── Eid ──────────────────────────────────────────────────────────────
-  sweets:()=><><Shadow w={50}/><path d="M36 84Q80 70 124 84V108H36Z" fill={ART.tealShade}/><Rise h={34} d={.12}>
+  sweets:()=><><Shadow w={50}/><path d="M36 84Q80 70 124 84V108H36Z" fill={ART.tealShade}/><Rise h={34} d={.12} floor={112}>
       {[[54,72],[80,62],[106,72]].map(([x,y],i)=><g key={x}><path d={`M${x-17} ${y+34}V${y+4}Q${x-17} ${y-12} ${x} ${y-12}T${x+17} ${y+4}V${y+34}Z`} fill={[ART.wood,ART.cream,ART.wood][i]}/><Detail stroke={ART.woodShade} strokeWidth="2">{[0,45,90,135].map(a=><path key={a} d={`M${x-9} ${y+3}h18`} transform={`rotate(${a} ${x} ${y+3})`}/>)}</Detail><circle cx={x} cy={y+3} r="3.5" fill={ART.leaf} strokeWidth="1.5"/></g>)}</Rise>
     <path d="M34 86Q80 98 126 86V118Q80 132 34 118Z" fill={ART.teal}/><g fill={ART.gold} strokeWidth="1.5">{[48,69,91,112].map((x,i)=><path key={x} d="M0-9L3-3 9 0 3 3 0 9-3 3-9 0-3-3Z" transform={`translate(${x} ${i%3?109:106})`}/>)}</g>
     <g className="ev-lid" style={{...at(124,78),'--lx':'7px','--ly':'-34px','--lr':'24deg'}}><path d="M31 74V86Q80 100 129 86V74Z" fill={ART.tealShade}/><ellipse cx="80" cy="73" rx="49" ry="14" fill={ART.teal}/><path d="M88 65Q76 63 72 72 76 80 89 79 80 75 88 65Z" fill={ART.gold} strokeWidth="1.5"/><Star x={92} y={72} r={5} fill={GLOW}/></g></>,
   fanous:()=><><Shadow w={34}/><Halo x={80} y={78} r={58} stay/>{[0,1,2,3,4,5].map(i=><path key={i} className="ev-ray" style={later(i*.12)} transform={`rotate(${i*60+30} 80 78)`} d="M80 40L70 4H90Z" fill={['#ffb3a0',GLOW,'#a9e3dc'][i%3]} stroke="none"/>)}
     <circle cx="80" cy="12" r="8" strokeWidth="4"/><path d="M62 42Q64 22 80 20 96 22 98 42Z" fill={ART.gold}/><path d="M50 42H110V50H50Z" fill={ART.goldShade}/><path d="M54 50H106L112 104H48Z" fill={ART.cream}/>
     <path d="M57 54L70 54 67 100 53 100Z" fill={ART.coral}/><path d="M75 54H86L89 100H72Z" fill={ART.teal}/><path d="M91 54H103L107 100H94Z" fill={ART.violet}/><g className="ev-light" fill={GLOW} opacity=".7" stroke="none"><path d="M57 54H103L107 100H53Z" opacity=".55"/></g><path d="M54 66Q80 82 106 66M50 88Q80 72 110 88" stroke={ART.gold} strokeWidth="3"/><path d="M54 50H106L112 104H48Z"/><path d="M42 104H118L110 126H50Z" fill={ART.gold}/><Detail stroke={ART.goldShade} strokeWidth="2.5"><path d="M56 115q8-8 16 0t16 0 16 0"/></Detail></>,
-  crescent:()=><><LanternPost><path d="M82 14V20" strokeWidth="3"/><Halo x={80} y={58} r={48} stay/><path d="M96 22A38 38 0 1 0 116 78 31 31 0 1 1 96 22Z" fill={ART.gold}/><Detail stroke={GLOW} strokeWidth="2.5"><path d="M62 38Q49 58 62 82" strokeDasharray="1 8"/></Detail>
-    {[[84,24,46],[98,20,62],[111,26,50]].map(([x,y,end],i)=><g key={x} className="ev-swing" style={{...at(x,y),'--a':'15deg',...later(i*.08)}}><path d={`M${x} ${y}V${end}`} strokeWidth="1.5"/><Star x={x} y={end+7} r={9} fill={[ART.teal,GLOW,ART.coral][i]} stroke={ART.ink} strokeWidth="2"/></g>)}</LanternPost>
+  crescent:()=><><LanternPost reach={128} fixed={[[98,46,ART.teal],[111,66,GLOW],[123,44,ART.coral]].map(([x,end,fill],i)=><g key={x} className="ev-swing" style={{...at(x,14),'--a':'13deg',...later(i*.08)}}><path d={`M${x} 14V${end}`} strokeWidth="1.8"/><Star x={x} y={end+7} r={9} fill={fill} stroke={ART.ink} strokeWidth="2"/></g>)}><path d="M82 14V20" strokeWidth="3"/><Halo x={80} y={58} r={48} stay/><path d="M96 22A38 38 0 1 0 116 78 31 31 0 1 1 96 22Z" fill={ART.gold}/><Detail stroke={GLOW} strokeWidth="2.5"><path d="M62 38Q49 58 62 82" strokeDasharray="1 8"/></Detail></LanternPost>
     {[[36,44],[132,74],[60,108],[124,18]].map(([x,y],i)=><Sparkle key={x} x={x} y={y} r={8} d={.3+i*.2} fill={GLOW}/>)}</>,
   eidGift:()=><GiftBox color={ART.teal} shade={ART.tealShade} ribbon={ART.cream}><Rise h={42}><path d="M94 24A25 25 0 1 0 104 62 21 21 0 1 1 94 24Z" fill={ART.gold}/><Star x={98} y={44} r={10} fill={GLOW} stroke={ART.ink} strokeWidth="2"/></Rise>
     {Array.from({length:10},(_,i)=><Fly key={i} x={80} y={70} dx={(i-4.5)*15} up={50+i%3*16} fall={10} d={.3+i%4*.12} t={1.9}><Star r={6} fill={[GLOW,ART.gold,ART.paper][i%3]}/></Fly>)}</GiftBox>,
@@ -283,7 +304,7 @@ const DRAW={
     {CONFETTI.map((color,i)=><Fly key={color} x={176} y={70+i*5} dx={(i-2.5)*12} up={16} fall={30} d={.6+i*.12} t={.9}><circle r="4" fill={color} stroke="none"/></Fly>)}
     <path d="M38 94H70L66 126H42Z" fill={ART.pink}/><path d="M38 94Q54 86 70 94 54 102 38 94Z" fill={ART.coral}/><path d="M90 98H122L118 126H94Z" fill={ART.leaf}/><path d="M90 98Q106 90 122 98 106 106 90 98Z" fill={ART.gold}/>
     <g transform="rotate(-24 80 74)"><g className="ev-plunge"><path d="M12 74H46" strokeWidth="7"/><path d="M12 74H46" stroke={ART.cream} strokeWidth="3.5"/><path d="M12 62V86" strokeWidth="9"/><path d="M12 63V85" stroke={ART.coral} strokeWidth="4.5"/></g><path d="M40 62H104V86H40Z" fill={ART.teal}/><path d="M50 62h8v24h-8ZM68 62h8v24h-8ZM86 62h8v24h-8Z" fill={ART.gold} strokeWidth="1.5"/><path d="M104 66L118 71V77L104 82Z" fill={ART.coral}/></g></>,
-  powder:({turn})=><><Shadow w={62}/>{[[44,ART.coral],[80,ART.gold],[116,ART.violet]].map(([x,color],i)=><g key={x}>{Array.from({length:8},(_,j)=><Fly key={j} x={x} y={92} dx={(spread(j,i)-.5)*66} up={42+spread(j,i+1)*40} fall={-6} d={i*.16+j*.025} t={1.8}><circle r={9+j%3*4} fill={[color,CONFETTI[(i+turn+j%2)%5]][j%2]} opacity=".62" stroke="none"/></Fly>)}</g>)}
+  powder:()=><><Shadow w={62}/>{[[44,ART.coral],[80,ART.gold],[116,ART.violet]].map(([x,color],i)=><g key={x}>{Array.from({length:4},(_,j)=><Fly key={j} x={x} y={90} dx={(j-1.5)*13} up={34+spread(j,i+1)*20} fall={-8} d={i*.18+j*.04} t={2.4}><circle r={10+j%2*4} fill={color} opacity=".5" stroke="none"/></Fly>)}</g>)}
     {[[44,ART.coral,ART.coralShade],[116,ART.violet,ART.violetShade],[80,ART.gold,ART.goldShade]].map(([x,color,shade],i)=><g key={x} transform={`translate(${x} ${i===2?6:0})`}><path d="M-21 100Q-9 74 0 72 9 74 21 100Z" fill={color}/><Detail stroke={shade} strokeWidth="2"><path d="M-7 90q4-9 8-10m2 13q3-6 3-9"/></Detail><path d="M-26 98H26Q22 121 0 121T-26 98Z" fill={i===2?ART.teal:ART.wood}/><path d="M-18 108H18" stroke={i===2?ART.cream:ART.gold} strokeWidth="2.5" strokeDasharray="5 4"/></g>)}</>,
   colorSnowball:()=><><Shadow w={42}/>{Array.from({length:22},(_,i)=>{const a=-Math.PI*(.04+.92*spread(i));return <Fly key={i} x={80} y={84} dx={Math.cos(a)*92} up={-Math.sin(a)*66} fall={56} d={.3+i%4*.03} t={1.5}><circle r={4+i%4*2} fill={CONFETTI[i%6]} stroke="none"/></Fly>;})}
     <g className="ev-splat" style={at(80,92)}>{Array.from({length:15},(_,i)=>{const a=i*2.4,q=i?12+i*2.3:0;return <circle key={i} cx={80+Math.cos(a)*q} cy={86+Math.sin(a)*q*.8} r={11+spread(i)*9} fill={CONFETTI[i%6]} stroke="none" opacity=".85"/>;})}</g>
@@ -292,15 +313,17 @@ const DRAW={
   rabbitLantern:()=><><Shadow w={56}/><g className="ev-roll"><Halo x={84} y={80} r={56} stay/><path d="M112 78Q128 66 124 82 122 92 112 90" fill={ART.paper}/><path d="M46 48Q26 10 40 8 54 14 58 46ZM60 46Q58 6 72 10 80 20 70 48Z" fill={ART.paper}/><path d="M47 38Q38 20 41 16M64 38Q64 20 69 17" stroke={ART.pink} strokeWidth="5"/>
     <ellipse cx="88" cy="84" rx="37" ry="28" fill={ART.paper}/><circle cx="56" cy="66" r="25" fill={ART.paper}/><g className="ev-light" stroke="none"><ellipse cx="90" cy="86" rx="26" ry="19" fill={GLOW}/><circle cx="58" cy="68" r="14" fill={GLOW} opacity=".7"/></g><Detail stroke={ART.goldShade}><path d="M78 60Q64 84 78 109M96 57Q108 84 98 111M56 41Q42 66 54 91"/></Detail><Eye x={45} y={63} r={3.5}/><circle cx="51" cy="75" r="4" fill={ART.pink} stroke="none"/><path d="M31 68l5 4-3 3" strokeWidth="2"/>
     {[62,110].map(x=><g key={x} className="ev-wheelroll" style={at(x,116)}><circle cx={x} cy="116" r="11" fill={RED}/><path d={`M${x-7} 116h14m-7-7v14`} stroke={ART.gold} strokeWidth="2.5"/></g>)}<path d="M30 74Q14 80 8 104" stroke={RED} strokeWidth="2.5"/></g></>,
-  mooncake:()=><><Shadow w={58}/><path d="M22 116H138Q126 128 80 128T22 116Z" fill={ART.teal}/><path d="M18 111H142V118H18Z" fill={ART.cream}/><Halo x={80} y={72} r={48}/>
-    <g className="ev-moonrise"><circle cx="80" cy="82" r="22" fill={GLOW}/><g fill={ART.gold} stroke="none" opacity=".6"><circle cx="72" cy="76" r="4"/><circle cx="87" cy="88" r="5"/><circle cx="88" cy="72" r="2.5"/></g></g>
-    {[[-1,'l'],[1,'r']].map(([side,name])=><g key={name} className={`ev-part-${name}`}><g transform={side>0?'translate(160 0) scale(-1 1)':undefined}>
+  mooncake:()=><><Shadow w={58}/><path d="M22 116H138Q126 128 80 128T22 116Z" fill={ART.teal}/><path d="M18 111H142V118H18Z" fill={ART.cream}/><Halo x={80} y={90} r={40}/>
+    {[[-1,'l'],[1,'r']].map(([side,name])=><g key={name} className={`ev-part-${name}`} style={at(80+side*24,113)}><g transform={side>0?'translate(160 0) scale(-1 1)':undefined}>
+      <ellipse cx="80" cy="92" rx="7" ry="20" fill={ART.woodShade}/>
       <path d="M32 72V96Q36 113 80 113V72Z" fill={ART.wood}/><path d="M80 55Q32 56 32 72T80 89Z" fill={ART.gold}/>
       <Detail stroke={ART.woodShade} strokeWidth="2.5"><path d="M40 86v15m12-10v17m14-15v17"/></Detail><Detail stroke={ART.goldShade} strokeWidth="2.5"><path d="M80 60Q42 61 42 72T80 84M80 72H58M80 72Q66 63 62 65M80 72Q66 81 62 79"/></Detail>
-    </g></g>)}</>,
+    </g></g>)}
+    <g className="ev-yolk" style={at(80,104)}><circle cx="80" cy="95" r="12" fill={GLOW}/><g fill={ART.gold} stroke="none" opacity=".7"><circle cx="76" cy="92" r="2.4"/><circle cx="84" cy="98" r="3"/><circle cx="85" cy="90" r="1.6"/></g></g></>,
   moonRabbit:()=><><Shadow w={56}/><Halo x={62} y={66} r={58} fill={GLOW}/><g transform="translate(-28 0)"><path d="M58 126Q52 92 80 88T104 126Z" fill={ART.paper}/><Bunny/><ellipse cx="68" cy="125" rx="13" ry="5" fill={ART.paper}/><ellipse cx="94" cy="125" rx="13" ry="5" fill={ART.paper}/></g>
     <path d="M90 92H138L130 126H98Z" fill={ART.woodShade}/><path d="M90 92Q114 82 138 92 114 102 90 92Z" fill={ART.wood}/><g className="ev-dough" style={at(114,94)}><ellipse cx="114" cy="90" rx="17" ry="8" fill={ART.paper}/></g>
-    <g className="ev-pound" style={at(68,98)}><path d="M66 100L112 56" strokeWidth="8"/><path d="M66 100L112 56" stroke={ART.wood} strokeWidth="4"/><path d="M98 48L112 34 130 52 116 66Z" fill={ART.wood}/></g><path d="M64 98Q74 92 80 88" strokeWidth="11"/><path d="M64 98Q74 92 80 88" stroke={ART.paper} strokeWidth="6.5"/>{[[132,68],[90,74],[142,84]].map(([x,y],i)=><Sparkle key={x} x={x} y={y} r={8} d={.3+i*.42} fill={GLOW}/>)}</>,
+    {/* Drawn at the moment it lands: the block sits square on the dough. The raised pose is in the CSS. */}
+    <g className="ev-pound" style={at(72,94)}><path d="M64 97L114 79" strokeWidth="8"/><path d="M64 97L114 79" stroke={ART.wood} strokeWidth="4"/><path d="M104 62H124V87H104Z" fill={ART.wood}/><Detail stroke={ART.woodShade}><path d="M104 68H124M104 81H124"/></Detail></g><path d="M58 104Q64 100 73 94" strokeWidth="12"/><path d="M58 104Q64 100 73 94" stroke={ART.paper} strokeWidth="7.5"/>{[[132,68],[90,74],[142,84]].map(([x,y],i)=><Sparkle key={x} x={x} y={y} r={8} d={.3+i*.42} fill={GLOW}/>)}</>,
   // ── Día de los Muertos ───────────────────────────────────────────────
   papel:()=><><Shadow x={14} w={11}/><Shadow x={146} w={11}/><Post x={14} top={16}/><Post x={146} top={16}/><path d="M14 24Q80 42 146 24" strokeWidth="3"/>
     {[ART.coral,ART.gold,ART.teal,ART.violet].map((color,i)=>{const x=21+i*30,y=[28,33,33,28][i];return <g key={color} className="ev-ripple" style={{...at(x+14,y),...later(i*.12)}}><path d={`M${x} ${y}H${x+28}V${y+44}l-4.67 6-4.67-6-4.66 6-4.67-6-4.66 6-4.67-6Z`} fill={color} strokeWidth="2"/>
@@ -325,7 +348,9 @@ function Sweet({color}) {return <g><path d="M-9 0L-17-6V6ZM9 0L17-6V6Z" fill={AR
 function Coin({s=1}) {return <g transform={`scale(${s})`}><circle r="7" fill={ART.gold} strokeWidth="1.5"/><path d="M-2-2H2V2H-2Z" fill={RED_SHADE} strokeWidth="1"/></g>;}
 function EasterEgg({x,y,color,r}) {return <g transform={`translate(${x} ${y}) rotate(${r})`}><ellipse rx="16" ry="20" fill={color}/><path d="M-14-5q4.7-6 9.4 0t9.4 0 9.2 0" stroke={ART.paper} strokeWidth="3.5"/></g>;}
 export function PaperLantern() {
-  return <g><path d="M52 40Q52 24 80 24T108 40L102 112Q80 122 58 112Z" fill="#f3cf96"/><path d="M60 46Q60 34 80 34T100 46L96 106Q80 112 64 106Z" fill={GLOW} opacity=".7" stroke="none"/><Detail stroke={ART.goldShade}><path d="M68 28L71 115M92 28L89 115"/></Detail><path d="M58 112Q80 104 102 112 80 122 58 112Z" fill={ART.goldShade}/><Flame x={80} y={114} s={.95}/></g>;
+  return <g><path d="M52 40Q52 24 80 24T108 40L102 112Q80 122 58 112Z" fill="#f3cf96"/><Flame x={80} y={113} s={1.5}/>
+    {/* The flame burns inside, so the front paper glows in front of it. */}
+    <path d="M53.3 41Q54 25.5 80 25.5T106.7 41L101 111Q80 120.5 59 111Z" fill="#f6d59f" opacity=".3" stroke="none"/><path d="M52 40Q52 24 80 24T108 40L102 112Q80 122 58 112Z"/><path d="M58 112Q80 122 102 112" stroke={ART.goldShade} strokeWidth="4"/><Detail stroke={ART.goldShade}><path d="M68 28L71 115M92 28L89 115"/></Detail></g>;
 }
 
 export const EVENT_ART=Object.keys(DRAW);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { editRecording, recordingPath } from '../scripts/edit-recording.mjs';
 import { RECORDING_FILES, SCENERY_RECORDINGS } from '../scripts/scenery-recordings.mjs';
+import { EVENT_SOUNDS, createEventSample } from '../src/audio/eventSounds.js';
 import { FIELD_RECORDINGS, SCENE_SOUNDS } from '../src/audio/sceneSounds.js';
 
 const credits = readFileSync(new URL('../public/audio/scenery/ATTRIBUTION.md', import.meta.url), 'utf8');
@@ -23,7 +24,8 @@ test('every recording is present, credited and used', () => {
 
 test('recorded scenery replaces known sounds only once', () => {
   for (const [type, { files, clips }] of Object.entries(SCENERY_RECORDINGS)) {
-    assert.ok(SCENE_SOUNDS.includes(type), type);
+    assert.ok(SCENE_SOUNDS.includes(type) || EVENT_SOUNDS.includes(type), type);
+    if (EVENT_SOUNDS.includes(type)) assert.throws(() => createEventSample(type), /Unknown event foley/);
     assert.ok(!Object.hasOwn(FIELD_RECORDINGS, type), type);
     for (const clip of clips) assert.ok(clip[1] > clip[0] && (!clip[5] || files.includes(clip[5])), type);
   }
@@ -46,7 +48,7 @@ test('finished recordings are full-bodied, bounded and free of clicks at both en
 
 test('bundled sounds match their cutting list', () => {
   // A spread of short, long, layered, pitched and single-channel cuts.
-  for (const type of ['owl', 'tiger', 'arcticFox', 'iceChimes', 'seagull', 'sled', 'walrus', 'gorilla']) {
+  for (const type of ['owl', 'tiger', 'arcticFox', 'iceChimes', 'seagull', 'sled', 'walrus', 'gorilla', 'waterwheel', 'fireworkRocket']) {
     const made = editRecording(type), kept = wave(type);
     let worst = 0;
     for (let index = 0; index < made.length; index++) worst = Math.max(worst, Math.abs(made[index] - kept[index]));

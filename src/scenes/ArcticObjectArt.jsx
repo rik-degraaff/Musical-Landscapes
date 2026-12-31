@@ -61,10 +61,10 @@ function Canine({kind}) {
   return <>
     <g data-part="tail"><path d={fox?'M107 78Q117 48 144 35Q157 57 152 87Q148 121 112 120L96 99Z':wolf?'M124 60Q142 72 147 91Q154 107 152 121Q141 117 136 103L115 83Z':'M111 70Q148 69 142 42Q138 29 125 34Q151 23 154 45Q158 80 119 93Z'} fill={coat}/>
     {fox&&<path d="M136 42L143 37Q154 57 152 78Q146 86 137 82Q141 60 128 48Z" fill={shadow} stroke="none"/>}</g>
-    <path d="M56 91L53 126H36L39 86M116 90L125 126H140L133 83" fill={fox?shadow:ART.violetShade}/>
-    <Part name={wolf?'chest':'body'}><path d={wolf?'M43 50Q64 43 79 52L130 61Q142 73 125 90Q99 91 85 84Q69 99 53 97Z':'M45 57Q89 46 131 60Q144 71 127 94Q98 112 55 97Z'} fill={coat}/>
-    <path d={wolf?'M61 73Q83 87 98 81L125 77L124 88Q103 89 85 82Q70 96 60 95Z':'M62 78Q87 94 124 76L127 91Q94 107 60 95Z'} fill={underside} stroke="none"/></Part>
-    <path data-part="legB" d="M119 92L121 126H104L102 92" fill={coat}/><path data-part="legF" d="M61 91L62 126H45L43 88" fill={coat}/>
+    <path d={`${wolf?'M58 96L57 126H34L41 92':'M56 91L53 126H36L39 86'}M116 90L125 126H140L133 83`} fill={fox?shadow:ART.violetShade}/>
+    <Part name={wolf?'chest':'body'}><path d={wolf?'M40 53Q62 42 84 51L130 60Q143 74 129 95Q110 96 95 93Q84 108 62 108Q42 106 39 84Z':'M45 57Q89 46 131 60Q144 71 127 94Q98 112 55 97Z'} fill={coat}/>
+    <path d={wolf?'M45 76Q68 92 96 85L127 80L126 92Q110 93 94 90Q82 104 62 104Q47 102 44 88Z':'M62 78Q87 94 124 76L127 91Q94 107 60 95Z'} fill={underside} stroke="none"/></Part>
+    <path data-part="legB" d="M119 92L121 126H104L102 92" fill={coat}/>{wolf?<path data-part="legF" d="M45 92Q41 98 44 108L45 126H63L65 108Q68 100 66 94" fill={coat}/>:<path data-part="legF" d="M61 91L62 126H45L43 88" fill={coat}/>}
     <g data-part="head">
       <Part name="ears"><path d={wolf?'M27 66L24 26Q38 27 49 50ZM52 50L58 34L73 20L79 64Z':'M22 64L20 31Q31 28 46 50ZM50 50L57 34L73 20L79 64Z'} fill={coat}/>
       <path d="M27 36L31 53L42 48M67 32L59 50L73 54" fill={ART.pink} stroke="none"/></Part>
@@ -110,21 +110,61 @@ function Puffin() {
   </>;
 }
 
-function Bird({kind}) {
-  const goose=kind==='snowGoose', raven=kind==='raven';
-  const coat=raven?ART.violetShade:snow, wing=raven?dark:goose?ART.blueShade:ART.blue;
+function SnowGoose() {
   return <>
-    <path data-part="feet" d="M65 106V126H54M94 107V126H108" stroke={raven?ART.violetShade:ART.goldShade} strokeWidth="5"/>
-    <path data-part="tail" d="M103 80L151 101L110 113L83 99Z" fill={wing}/>
-    <ellipse data-part="body" cx="89" cy="86" rx="48" ry={goose?29:31} fill={coat}/>
-    <Part name="wing"><path d="M60 72Q94 54 127 86Q117 113 79 108Q65 96 60 72Z" fill={wing}/>
-    <Detail stroke={raven?ART.violet:ART.blueShade}><path d="M80 84q13 12 33 7m-26 5q11 9 23 8"/></Detail></Part>
+    <path data-part="feet" d="M65 106V126H54M94 107V126H108" stroke={ART.goldShade} strokeWidth="5"/>
+    <path data-part="tail" d="M103 80L151 101L110 113L83 99Z" fill={ART.blueShade}/>
+    <ellipse data-part="body" cx="89" cy="86" rx="48" ry="29" fill={snow}/>
+    <Part name="wing"><path d="M60 72Q94 54 127 86Q117 113 79 108Q65 96 60 72Z" fill={ART.blueShade}/>
+    <Detail stroke={ART.blueShade}><path d="M80 84q13 12 33 7m-26 5q11 9 23 8"/></Detail></Part>
     <g data-part="head">
-      {raven&&<path data-part="throat" d="M27 66Q36 87 57 79L62 64Z" fill={coat}/>}
-      {goose?<path d="M47 86Q26 82 24 64V38Q20 15 41 12Q60 10 67 29Q70 44 52 49L53 77Z" fill={coat}/>:<path d="M54 37Q33 29 20 45Q9 65 32 76L60 70Q72 52 54 37Z" fill={coat}/>}
-      <path data-part="jaw" d={goose?'M9 37L27 36L25 46Z':'M7 56L24 55L22 67Z'} fill={raven?dark:ART.goldShade}/><path d={goose?'M26 28L6 38L27 40Z':'M22 49L4 57L24 60Z'} fill={raven?dark:ART.gold}/>
-      <Eye x={goose?40:36} y={goose?30:50} r={raven?5:4.5}/>
-      {raven&&<circle cx="37" cy="49" r="2" fill={snow} stroke="none"/>}
+      <path d="M47 86Q26 82 24 64V38Q20 15 41 12Q60 10 67 29Q70 44 52 49L53 77Z" fill={snow}/>
+      <path data-part="jaw" d="M9 37L27 36L25 46Z" fill={ART.goldShade}/><path d="M26 28L6 38L27 40Z" fill={ART.gold}/>
+      <Eye x={40} y={30} r={4.5}/>
+    </g>
+  </>;
+}
+
+// Heavy hooked bill, shaggy throat and long wedge tail: a raven, not a dark pigeon.
+function Raven() {
+  const sheen=ART.violetShade;
+  return <>
+    <path data-part="feet" d="M74 104V123M74 124L59 126M74 124L66 128M74 124L84 127M95 104V123M95 124L80 126M95 124L88 128M95 124L105 127" stroke={ART.softInk} strokeWidth="4.5"/>
+    <path data-part="tail" d="M100 80L150 100L157 110L148 111L146 119L135 115L128 120L92 102Z" fill={dark}/>
+    <path data-part="body" d="M41 62Q58 48 86 58Q118 70 120 90Q112 111 82 111Q54 110 45 88Z" fill={dark}/>
+    <Part name="wing"><path d="M60 68Q90 58 112 80L143 104Q124 108 108 105Q80 108 67 94Q58 84 60 68Z" fill={sheen}/>
+      <path d="M96 88L143 104Q124 108 108 105Q94 106 84 102Z" fill={dark} stroke="none"/>
+      <Detail stroke={dark}><path d="M66 78Q74 88 86 82Q92 92 104 86M72 91Q82 99 94 93"/></Detail>
+      <Detail stroke={ART.violet}><path d="M68 71Q88 66 104 80M106 96L130 103"/></Detail></Part>
+    <g data-part="head">
+      <Part name="throat"><path d="M25 60L29 78L35 74L38 89L46 82L52 95L59 83L67 86L70 62Z" fill={dark}/><Detail stroke={sheen}><path d="M36 68L39 78M45 70L48 83M55 70L58 78"/></Detail></Part>
+      <path d="M60 36Q46 25 32 33Q21 41 23 56Q27 70 44 74L68 72Q74 50 60 36Z" fill={dark}/>
+      <Detail stroke={sheen} strokeWidth="3.5"><path d="M37 35Q50 32 58 43"/></Detail>
+      <path data-part="jaw" d="M8 58L27 55L30 63Q17 66 8 58Z" fill={ART.softInk}/>
+      <path d="M30 42Q14 41 3 52Q-1 57 2 62Q6 58 11 58L30 58Q32 50 30 42Z" fill={ART.softInk}/>
+      <Detail stroke={dark}><path d="M29 47L19 48"/></Detail>
+      <circle cx="42" cy="47" r="5.6" fill={ART.wood} stroke="none"/><Eye x={42} y={47} r={3.6}/>
+    </g>
+  </>;
+}
+
+// Slim white body, pale grey wings with black tips, and a yellow bill with its red spot.
+function Seagull() {
+  const grey='#b4c4c8';
+  return <>
+    <g data-part="feet"><path d="M76 102V121M95 102V121" stroke={ART.ink} strokeWidth="6.5"/><path d="M76 102V122M95 102V122" stroke={ART.gold} strokeWidth="3.5"/><path d="M77 119L60 125L65 128H81ZM96 119L79 125L84 128H100Z" fill={ART.gold} strokeWidth="2"/></g>
+    <path data-part="tail" d="M106 80L144 92L147 100L138 104L100 100Z" fill={snow}/>
+    <path data-part="body" d="M41 64Q58 56 86 61Q118 68 128 88Q114 107 84 107Q54 106 43 86Z" fill={snow}/>
+    <path d="M52 95Q78 105 112 97Q100 106 84 105Q64 104 52 95Z" fill={shadow} stroke="none"/>
+    <Part name="wing"><path d="M60 68Q88 55 118 76L158 97Q138 103 118 99Q88 104 70 93Q58 84 60 68Z" fill={grey}/>
+      <path d="M121 78L158 97Q138 103 117 99Q123 90 121 78Z" fill={dark}/><g fill={snow} stroke="none"><circle cx="131" cy="93" r="2.4"/><circle cx="143" cy="95.5" r="2"/></g>
+      <Detail stroke={ART.softInk}><path d="M72 82Q86 92 104 86M80 93Q92 97 108 94"/></Detail><path d="M67 91Q90 101 117 96" stroke={snow} strokeWidth="3"/></Part>
+    <g data-part="head">
+      <path d="M58 35Q43 25 30 35Q21 45 27 58Q36 66 37 76Q43 90 60 88Q75 82 72 64Q70 45 58 35Z" fill={snow}/>
+      <path d="M50 82Q64 82 68 66Q73 82 60 86Z" fill={shadow} stroke="none"/>
+      <path data-part="jaw" d="M7 56L27 54L29 61Q17 64 7 56Z" fill={ART.gold}/><circle cx="16" cy="58.5" r="2.2" fill={ART.coralShade} stroke="none"/>
+      <path d="M28 43Q14 43 3 49Q-1 53 2 60Q6 55 12 56L29 56Z" fill={ART.gold}/><Detail><path d="M23 47L17 48"/></Detail>
+      <Eye x={41} y={45} r={4.4}/><Detail stroke={ART.coral} strokeWidth="1.5"><circle cx="41" cy="45" r="6"/></Detail>
     </g>
   </>;
 }
@@ -137,8 +177,11 @@ function Hoofed({moose=false}) {
     <path data-part="tail" d="M130 64Q150 53 149 74L135 84Z" fill={coat}/>
     <path d="M119 95L126 126H109L102 95" fill={coat}/><path d="M108 118H124L126 126H109Z" fill={dark}/>
     <Part name="legF"><path d="M61 93L61 126H45L43 91" fill={coat}/><path d="M45 118H61V126H45Z" fill={dark}/></Part>
-    <g data-part="head">
-      <path d="M52 56Q37 53 25 36L22 63L30 86Q50 101 66 78Z" fill={coat}/>
+    <g data-part="head"><g transform={moose?undefined:'translate(-5 -17)'}>
+      {moose?<path d="M52 56Q37 53 25 36L22 63L30 86Q50 101 66 78Z" fill={coat}/>:<>
+        <path d="M34 60L61 52Q70 68 98 74L92 104Q70 112 56 106Q47 96 44 82Z" fill={coat} stroke="none"/>
+        <path d="M40 82Q46 86 49 97Q54 107 66 108Q58 98 55 84Z" fill={ART.cream} stroke="none"/><path d="M60 56Q68 68 86 73M39 82Q46 88 49 98Q52 106 58 109"/>
+      </>}
       {moose?
         <path d="M37 36Q20 31 14 18L12 8L21 13L27 5L37 16L45 10L52 21L59 10L67 12L63 29L51 37L48 47L38 46Z" fill={ART.wood}/>:
         <g stroke={ART.woodShade} strokeWidth="5"><path d="M39 46L29 24L27 7M29 24L15 15M29 18L40 7M50 45L59 25L58 7M59 25L73 16M59 17L69 5"/></g>}
@@ -146,7 +189,7 @@ function Hoofed({moose=false}) {
       <path d={moose?'M25 52Q47 42 64 57L60 85Q44 102 18 94Q7 83 12 66Z':'M25 52Q43 44 62 56L60 78Q50 92 20 87Q8 78 12 67Z'} fill={coat}/>
       <path d={moose?'M12 69Q36 64 40 86Q32 100 18 94Q8 88 12 69Z':'M12 69Q33 64 38 78Q32 90 20 87Q8 81 12 69Z'} fill={ART.cream} stroke="none"/>
       <Eye x={38} y={62}/><Nose x={13} y={77}/><Detail><path d="M16 85q8 4 15-1"/></Detail><Mouth x={22} y={85} w={8} h={11}/>
-    </g>
+    </g></g>
   </>;
 }
 
@@ -314,12 +357,12 @@ function SnowShelter() {
 export function ArcticObjectArt({type}) {
   const art = {
     polarBear:<PolarBear/>, sled:<Sled/>, arcticHare:<Hare/>, husky:<Canine kind="husky"/>,
-    seal:<Pinniped/>, walrus:<Pinniped walrus/>, puffin:<Puffin/>, snowGoose:<Bird kind="snowGoose"/>,
+    seal:<Pinniped/>, walrus:<Pinniped walrus/>, puffin:<Puffin/>, snowGoose:<SnowGoose/>,
     reindeer:<Hoofed/>, snowman:<Snowman/>, muskOx:<MuskOx/>, moose:<Hoofed moose/>,
     arcticFox:<Canine kind="arcticFox"/>, icicles:<Icicles/>, arcticWolf:<Canine kind="arcticWolf"/>, snowballs:<Snowballs/>,
-    snowyOwl:<SnowyOwl/>, lantern:<Lantern/>, raven:<Bird kind="raven"/>, windsock:<Windsock/>,
+    snowyOwl:<SnowyOwl/>, lantern:<Lantern/>, raven:<Raven/>, windsock:<Windsock/>,
     narwhal:<Cetacean kind="narwhal"/>, iceChimes:<IceChimes/>, beluga:<Cetacean kind="beluga"/>, iceberg:<Iceberg/>,
-    orca:<Cetacean kind="orca"/>, snowmobile:<Snowmobile/>, seagull:<Bird kind="seagull"/>, snowShelter:<SnowShelter/>,
+    orca:<Cetacean kind="orca"/>, snowmobile:<Snowmobile/>, seagull:<Seagull/>, snowShelter:<SnowShelter/>,
   }[type];
   return art?<g className="arctic-object-art">{art}</g>:null;
 }

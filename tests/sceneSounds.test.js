@@ -9,7 +9,7 @@ import { createSceneSample, SCENE_SOUNDS, FIELD_RECORDINGS, WATER_DROP_TIMES, WA
 import { VISITOR_RECORDINGS } from '../src/audio/visitorSounds.js';
 import { SCENERY_RECORDINGS } from '../scripts/scenery-recordings.mjs';
 
-const recordedSounds = ['rooster', 'water', ...Object.keys(FIELD_RECORDINGS), ...Object.keys(SCENERY_RECORDINGS)];
+const recordedSounds = ['rooster', 'water', ...Object.keys(FIELD_RECORDINGS), ...Object.keys(SCENERY_RECORDINGS).filter(type => SCENE_SOUNDS.includes(type))];
 
 test('field recording WAVs reproduce the CC0 excerpts, not synthetic replacements', () => {
   const rate = 48000;

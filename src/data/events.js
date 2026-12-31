@@ -66,19 +66,19 @@ const events = {
 };
 
 export const EVENT_TOYS = {
-  present:{sound:'eventUnwrap'}, tree:{sound:'eventSparkle'}, lights:{sound:'eventSparkle'}, star:{sound:'eventSparkle'}, sleighBells:{sound:'eventJingle'},
-  pumpkin:{sound:'eventGiggle'}, candy:{sound:'eventUnwrap'}, ghost:{sound:'eventGiggle'}, witchHat:{sound:'eventGiggle'},
+  present:{sound:'eventUnwrap'}, tree:{sound:'eventSparkle'}, lights:{sound:'eventSparkle'}, star:{sound:'eventSparkle'}, sleighBells:{sound:'eventSleighBells'},
+  pumpkin:{sound:'eventSpooky'}, candy:{sound:'eventUnwrap'}, ghost:{sound:'eventGhost'}, witchHat:{sound:'eventMagic'},
   basket:{sound:'eventPeep'}, egg:{sound:'eventPeep'}, snowBunny:{sound:'eventPeep'},
   popper:{sound:'partyPopper'}, fountain:{sound:'fireworkFountain'}, wheel:{sound:'fireworkWheel'}, snowGlobe:{sound:'eventSparkle'},
   rockets:{sound:'fireworkRocket',sky:'rocket',launch:[80,40]}, candles:{sound:'fireworkCandle',sky:'candles',launch:[80,48]},
   fireworkBox:{sound:'fireworkBox',sky:'box',launch:[80,72]}, skyLantern:{sound:'eventFlame',sky:'lantern',launch:[80,72]},
   redEnvelope:{sound:'eventJingle'}, firecrackers:{sound:'eventFirecrackers'}, redLantern:{sound:'eventSparkle'}, drum:{sound:'eventDrum'},
-  garland:{sound:'eventFlutter'}, rangoli:{sound:'eventSparkle'}, diyas:{sound:'eventFlame'}, starLantern:{sound:'eventSparkle'},
-  doughnut:{sound:'eventFlutter'}, menorah:{sound:'eventFlame'}, gelt:{sound:'eventJingle'}, dreidel:{sound:'eventSpin'},
+  garland:{sound:'eventGarland'}, rangoli:{sound:'eventSparkle'}, diyas:{sound:'eventFlame'}, starLantern:{sound:'eventSparkle'},
+  doughnut:{sound:'eventSugar'}, menorah:{sound:'eventFlame'}, gelt:{sound:'eventJingle'}, dreidel:{sound:'eventSpin'},
   sweets:{sound:'eventUnwrap'}, fanous:{sound:'eventFlame'}, crescent:{sound:'eventSparkle'}, eidGift:{sound:'eventUnwrap'},
-  squirter:{sound:'eventSpray'}, powder:{sound:'eventFlutter'}, colorSnowball:{sound:'eventSpray'},
+  squirter:{sound:'eventSquirt'}, powder:{sound:'eventPowder'}, colorSnowball:{sound:'eventSpray'},
   rabbitLantern:{sound:'eventSparkle'}, mooncake:{sound:'eventUnwrap'}, moonRabbit:{sound:'eventDrum'},
-  papel:{sound:'eventFlutter'}, marigolds:{sound:'eventFlutter'}, memoryCandle:{sound:'eventFlame'},
+  papel:{sound:'eventPaper'}, marigolds:{sound:'eventBloom'}, memoryCandle:{sound:'eventFlame'},
   card:{sound:'eventUnwrap'}, heartBalloon:{sound:'eventSparkle'}, snowHeart:{sound:'eventSparkle'},
 };
 

@@ -3,7 +3,7 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import ffmpeg from 'ffmpeg-static';
-import { addSpace } from '../src/audio/foley.js';
+import { addSpace, renderSound } from '../src/audio/foley.js';
 import { RECORDING_FILES, SCENERY_RECORDINGS } from './scenery-recordings.mjs';
 
 export const recordingPath = name => fileURLToPath(new URL(RECORDING_FILES[name].bundled ? `../${RECORDING_FILES[name].bundled}` : `../recordings/scenery/${name}.mp3`, import.meta.url));
@@ -114,7 +114,7 @@ const scaleToPeak = (samples, target) => {
 export function editRecording(type, rate = 48000) {
   const recipe = SCENERY_RECORDINGS[type];
   if (!recipe) throw new Error(`No recording for ${type}`);
-  const { files, duration, clips, clean: depth = 12, fade: [fadeIn, fadeOut] = [.015, .06], space = .16, firm = 13 } = recipe;
+  const { files, duration, clips, clean: depth = 12, fade: [fadeIn, fadeOut] = [.015, .06], space = .16, firm = 13, foley } = recipe;
   const sources = Object.fromEntries(files.map(name => {
     const ranges = clips.filter(clip => (clip[5] ?? files[0]) === name).map(([from, to]) => [Math.round(from * rate), Math.round(to * rate)]);
     return [name, clean(decode(name, recipe, rate), depth, ranges)];
@@ -134,6 +134,10 @@ export function editRecording(type, rate = 48000) {
       const edge = Math.min(1, index / (fadeIn * rate), (length - 1 - index) / (fadeOut * rate));
       out[place + index] += cut[index] * (.5 - .5 * Math.cos(Math.PI * edge));
     }
+  }
+  if (foley) {
+    const [gain, sounds] = foley, layer = renderSound(type, { duration, space: 0, sounds }, rate);
+    for (let index = 0; index < out.length; index++) out[index] += (layer[index] ?? 0) * gain;
   }
   scaleToPeak(out, .8);
   settle(out, rate);

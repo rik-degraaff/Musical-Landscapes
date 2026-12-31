@@ -16,7 +16,9 @@ function Elephant() {
       <Mouth x={49} y={80} w={9} h={12} />
       <path d="M43 79q1 14 10 15q4-4-1-13" fill={ART.cream} />
       <path d="M46 43Q22 40 22 64L22 76Q32 86 45 81Q72 85 77 62Q79 43 46 43Z" fill={ART.violet} />
-      <Part name="trunk"><path d="M22 70L22 86Q24 98 13 92L10 83Q2 81 4 98Q7 111 23 111Q43 111 43 94L45 74" fill={ART.violet} /><Detail stroke={ART.violetShade}><path d="M25 82l9 1m-10 6l9 1" /></Detail></Part>
+      <Part name="trunk"><path d="M21 76L22 86Q24 98 13 92L10 83Q2 81 4 98Q7 111 23 111Q44 111 44 94L45 76A12 12 0 0 0 21 76Z" fill={ART.violet} /><Detail stroke={ART.violetShade}><path d="M27 92l9 1m-10 6l9 1" /></Detail></Part>
+      {/* Covers the round trunk root, so it stays joined to the face at any angle. */}
+      <circle cx="34" cy="75" r="10.6" fill={ART.violet} stroke="none" />
       <Part name="ear"><path d="M63 44Q90 29 95 53Q103 79 81 94Q67 101 59 82Q46 68 51 55Z" fill={ART.violetShade} />
       <path d="M65 48Q83 40 87 56Q93 77 77 87Q65 87 61 70Q56 57 65 48Z" fill={ART.pink} stroke="none" /></Part>
       <Eye x={36} y={64} r={5} />
@@ -177,18 +179,30 @@ function Chameleon() {
 }
 
 function Snake() {
+  const Spots = ({ y, xs }) => <g fill={ART.leafShade} stroke="none">{xs.map(x => <path key={x} d={`M${x - 9} ${y}Q${x} ${y - 7} ${x + 9} ${y}Q${x} ${y + 8} ${x - 9} ${y}Z`} />)}</g>;
   return <>
-    <Part name="coil"><path d="M126 96Q151 67 144 53Q149 72 142 98Q131 125 91 125H40Q12 125 13 110Q15 94 51 91Q85 89 94 99Q111 108 86 113H48" stroke={ART.ink} strokeWidth="22" />
-    <path d="M126 96Q151 67 144 53Q149 72 142 98Q131 125 91 125H40Q12 125 13 110Q15 94 51 91Q85 89 94 99Q111 108 86 113H48" stroke={ART.leafShade} strokeWidth="17" />
-    <path d="M20 111l9 8m18-28 2 14m72 3 7 12m12-37 8 4" stroke={ART.goldShade} strokeWidth="5" /></Part>
-    <Part name="neck"><path d="M80 106Q50 101 48 85Q46 67 70 55L72 37Q79 24 91 36Q103 44 95 66L76 84Q72 92 89 96Z" fill={ART.leaf} />
-    <path d="M78 64q2 9-9 17q-8 12 11 19" stroke={ART.gold} strokeWidth="6" />
-    <g data-part="head">
-      <path d="M69 33Q80 17 104 21Q126 26 128 43Q129 57 106 60Q76 65 66 49Q60 41 69 33Z" fill={ART.leaf} />
-      <path d="M101 56q16 0 24-8" strokeWidth={ART_STROKE.detail} />
-      <Eye x={93} y={36} r={6}/><circle cx="120" cy="37" r="2.5" fill={ART.ink} stroke="none"/>
-      <path data-part="tongue" d="M126 50l13 3 7-3m-7 3 6 6" stroke={ART.coralShade} strokeWidth="3" />
-    </g></Part>
+    <Part name="coil">
+      <path data-part="tailTip" d="M128 104Q149 104 150 88Q151 80 155 78Q160 94 151 111Q143 124 126 124Z" fill={ART.leaf} />
+      <path d="M34 100H126Q143 101 143 114Q143 127 126 127H34Q17 127 17 114Q17 101 34 100Z" fill={ART.leaf} />
+      <path d="M22 119Q28 124 38 124H124Q134 124 139 118Q132 119 124 119H38Q28 119 22 119Z" fill={ART.cream} stroke="none" />
+      <Spots y={109} xs={[38, 64, 96, 122]} />
+      <path d="M47 81H113Q128 82 128 93Q128 105 113 105H47Q32 105 32 93Q32 82 47 81Z" fill={ART.leaf} />
+      <path d="M37 98Q42 102 50 102H111Q119 102 124 97Q118 98 111 98H50Q42 98 37 98Z" fill={ART.cream} stroke="none" />
+      <Spots y={89} xs={[52, 81, 109]} />
+    </Part>
+    <Part name="neck">
+      <path d="M52 92Q36 66 52 47Q62 35 80 36L88 55Q72 53 69 63Q67 73 84 84Q94 92 84 95Q66 98 52 92Z" fill={ART.leaf} />
+      <path d="M80 52Q66 52 65 63Q64 76 80 87Q84 91 80 93Q90 93 87 88Q70 75 71 64Q73 55 85 56Z" fill={ART.cream} stroke="none" />
+      <g fill={ART.leafShade} stroke="none"><path d="M47 60Q55 54 58 62Q55 70 46 70ZM48 77Q58 73 62 82Q60 89 53 87ZM60 43Q69 42 67 50Q60 53 54 49Z" /></g>
+      <g data-part="head">
+        <path data-part="tongue" d="M126 45H140M139 45L147 40M139 45L147 50" stroke={ART.coralShade} strokeWidth="3" />
+        <path d="M66 42Q64 21 88 17Q106 14 120 27Q134 36 130 45Q124 56 100 58Q70 60 66 42Z" fill={ART.leaf} />
+        <path d="M72 50Q96 50 130 43Q128 54 102 57Q80 58 72 50Z" fill={ART.cream} stroke="none" />
+        <path d="M71 24Q82 18 94 20Q90 30 77 32Z" fill={ART.leafShade} stroke="none" />
+        <Detail><path d="M129 43Q104 51 84 47Q80 45 80 42" /></Detail>
+        <Eye x={99} y={32} r={6} /><circle cx="121" cy="35" r="1.8" fill={ART.ink} stroke="none" />
+      </g>
+    </Part>
   </>;
 }
 

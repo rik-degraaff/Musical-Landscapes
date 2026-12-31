@@ -2,7 +2,6 @@
 
 - Water: "Water drop (splash)" by bolkmar, recorded in a bathroom with a Tascam DR-05 V2. [Source](https://freesound.org/people/bolkmar/sounds/451126/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The HQ MP3 preview is bundled; a trimmed, faded drop is repeated three times in the faucet sequence.
 - Rooster: "Rooster crow" by arelitron, a Polish rooster recorded with a ZOOM H1N. [Source](https://freesound.org/people/arelitron/sounds/582624/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The HQ MP3 preview is bundled and converted to WAV with endpoint fades.
-- Cow (`moo`): "Cow Moo 2" by invertedturtle, recorded in Bindera, New South Wales, Australia. [Source](https://freesound.org/people/invertedturtle/sounds/546479/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The HQ MP3 preview is bundled as `source/cow-moo.mp3`; its first 2.623 seconds are downmixed to mono, resampled to 48 kHz and faded over 15 ms at the start and 80 ms at the end. No pitch shifting or synthesized cow layer.
 - Cricket (`cricket`): "cricket chirping (slow)" by _sinny_, a real cricket recorded with a Rode VideoMicro. [Source](https://freesound.org/people/_sinny_/sounds/822935/), [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The HQ MP3 preview is bundled as `source/cricket.mp3`; its first 2.4 seconds are downmixed to mono, resampled to 48 kHz and faded over 15 ms at the start and 60 ms at the end. Natural chirp timing is retained; no synthetic oscillator layer.
 - Sounds without a usable real recording are original synthesised effects, listed under "Original Foley". All playback gain corrections are calculated offline from waveform/loudness measurements.
 
@@ -13,7 +12,6 @@ The following individual Freesound pages and their explicit [CC0 1.0](https://cr
 | ID | Recording and Creator | Source | Rendered Excerpt and Processing |
 | --- | --- | --- | --- |
 | `sheep` | "Sheep baaing 5 - Norwegian sheep expressing itself concisely", michaelperfect. Norwegian sheep recorded with a RODE VideoMic in August 2023. | [710300](https://freesound.org/people/michaelperfect/sounds/710300/) | `source/visitor-sheep.mp3`; 0-1.825 s; fixed amplitude multiplier 0.85 to keep the peak below 0.9; 15 ms / 80 ms endpoint fades. |
-| `horse` | "horse", dontwanttobehere. A horse neighing for snacks, with farm sounds in the background. | [656661](https://freesound.org/people/dontwanttobehere/sounds/656661/) | `source/visitor-horse.mp3`; 0.5-5.9 s (5.4 s), skipping the quiet lead-in; 25 ms / 120 ms fades. |
 | `duck` | "Ducks Quacking To Each Other", OwennewO. A male and female duck quacking together. | [719115](https://freesound.org/people/OwennewO/sounds/719115/) | `source/visitor-duck.mp3`; 0-1.254 s; 15 ms / 60 ms fades. |
 | `fox` | "red fox screeching.mp3", craigsays. Red fox calls, described as screeching by the uploader. | [537587](https://freesound.org/people/craigsays/sounds/537587/) | `source/visitor-fox.mp3`; 6.3-9.1 s (2.8 s), selecting isolated calls; 30 ms / 120 ms fades. |
 | `dove` | "Collared Dove", D4XX. Recording of a collared dove. | [607243](https://freesound.org/people/D4XX/sounds/607243/) | `source/visitor-dove.mp3`; 0-1.598 s; 25 ms / 100 ms fades. |
@@ -22,7 +20,7 @@ The preview URLs were extracted from the individual pages, not inferred from tit
 
 ## Edited Recordings
 
-67 scenery sounds are cut from the real recordings below. Freesound licences were read from each sound's own page on 2026-12-31; the files are the published HQ MP3 previews. The originals are kept in `recordings/scenery/`, outside the app, and every cut, position and setting is in `scripts/scenery-recordings.mjs`.
+65 scenery sounds and four holiday sounds are cut from the real recordings below. Freesound licences were read from each sound's own page on 2026-12-31; the files are the published HQ MP3 previews. The originals are kept in `recordings/scenery/`, outside the app, and every cut, position and setting is in `scripts/scenery-recordings.mjs`.
 
 All of them go through the same steps in `scripts/edit-recording.mjs`, so they sound like one family: mono, a kept frequency band, steady background noise turned down, short cuts placed on the beats of the animation, loud peaks eased and rounded, and the same light outdoor echo as the synthesised effects. No recording is played whole, and some cuts are repeated or slightly changed in pitch.
 
@@ -30,6 +28,15 @@ The beluga clip is a US government recording. NOAA Fisheries publishes the walru
 
 | Used for | Recording and Creator | Source | Licence |
 | --- | --- | --- | --- |
+| `moo` | "Cow moo #8", spurioustransients | [513565](https://freesound.org/people/spurioustransients/sounds/513565/) | CC0 1.0 |
+| `horse` | "Horse_Whinny.wav", foxen10 | [149024](https://freesound.org/people/foxen10/sounds/149024/) | CC0 1.0 |
+| `hedgehog`, `vineSwing` | "Leaves Rustling", SamsCollegeAccount | [722981](https://freesound.org/people/SamsCollegeAccount/sounds/722981/) | CC0 1.0 |
+| `vineSwing`, `waterwheel` | "2022-02-06 wood creak 2.wav", sit_walk | [618084](https://freesound.org/people/sit_walk/sounds/618084/) | CC0 1.0 |
+| `waterwheel` | "Rhythmic Wooden Waterwheel Turning in Stream", hoshisato | [885975](https://freesound.org/people/hoshisato/sounds/885975/) | CC0 1.0 |
+| `fireworkRocket` | "Whistle and Explosion Single_Firework", Rudmer_Rotteveel | [336008](https://freesound.org/people/Rudmer_Rotteveel/sounds/336008/) | CC0 1.0 |
+| `eventSleighBells` | "Sleigh Bells Shaking", se2001 | [478601](https://freesound.org/people/se2001/sounds/478601/) | CC0 1.0 |
+| `eventPaper` | "paper, thin, tracing, blueprint, rustle.wav", golovlev.sound | [632220](https://freesound.org/people/golovlev.sound/sounds/632220/) | CC0 1.0 |
+| `eventSquirt` | "180916 Water gun squirts.wav", TRP | [571210](https://freesound.org/people/TRP/sounds/571210/) | CC0 1.0 |
 | `airplane` | "Propeller Plane", clif_creates | [251971](https://freesound.org/people/clif_creates/sounds/251971/) | CC0 1.0 |
 | `arcticHare` | "bunny sneeze", lucyve | [205576](https://freesound.org/people/lucyve/sounds/205576/) | CC0 1.0 |
 | `arcticHare` | "Rabbit Thump on Soil", kessir | [386007](https://freesound.org/people/kessir/sounds/386007/) | CC0 1.0 |
@@ -39,7 +46,6 @@ The beluga clip is a US government recording. NOAA Fisheries publishes the walru
 | `bambooChimes` | "bamboo wind chimes.wav", laffik | [587294](https://freesound.org/people/laffik/sounds/587294/) | CC0 1.0 |
 | `bat`, `fruitBat` | "Bat wings", Gammelsmurfen778 (stiff leaves shaken like wings) | [546823](https://freesound.org/people/Gammelsmurfen778/sounds/546823/) | CC0 1.0 |
 | `bee` | "Bumblebee", Breviceps | [466795](https://freesound.org/people/Breviceps/sounds/466795/) | CC0 1.0 |
-| `bell` | "Old Church Bell.wav", dsp9000 | [76405](https://freesound.org/people/dsp9000/sounds/76405/) | CC0 1.0 |
 | `bird` | "BIRDSong_Blackcap, Recording 9 _JW Audio", JW_Audio | [827197](https://freesound.org/people/JW_Audio/sounds/827197/) | CC0 1.0 |
 | `chameleon` | "Tongue pop", OZØNA | [721074](https://freesound.org/people/OZ%C3%98NA/sounds/721074/) | CC0 1.0 |
 | `chimes` | "Wind chimes 2 (loud)", giddster | [437336](https://freesound.org/people/giddster/sounds/437336/) | CC0 1.0 |
@@ -66,8 +72,6 @@ The beluga clip is a US government recording. NOAA Fisheries publishes the walru
 | `macaw` | "Macaw Squawks", loganzsound | [875522](https://freesound.org/people/loganzsound/sounds/875522/) | CC0 1.0 |
 | `monkey` | "monkeys3.wav", Radio_fragola_gorizia | [400086](https://freesound.org/people/Radio_fragola_gorizia/sounds/400086/) | CC0 1.0 |
 | `moose` | "Moose_Elk.mp3", gleith (described as moose and elk together) | [486554](https://freesound.org/people/gleith/sounds/486554/) | CC0 1.0 |
-| `morpho` | "Butterfly Wings Fluttering 1.wav", FunWithSound | [402781](https://freesound.org/people/FunWithSound/sounds/402781/) | CC0 1.0 |
-| `moth` | "Flying moth 2.wav", nahmandub | [131340](https://freesound.org/people/nahmandub/sounds/131340/) | CC0 1.0 |
 | `muskOx` | "Bison", timpet55 (an American bison) | [873888](https://freesound.org/people/timpet55/sounds/873888/) | CC0 1.0 |
 | `orangutan` | "chimpanzee.wav", Radio_fragola_gorizia (described as a chimpanzee) | [400085](https://freesound.org/people/Radio_fragola_gorizia/sounds/400085/) | CC0 1.0 |
 | `owl` | "Tawny Owl", faxfaxfax | [655380](https://freesound.org/people/faxfaxfax/sounds/655380/) | CC0 1.0 |
@@ -81,7 +85,6 @@ The beluga clip is a US government recording. NOAA Fisheries publishes the walru
 | `sled` | "Sleigh bells hit", Selector | [369506](https://freesound.org/people/Selector/sounds/369506/) | CC0 1.0 |
 | `snake` | "Snake hissing.mp3", schreibsel | [540162](https://freesound.org/people/schreibsel/sounds/540162/) | CC0 1.0 |
 | `snowGoose` | "Snow Geese", bittermelonheart | [551469](https://freesound.org/people/bittermelonheart/sounds/551469/) | CC0 1.0 |
-| `snowShelter` | "Snow Shovel; Driveway.wav", bodallasfan888 | [681611](https://freesound.org/people/bodallasfan888/sounds/681611/) | CC0 1.0 |
 | `snowballs` | "JM_IMPACT_01c - Snow on cement.wav", Julien_Matthey | [167080](https://freesound.org/people/Julien_Matthey/sounds/167080/) | CC0 1.0 |
 | `snowballs` | "JM_IMPACT_01b - Snow on cement.wav", Julien_Matthey | [167081](https://freesound.org/people/Julien_Matthey/sounds/167081/) | CC0 1.0 |
 | `snowman` | "FOOT_STEPS_SNOW_HEAVY.wav", alexo400 (layered footsteps in snow) | [543385](https://freesound.org/people/alexo400/sounds/543385/) | CC0 1.0 |
@@ -92,8 +95,6 @@ The beluga clip is a US government recording. NOAA Fisheries publishes the walru
 | `toucan` | "Toucans - Keel-billed Toucan", TheKingOfGeeks360 | [845715](https://freesound.org/people/TheKingOfGeeks360/sounds/845715/) | CC0 1.0 |
 | `tractor` | "tractor idling", videog | [149193](https://freesound.org/people/videog/sounds/149193/) | CC0 1.0 |
 | `treeFrog` | "TreeFrog.wav", fredrummer | [620971](https://freesound.org/people/fredrummer/sounds/620971/) | CC0 1.0 |
-| `vineSwing` | "rope leathery creaking.wav", vestibule-door | [664929](https://freesound.org/people/vestibule-door/sounds/664929/) | CC0 1.0 |
-| `waterwheel` | "water wheel", FillSoko | [257745](https://freesound.org/people/FillSoko/sounds/257745/) | CC0 1.0 |
 | `windmill` | "Inside a traditional Dutch windmill, 2", pcwvdmark | [345846](https://freesound.org/people/pcwvdmark/sounds/345846/) | CC0 1.0 |
 | `windsock` | "flag.wav", GeorgeHopkins | [448975](https://freesound.org/people/GeorgeHopkins/sounds/448975/) | CC0 1.0 |
 | `woodpecker` | "Great Spotted Woodpecker", naturenotesuk | [428146](https://freesound.org/people/naturenotesuk/sounds/428146/) | CC0 1.0 |
@@ -109,7 +110,9 @@ npm run audio:analyze -- --preserve-existing --sounds=owl,tiger
 
 ## Original Foley
 
-Eight sounds are original, deterministic synthesised effects without third-party audio: `riverTurtle`, `capybara`, `sloth` and `firefly` (`src/audio/jungleSounds.js`), `polarBear` and `narwhal` (`src/audio/arcticSounds.js`), `otter` and `shootingStar` (`src/audio/visitorSounds.js`). They illustrate the animal; they are not wildlife recordings.
+The waterwheel, vine swing and water squirter also have a quiet synthesised layer of splashes, swinging air or drops.
+
+Twelve scenery sounds are original, deterministic synthesised effects without third-party audio: `riverTurtle`, `capybara`, `sloth`, `morpho` and `firefly` (`src/audio/jungleSounds.js`), `polarBear`, `narwhal` and `snowShelter` (`src/audio/arcticSounds.js`), `otter`, `moth` and `shootingStar` (`src/audio/visitorSounds.js`), and `bell` (`src/audio/sceneSounds.js`). They illustrate the animal; they are not wildlife recordings.
 
 ## Bicycle
 
@@ -127,8 +130,8 @@ Source licenses were verified on the linked Freesound pages on 2026-10-10. CC0 p
 From the repository root, using the installed `ffmpeg-static` toolchain:
 
 ```sh
-npm run scenery:download -- --sounds=moo,cricket
-npm run audio:analyze -- --preserve-existing --sounds=moo,cricket
+npm run scenery:download -- --sounds=cricket
+npm run audio:analyze -- --preserve-existing --sounds=cricket
 node --test tests/sceneSounds.test.js tests/audioLevels.test.js
 ```
 

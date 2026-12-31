@@ -95,6 +95,12 @@ export const air=(at,duration,band,{q=.8,level=1,beat=[0,0],sharp=1,attack=.03,r
   });
 };
 
+// One soft wing stroke: a push of air with a faint papery edge.
+export const wingbeat=(at,duration,frequency,{gain=1}={})=>context=>{
+  air(at,duration,[frequency*.7,frequency,frequency*.45],{q:.7,level:[[0,0],[.4,1],[1,0]],attack:duration*.3,release:duration*.5,gain})(context);
+  air(at+duration*.2,duration*.6,frequency*4.5,{q:.9,level:[0,1,0],attack:duration*.2,release:duration*.3,gain:gain*.12})(context);
+};
+
 // Struck wood, glass, metal: [ratio, level, seconds to fade]. Each mode is a
 // slightly mistuned pair, so ringing objects shimmer instead of beeping.
 export const TUBE=[[1,1,1.1],[2.756,.42,.55],[5.404,.18,.25],[8.93,.07,.12]];

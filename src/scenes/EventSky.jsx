@@ -47,7 +47,7 @@ function Show({kind,turn,from,size}) {
   if(kind==='rocket')return <><Shot from={from} to={aim} d={0} climb={.94} color={colors[0]} size={Math.max(2.5,aim.radius*.035)}/><g transform={`translate(${aim.x} ${aim.y})`}><Burst shell={SHELLS[turn%SHELLS.length]} r={aim.radius} colors={colors} d={.92}/></g></>;
   if(kind==='lantern')return [0,1,2].map(i=>{
     const scale=Math.max(.32,Math.min(.8,size.height/1100))*(1-i*.16);
-    return <g key={i} className="sky-lantern" style={{'--d':`${i*.75}s`,'--x0':`${from.x}px`,'--y0':`${from.y}px`,'--x1':`${size.width*[.36,.58,.47][(i+turn)%3]}px`,'--y1':`${size.height*[.13,.2,.08][i]}px`}}>
+    return <g key={i} className="sky-lantern" style={{'--d':`${4.4+i*1.3}s`,'--x0':`${from.x}px`,'--y0':`${from.y-size.height*.13}px`,'--x1':`${size.width*[.36,.58,.47][(i+turn)%3]}px`,'--y1':`${size.height*[.13,.2,.08][i]}px`}}>
       <g><g transform={`scale(${scale}) translate(-80 -72)`} stroke={ART.ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="80" cy="76" r="62" fill="#ffe2a0" opacity=".2" stroke="none"/><PaperLantern/></g></g>
     </g>;
   });
