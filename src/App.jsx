@@ -28,8 +28,10 @@ import {useCaregiver} from './components/useCaregiver.js';
 import savedVisuals from './data/visual-overrides.json';
 import {instrumentHome} from './utils/responsiveVisuals.js';
 import {GuideReader} from './components/Guides';
+import {WhatsNew} from './components/WhatsNew';
+import {visibleScenery} from './components/SceneryGuide';
 import {useLearning} from './components/useLearning';
-import {GUIDES,childLearning,guideStatus,hasPracticeReminder,hasReadPracticeIntro,isPracticeEnabled,nextHint,notePracticeVisit,setPracticeEnabled,updateHint} from './utils/learning';
+import {GUIDES,childLearning,guideStatus,hasPracticeReminder,hasUnreadNews,readNews,hasReadPracticeIntro,isPracticeEnabled,nextHint,notePracticeVisit,setPracticeEnabled,updateHint} from './utils/learning';
 import {useLearningClock} from './components/useLearningClock';
 import {LearningBeacon,LearningHint} from './components/LearningHint';
 import {useInstallation} from './components/useInstallation';
@@ -82,6 +84,8 @@ export default function App({developmentPreview}={}) {
   const [guideView,setGuideView]=useState(null);
   const [practiceNoticeId,setPracticeNoticeId]=useState(null);
   const [deferredPracticeNotices,setDeferredPracticeNotices]=useState(()=>new Set());
+  const [newsOpen,setNewsOpen]=useState(false);
+  const [newsDeferred,setNewsDeferred]=useState(false);
   const [hintView,setHintView]=useState(null);
   const learning=useLearning(Boolean(developmentPreview),trial);
   const installation=useInstallation();
@@ -116,6 +120,12 @@ export default function App({developmentPreview}={}) {
     child&&!deferredPracticeNotices.has(child.id)&&hasPracticeReminder(learning.startup,learning.state,child.id));
   const showRoomNotice=practice&&selectedChild&&practiceEnabled&&!developmentPreview&&
     !deferredPracticeNotices.has(selectedChild.id)&&!hasReadPracticeIntro(learning.state,selectedChild.id);
+  // Only someone who already used FarmJam before this launch has news to catch up on.
+  const [returning]=useState(()=>!developmentPreview&&(trial?Boolean(trialPreferences.age):family.children.length>0));
+  const [newHere]=useState(()=>!returning&&!developmentPreview&&!saveWarning);
+  const settledIn=trial?Boolean(trialPreferences.age):family.children.length>0;
+  useEffect(()=>{if(newHere&&settledIn)learning.change(readNews);},[newHere,settledIn,learning.change]);
+  const showNews=!started&&!loading&&returning&&!newsDeferred&&!learning.error&&hasUnreadNews(learning.state);
   const practiceNoticeChild=family.children.find(child=>child.id===practiceNoticeId);
   const suggestion=nextHint(learning.state,selectedChild);
   useEffect(()=>{if(selectedChild&&(!childLearning(learning.state,selectedChild.id).enabled||hintView?.id==='practice'&&!practiceEnabled))setHintView(null);},[learning.state,selectedChild,hintView,practiceEnabled]);
@@ -125,7 +135,7 @@ export default function App({developmentPreview}={}) {
       learning.change(state=>updateHint(state,selectedChild.id,suggestion.id,{suggested:true}));
     }
   },[learningActive,suggestion,learning.state,selectedChild,learning.change]);
-  useAppUpdates({started,loading,parentGuide:parentGuide||mixer||membershipOpen||soundHelp||Boolean(guideView)||Boolean(hintView)||Boolean(editingId)||Boolean(help)||Boolean(practiceNoticeChild)||saveWarning});
+  useAppUpdates({started,loading,parentGuide:parentGuide||mixer||membershipOpen||soundHelp||Boolean(guideView)||Boolean(hintView)||Boolean(editingId)||Boolean(help)||Boolean(practiceNoticeChild)||newsOpen||saveWarning});
 
   function discovered(id,coached=false) {
     if(!started||!selectedChild||developmentPreview)return;
@@ -506,10 +516,10 @@ export default function App({developmentPreview}={}) {
     {practice&&<PracticeRoom child={musician} audio={audioRef.current} audioStatus={audioStatus} soundMuted={soundMuted} onSoundHelp={openSoundHelp} blocked={Boolean(help||soundHelp||guideView||practiceNoticeChild)}
       caregiverNotice={showRoomNotice&&<PracticeVisitTrigger child={selectedChild} inRoom onOpen={openPracticeIntro}/>} initialInstrument={practice} settings={settings} root={SCENES[sceneIndex].root} onHelp={(instrument,practiceStage)=>setHelp({topic:'practice',instrument,practiceStage})} onClose={leavePractice}/>}
 
-    {!started && <StartScreen trialPreferences={trialPreferences} onMembership={openMembership} inert={mixer||parentGuide||Boolean(editingId)} onSettings={()=>setMixer(true)} practiceReminder={pendingPracticeChild} onPracticeReminder={()=>setPracticeNoticeId(pendingPracticeChild.id)} unreadGuides={GUIDES.filter(guide=>guideStatus(learning.state,guide)!=='Read').length} saveError={saveWarning&&!mixer} onRetrySave={retrySave} children={family.children} selectedId={family.selectedId} loading={loading} error={error} onStart={start} onSelect={selectChild} onEdit={setEditingId} onAdd={()=>setParentGuide(true)}/>}
+    {!started && <StartScreen onNews={showNews?()=>setNewsOpen(true):undefined} trialPreferences={trialPreferences} onMembership={openMembership} inert={mixer||parentGuide||Boolean(editingId)} onSettings={()=>setMixer(true)} practiceReminder={pendingPracticeChild} onPracticeReminder={()=>setPracticeNoticeId(pendingPracticeChild.id)} unreadGuides={GUIDES.filter(guide=>guideStatus(learning.state,guide)!=='Read').length} saveError={saveWarning&&!mixer} onRetrySave={retrySave} children={family.children} selectedId={family.selectedId} loading={loading} error={error} onStart={start} onSelect={selectChild} onEdit={setEditingId} onAdd={()=>setParentGuide(true)}/>}
     {!started&&parentGuide&&<ParentGuide learning={learning.state} onGuide={setGuideView} familiarity={caregiver.familiarity} familiarityEstablished={caregiver.established} settings={settings} onComplete={addChild} onClose={()=>{profiles.cancelChildSetup();setParentGuide(false);}}/>}
     {!started&&editingId&&<ChildEditor child={family.children.find(child=>child.id===editingId)} onSave={draft=>saveFamily(editChild(family,editingId,draft))} onDelete={()=>saveFamily(removeChild(family,editingId))} onClose={()=>setEditingId(null)}/>}
-    {!mixer&&!practice&&!parentGuide&&!editingId&&!loading&&<HelpButton className="caregiver-help-corner" onOpen={()=>{window.dispatchEvent(new Event('farmjam-input-reset'));setHelp({topic:started?(equipped?'instruments':'landscape'):'menu',instrument:equipped});}}/>}
+    {!mixer&&!practice&&!parentGuide&&!editingId&&!loading&&<HelpButton className="caregiver-help-corner" onOpen={()=>{window.dispatchEvent(new Event('farmjam-input-reset'));setHelp({topic:started?(equipped?'instruments':'landscape'):'menu',instrument:equipped,scenery:started?{name:scene.name,objects:visibleScenery(worldRef.current,scene.id)}:null});}}/>}
     {!mixer&&!practice&&!parentGuide&&!editingId&&!loading&&!developmentPreview&&<SoundHelpButton className="sound-help-corner" status={audioStatus} muted={soundMuted} onOpen={openSoundHelp}/>}
     {learningActive&&suggestion&&childLearning(learning.state,selectedChild.id).hints[suggestion.id]?.suggested&&<LearningBeacon hint={suggestion} onOpen={()=>{setHintView(suggestion);learning.change(state=>updateHint(state,selectedChild.id,suggestion.id,{seen:true,dismissed:false}));}}/>}
     {hintView&&<LearningHint hint={hintView} instruments={settings.selected} equipped={equipped} practice={practice} suspended={!started||loading||mixer||metronomeOpen||mapOpen||parentGuide||soundHelp||Boolean(editingId)||Boolean(help)||Boolean(guideView)||Boolean(practiceNoticeChild)} onComplete={id=>{discovered(id,true);setHintView(null);}} onClose={()=>{learning.change(state=>updateHint(state,selectedChild.id,hintView.id,{dismissed:true}));setHintView(null);}}/>}
@@ -518,6 +528,8 @@ export default function App({developmentPreview}={}) {
       onClose={()=>setPracticeNoticeId(null)} onDisable={disablePracticeFromIntro}
       onLater={()=>{setDeferredPracticeNotices(previous=>new Set([...previous,practiceNoticeId]));setPracticeNoticeId(null);}}
       onAcknowledge={()=>{learning.change(state=>notePracticeVisit(state,practiceNoticeId,true));setPracticeNoticeId(null);}}/>}
+    {newsOpen&&<WhatsNew onClose={()=>setNewsOpen(false)} onLater={()=>{setNewsDeferred(true);setNewsOpen(false);}}
+      onRead={()=>{learning.change(readNews);setNewsOpen(false);}} onGuide={()=>{setNewsOpen(false);setGuideView('landscape');}}/>}
     {help&&<CaregiverHelp {...help} child={musician} instruments={started&&!practice?settings.selected:null}
       onEquip={name=>{setHelp(null);setMixer(false);equip(name);}}
       onPractice={practiceEnabled?()=>{setHelp(null);setMixer(false);enterPractice();}:null}

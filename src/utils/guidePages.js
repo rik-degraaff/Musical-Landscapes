@@ -29,6 +29,10 @@ export const GUIDE_PAGES={
       'In the morning, tap the bicycle and choose another place on the map. You’ll see your child’s avatar ride there and arrive in the new morning scene.',
       'The band finishes the current bar before changing key, so its parts stay together.'
     ],{kind:'sun',gesture:'tap'},{new:'A key is a group of notes that gives the music its home sound.',some:'Changing key shifts the notes and can change the mood.',confident:'The scenes change both the tonic and mode at the next downbeat.'}),
+    page('objects','Talk about what you see',[
+      'Tap the ? button at the top left while you play. Under “In the landscape now” you’ll find a picture and a short explanation of every animal and object on the screen.',
+      'Tell your child about one of them, then tap it together and copy its sound. Sometimes a rare visitor takes the place of a regular, and holidays bring extra finds, so look again in each new scene.'
+    ],{kind:'objects',gesture:'tap'}),
     page('weather','Change the musical style',[
       'Tap a cloud to cycle through Folk, Jazz and Rock on the Farm. The Jungle starts in Samba, shown by mint-green clouds, and the Arctic starts in Classical, shown by pale violet clouds. Both can also play Folk, Jazz and Rock.',
       'Keep listening as the music changes gradually. The band continues playing through the change.'

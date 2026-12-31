@@ -59,7 +59,7 @@ test('optional guides preserve feature, practice and shared-play explanations wi
   await start(page);await nameStep(page);await page.getByRole('textbox',{name:'Child name'}).fill('Draft');await next(page);await next(page);await next(page);
   for(const [title,pages] of [
     ['Play an instrument',[[0,['Tap an instrument in the landscape']],[1,['Drag an instrument']],[3,['Choose another phrase']]]],
-    ['Explore the landscape',[[0,['Tap the sun or moon','current bar']],[2,['metronome','weight up to slow']]]],
+    ['Explore the landscape',[[0,['Tap the sun or moon','current bar']],[3,['metronome','weight up to slow']]]],
     ['Use the practice room',[[1,['headphones, the hand and the highlighted target']],[4,['two lead-in clicks']],[6,['whole phrase library']]]],
     ['Play together',[[0,['take turns leading','Pause when attention or enjoyment fades','off screen']]]]
   ]){

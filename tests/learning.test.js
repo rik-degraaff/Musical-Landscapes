@@ -1,12 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {GUIDES,HINTS,childLearning,createLearningStorage,emptyLearning,guideStatus,hasPracticeReminder,hasReadPracticeIntro,isPracticeEnabled,notePracticeVisit,setPracticeEnabled,nextHint,normalizeLearning,updateChildLearning,updateHint} from '../src/utils/learning.js';
+import {GUIDES,HINTS,childLearning,createLearningStorage,emptyLearning,guideStatus,hasPracticeReminder,hasReadPracticeIntro,hasUnreadNews,readNews,isPracticeEnabled,notePracticeVisit,setPracticeEnabled,nextHint,normalizeLearning,updateChildLearning,updateHint} from '../src/utils/learning.js';
 
 test('guides distinguish unread, changed revisions and completed revisions',()=>{
   const state=emptyLearning(),guide=GUIDES[0];
   assert.equal(guideStatus(state,guide),'Unread');state.guides[guide.id]=1;
   assert.equal(guideStatus(state,guide),'New');state.guides[guide.id]=guide.version;assert.equal(guideStatus(state,guide),'Read');
   state.guides[guide.id]=guide.version+1;assert.equal(guideStatus(state,guide),'Read');
+});
+test('an addition is news until it is acknowledged or its guide revision is read',()=>{
+  const guide=GUIDES.find(({id})=>id==='landscape');
+  const state={guides:{landscape:guide.version-1},children:{a:{seconds:3}}};
+  assert.equal(hasUnreadNews(state),true);
+  assert.equal(hasUnreadNews({...state,guides:{landscape:guide.version}}),false);
+  const read=readNews(state);
+  assert.equal(hasUnreadNews(read),false);assert.equal(readNews(read),read);
+  assert.deepEqual(read.guides,state.guides);assert.deepEqual(read.children,state.children);
+  assert.equal(hasUnreadNews(normalizeLearning(JSON.parse(JSON.stringify(read)))),false);
+  assert.equal(Object.hasOwn(normalizeLearning({news:'soon'}),'news'),false);
 });
 test('automatic suggestions respect age, active time, prerequisites and child isolation',()=>{
   let state=emptyLearning();const child={id:'a',age:'5to7'};

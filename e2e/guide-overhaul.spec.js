@@ -50,7 +50,7 @@ async function doubleTapAvatar(page) {
 test('every guide has task pages, working navigation, and an explicit last-page read action',async({page})=>{
   await start(page);await guides(page);
   const settings=page.getByRole('dialog',{name:'Settings',exact:true});
-  for(const [title,count] of [['Play an instrument',5],['Explore the landscape',3],['Use the practice room',12],['Choose instruments and settings',6],['Install and prepare your device',3],['Play together',1],['Manage child profiles',3]]) {
+  for(const [title,count] of [['Play an instrument',5],['Explore the landscape',4],['Use the practice room',12],['Choose instruments and settings',6],['Install and prepare your device',3],['Play together',1],['Manage child profiles',3]]) {
     const trigger=page.getByRole('button',{name:`Read ${title.toLowerCase()}`,exact:true});await trigger.click();
     const reader=page.getByRole('dialog',{name:title,exact:true});
     await expect(reader.locator('.guide-page-picker')).toContainText(`1 of ${count}`);

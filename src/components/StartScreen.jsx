@@ -3,14 +3,20 @@ import React from 'react';
 import { Play, LoaderCircle,Plus,Check,Pencil,Settings2 } from 'lucide-react';
 import {ChildAvatar} from './ChildAvatar';
 import {PracticeVisitTrigger} from './PracticeVisitNotice';
+import {WhatsNewTrigger} from './WhatsNew';
 import {SaveStatus} from './SaveStatus';
 import {TrialAge} from './TrialInformation';
 import {TRIAL_DESCRIPTION} from '../utils/editions';
 import './parent-guide.css';
 import './avatar.css';
 import './caregiver.css';
-export function StartScreen({children=[],selectedId,loading,error,onStart,onSelect,onAdd,onEdit,saveError,onRetrySave,onSettings,unreadGuides=0,practiceReminder,onPracticeReminder,inert=false,trialPreferences,onMembership}) {
-  if(trialPreferences)return <div className="start-overlay trial-menu" inert={inert}>
+export function StartScreen({children=[],selectedId,loading,error,onStart,onSelect,onAdd,onEdit,saveError,onRetrySave,onSettings,unreadGuides=0,practiceReminder,onPracticeReminder,inert=false,trialPreferences,onMembership,onNews}) {
+  const notices=(practiceReminder||onNews)&&<div className="practice-menu-notice">
+    {practiceReminder&&<PracticeVisitTrigger child={practiceReminder} onOpen={onPracticeReminder}/>}
+    {onNews&&<WhatsNewTrigger onOpen={onNews}/>}
+  </div>;
+  if(trialPreferences)return <div className={`start-overlay trial-menu${notices?' has-practice-reminder':''}`} inert={inert}>
+    {notices}
     <h1>Farm<span>Jam</span></h1>
     <EventNotice trial={Boolean(trialPreferences)}/>
     <p className="trial-menu-note">{TRIAL_DESCRIPTION}</p>
@@ -23,8 +29,8 @@ export function StartScreen({children=[],selectedId,loading,error,onStart,onSele
       {onMembership&&<button className="learning-action" disabled={loading} onClick={onMembership}>For parents</button>}
     </div>
   </div>;
-  return <div className={`start-overlay${practiceReminder?' has-practice-reminder':''}`} inert={inert}>
-    {practiceReminder&&<div className="practice-menu-notice"><PracticeVisitTrigger child={practiceReminder} onOpen={onPracticeReminder}/></div>}
+  return <div className={`start-overlay${notices?' has-practice-reminder':''}`} inert={inert}>
+    {notices}
     <h1>Farm<span>Jam</span></h1>
     <EventNotice trial={Boolean(trialPreferences)}/>
     <div className="child-menu" role="radiogroup" aria-label="Choose a child">{children.map(child=><div className="child-profile" key={child.id}><button className={`child-choice ${selectedId===child.id?'is-selected':''}`} role="radio" aria-checked={selectedId===child.id} aria-label={`Select ${child.name}`} disabled={loading} onClick={()=>onSelect(child.id)}><ChildAvatar avatar={child.avatar} age={child.age}/><span>{child.name}</span>{selectedId===child.id&&<Check className="child-selected" size={18}/>}</button><button className="child-edit" disabled={loading} aria-label={`Edit ${child.name}`} title={`Edit ${child.name}`} onClick={()=>onEdit(child.id)}><Pencil size={17}/></button></div>)}<button className="child-add" aria-label="Add child" title="Add child" disabled={loading} onClick={onAdd}><Plus size={32}/></button></div>

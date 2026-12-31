@@ -83,3 +83,6 @@
 .guide-art-practice-room,.guide-art-practice-guided { height:290px; }
 @media(max-height:550px) { .guide-art-practice-room,.guide-art-practice-guided { height:250px; } }
 @media(max-height:350px) and (orientation:landscape) { .guide-art-practice-room,.guide-art-practice-guided { height:132px;min-height:132px; } }
+.guide-objects-help { position:absolute;left:14px;top:14px;display:grid;place-items:center;width:42px;height:42px;border:1px solid #427567;border-radius:50%;background:#f5fff7; }
+.guide-objects-row { position:absolute;inset:38% 6% 6% 14%;display:flex;gap:4%; }
+.guide-objects-row > svg { flex:1;min-width:0; }

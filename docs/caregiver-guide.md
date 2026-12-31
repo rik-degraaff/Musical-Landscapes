@@ -55,6 +55,10 @@ Choose **Show gesture** to watch an example and **Replay gesture** to see it aga
 
 The **?** button opens contextual help with one tap. Help returns to the screen where it was opened. During play, gameplay Settings still opens with a double-tap of its button. In help and guides, explanations adapt to the caregiver familiarity setting.
 
+During play, help also has **In the landscape now**: a picture and a short explanation of every animal and object in the scene at that moment, including rare visitors, the bicycle and holiday finds. Tell your child about one, then tap it together. The list follows the scene, so open help again after moving on.
+
+When something is added to FarmJam, families who already used it see a small note at the top of the start screen. It opens a short explanation. **Got it** removes the note for good, **Later** hides it until the next launch, and reading the updated guide also removes it. New families do not see the note.
+
 The **speaker symbol** opens Sound help from the menu, landscape or practice room. It changes to a crossed speaker when the browser reports blocked/interrupted audio or the whole sound mix is muted; help never opens itself. During play, **Retry and test sound** retries audio and sends a quiet test note. You can also restore the session's sound levels. Check media volume, Silent mode on iPhone/iPad, Bluetooth/AirPlay routing and tab mute if the note is inaudible. FarmJam requests media playback on supported browsers to help with Silent mode, but browsers cannot reliably detect the phone's hardware volume or whether sound reaches its speaker. For persistent problems, return to the menu and reload; keep browser site data to retain profiles.
 
 ## Farm Practice

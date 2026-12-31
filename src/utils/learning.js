@@ -1,9 +1,11 @@
 // This catalog owns guide revisions, discovery rules and per-child practice preferences.
 const PRACTICE_INTRO_REVISION=1;
+// The latest addition announced on the start screen, and the guide revision that explains it.
+const NEWS={revision:1,guide:'landscape',version:6};
 export const LEARNING_KEY = 'farmjam-learning-v1';
 export const GUIDES = [
   {id:'instruments',version:4,title:'Play an instrument',summary:'Start the band, then try the real playing controls.'},
-  {id:'landscape',version:5,title:'Explore the landscape',summary:'Ride between environments and change the scene, musical style and speed.'},
+  {id:'landscape',version:6,title:'Explore the landscape',summary:'Ride between environments, talk about what you see and change the music.'},
   {id:'practice',version:5,title:'Use the practice room',summary:'Hear a sound, take turns, echo a rhythm or join the band.'},
   {id:'settings',version:3,title:'Choose instruments and settings',summary:'Set up instruments, sound and learning hints.'},
   {id:'installation',version:2,title:'Install and prepare your device',summary:'Separate steps for installing, offline play and device restrictions.'},
@@ -37,11 +39,19 @@ export function normalizeLearning(value) {
           dismissed:Object.hasOwn(saved,'dismissed')?saved.dismissed===true:saved.seen===true}]]:[];
       }))}
   ]));
-  return {guides,children};
+  const news=value?.news;
+  return {guides,children,...(Number.isSafeInteger(news)&&news>0?{news}:{})};
 }
 export function guideStatus(state,guide) {
   const read=state.guides[guide.id]??0;
   return read>=guide.version?'Read':read?'New':'Unread';
+}
+export function hasUnreadNews(state) {
+  return !(state.news>=NEWS.revision)&&!(state.guides[NEWS.guide]>=NEWS.version);
+}
+/** Also used for a new family: nothing is an addition to someone who has just started. */
+export function readNews(state) {
+  return hasUnreadNews(state)?{...state,news:NEWS.revision}:state;
 }
 export function updateChildLearning(state,id,update) {
   if(!id)return state;

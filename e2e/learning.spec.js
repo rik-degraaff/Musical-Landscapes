@@ -193,3 +193,36 @@ test('failed learning reads preserve sibling progress until retry and save failu
   await expect(page.locator('.save-status')).toHaveCount(0);
   const saved=await state(page);expect(saved.guides).toMatchObject({instruments:guideVersions.instruments,landscape:1});
 });
+
+test('returning caregivers get a quiet note about the object explanations until they read it',async({page})=>{
+  await seed(page,{guides:{landscape:guideVersions.landscape-1}});await visit(page);
+  const note=page.getByRole('button',{name:'New for caregivers: talk about what you see'});
+  await note.click();
+  const dialog=page.getByRole('dialog',{name:'New for caregivers'});
+  await dialog.getByRole('button',{name:'Later',exact:true}).click();
+  await expect(note).toHaveCount(0);
+  await page.reload();await note.click();
+  await dialog.getByRole('button',{name:'Got it',exact:true}).click();
+  await expect(note).toHaveCount(0);
+  await expect.poll(async()=>(await state(page)).news).toBe(1);
+  expect((await state(page)).guides.landscape).toBe(guideVersions.landscape-1);
+  await page.reload();await expect(page.getByRole('button',{name:'Tap to play',exact:true})).toBeEnabled();
+  await expect(note).toHaveCount(0);
+});
+
+test('help in play explains exactly the objects in the current scene',async({page})=>{
+  await seed(page);await visit(page);await play(page);
+  for(let scene=0;scene<2;scene++){
+    const shown=await page.locator('.interactive-object,.event-object').evaluateAll(nodes=>nodes.map(node=>node.dataset.sound==='bikeBell'?'Bicycle':node.getAttribute('aria-label')));
+    expect(shown.length).toBeGreaterThanOrEqual(2);
+    await page.getByRole('button',{name:'Open caregiver help',exact:true}).click();
+    const objects=page.getByRole('region',{name:'In the landscape now'});
+    await expect(objects.locator('li strong')).toHaveText(shown);
+    for(const about of await objects.locator('li > span:last-child > span').allTextContents())expect(about.length).toBeGreaterThan(40);
+    await page.getByRole('button',{name:'Close caregiver dialog',exact:true}).click();
+    if(!scene){
+      const root=page.locator('.scene');await page.getByRole('button',{name:'Change landscape',exact:true}).click();
+      await expect(root).not.toHaveClass(/scene-farm/);
+    }
+  }
+});

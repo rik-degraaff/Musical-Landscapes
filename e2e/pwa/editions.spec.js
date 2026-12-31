@@ -88,7 +88,7 @@ test('trial guides and parent entry explain the unlock without exposing purchase
   await expect(page.getByRole('button',{name:/manage child profiles/i})).toHaveCount(0);
   await page.getByRole('button',{name:'Read explore the landscape'}).click();
   await expect(page.getByRole('heading',{name:'Explore morning and night'})).toBeVisible();
-  await expect(page.getByRole('combobox',{name:'Choose a guide page'}).locator('option')).toHaveCount(2);
+  await expect(page.getByRole('combobox',{name:'Choose a guide page'}).locator('option')).toHaveCount(3);
 });
 
 test('an invitation uses parent sign-in and grants full access only after redemption',async({page,context})=>{
@@ -159,4 +159,23 @@ test('checkout return waits for the server grant and keeps existing child profil
   await map.getByRole('button',{name:'Arctic',exact:true}).press('Enter');
   await expect(page.locator('.scene-arctic-morning')).toBeVisible();
   await expect(map).toHaveCount(0);
+});
+
+test('a new trial family sees no news; a returning one can read it and find both explanations in help',async({page})=>{
+  const note=page.getByRole('button',{name:'New for caregivers: talk about what you see'});
+  await page.goto('/');
+  await page.getByRole('combobox',{name:'Child age range'}).selectOption('3to4');
+  await expect(note).toHaveCount(0);
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('farmjam-trial-guides-v1'))?.news)).toBe(1);
+  await page.reload();await expect(page.getByRole('button',{name:'Tap to play'})).toBeEnabled();
+  await expect(note).toHaveCount(0);
+  await page.evaluate(()=>localStorage.setItem('farmjam-trial-guides-v1',JSON.stringify({guides:{landscape:5},children:{}})));
+  await page.reload();await expect(note).toBeVisible();
+  await page.screenshot({path:'test-results/pwa/returning-trial.png'});
+  await note.click();await page.getByRole('button',{name:'Got it',exact:true}).click();
+  await expect(note).toHaveCount(0);
+  await page.getByRole('button',{name:'Tap to play'}).click();
+  await expect(page.locator('.start-overlay')).toHaveCount(0,{timeout:30000});
+  await page.getByRole('button',{name:'Open caregiver help',exact:true}).click();
+  await expect(page.getByRole('region',{name:'In the landscape now'}).getByRole('listitem')).not.toHaveCount(0);
 });

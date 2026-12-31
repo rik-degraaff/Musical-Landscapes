@@ -10,6 +10,7 @@ import {PlayActions} from './LearningHint';
 import {useEdition} from './EditionContext';
 import {TrialInformation} from './TrialInformation';
 import {TRIAL_PHRASES} from '../utils/editions';
+import {SceneryGuide} from './SceneryGuide';
 import './guides.css';
 
 export function HelpButton({onOpen,className=''}) {
@@ -25,7 +26,7 @@ export function GuideTopic({topic,familiarity,heading=true,child,instrument,prac
   </section>;
 }
 
-export function CaregiverHelp({topic,familiarity,instrument,child,practiceStage,onClose,onGuides,instruments,onEquip,onPractice,onPracticeIntro}) {
+export function CaregiverHelp({topic,familiarity,instrument,child,practiceStage,onClose,onGuides,instruments,onEquip,onPractice,onPracticeIntro,scenery}) {
   const {trial}=useEdition();
   const playing=topic==='instruments'?instrumentHelp(instrument,familiarity):null;
   const content=contextualHelp(topic,familiarity,practiceStage,trial);
@@ -36,6 +37,7 @@ export function CaregiverHelp({topic,familiarity,instrument,child,practiceStage,
       <div className="guide-task-copy"><h3>Play the {INSTRUMENTS[instrument].label.toLowerCase()}</h3><p>{playing.action}</p><p>{playing.note}</p></div>
       <GestureDemo instrument={instrument} child={child} gesture={['guitar','ukulele','panflute'].includes(instrument)?'swipe':['flute','melody'].includes(instrument)?'hold':'tap'}/>
     </section>:<GuideTopic topic={topic} familiarity={familiarity} child={child} instrument={instrument} practiceStage={practiceStage} illustrate/>}
+    {scenery?.objects.length>0&&<SceneryGuide {...scenery}/>}
     {trial&&topic==='menu'&&<TrialInformation/>}
     {trial&&topic==='practice'&&<p>Phrase practice includes {TRIAL_PHRASES} phrases per instrument, with unlimited replays.</p>}
     {['instruments','landscape'].includes(topic)&&instruments?.length>0&&onEquip&&<PlayActions instruments={instruments} onEquip={onEquip} onPractice={onPractice}/>}

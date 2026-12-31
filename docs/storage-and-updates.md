@@ -11,7 +11,7 @@ Environment, scene and weather belong to the current play session. Starting play
 - `farmjam-children-v1` stores the family record, selected child, child profile fields, and each child's instrument/display settings.
 - `farmjam-settings-v1` is the legacy settings mirror used for compatibility with older installs. It is not the owner of independent child settings.
 - `farmjam-caregiver-settings-v1` stores caregiver familiarity shared across profiles. Existing installs can seed it from the selected child's legacy answer once.
-- `farmjam-learning-v1` stores guide read revisions and per-child hint preferences/progress, including accumulated active-play time and suggested/seen/completed/dismissed state. It also stores an the per-child practice switch, visit state, and acknowledged practice-guide revision.
+- `farmjam-learning-v1` stores guide read revisions and per-child hint preferences/progress, including accumulated active-play time and suggested/seen/completed/dismissed state. It also stores an the per-child practice switch, visit state, and acknowledged practice-guide revision. An optional `news` number records the latest start-screen addition the caregiver has acknowledged. The note is offered only to a family (or trial age) already saved at launch; a new setup records it as read. A failed read shows no note and records nothing.
 
 The normalization functions and storage adapters in `src/utils/` remain the schema boundary. Preserve existing keys and readable formats when changing fields. New records should be versioned and tolerate missing or unknown fields where feasible.
 

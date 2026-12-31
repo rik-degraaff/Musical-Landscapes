@@ -266,3 +266,29 @@ test('double-tapping the held instrument enters practice and preserves its pre-t
   await page.getByRole('button',{name:'Leave practice through the open door'}).click();
   await expect(instrument).toHaveAttribute('aria-pressed','true');expect(errors).toEqual([]);
 });
+
+test('full practice scrolls with one finger on a small screen while its keys still play',async({page},testInfo)=>{
+  test.skip(testInfo.project.name!=='phone-landscape','Needs a small touch screen');
+  await page.goto('/');
+  await page.getByRole('button',{name:'Tap to play'}).click();
+  await expect(page.locator('.start-overlay')).toHaveCount(0,{timeout:30000});
+  await page.locator('#young-musician').focus();await page.keyboard.press('Enter');
+  await openFullPractice(page);
+  const main=page.locator('.practice-main');
+  await expect.poll(()=>main.evaluate(node=>node.scrollHeight-node.clientHeight)).toBeGreaterThan(30);
+  const touch=await page.context().newCDPSession(page);
+  const drag=async selector=>{
+    await main.evaluate(node=>{node.scrollTop=0;});
+    const box=await page.locator(selector).first().boundingBox(),x=box.x+box.width/2,y=box.y+Math.min(20,box.height/2);
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+    for(let step=1;step<=8;step++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-step*10}]});
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  };
+  await drag('.practice-phrase-track');
+  await expect.poll(()=>main.evaluate(node=>node.scrollTop)).toBeGreaterThan(20);
+  // Let the first drag's momentum run out, so it can't be mistaken for a second scroll.
+  await page.waitForTimeout(1000);
+  await drag('.practice-main .note-key');
+  await page.waitForTimeout(200);
+  expect(await main.evaluate(node=>node.scrollTop)).toBe(0);
+});

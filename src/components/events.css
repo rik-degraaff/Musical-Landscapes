@@ -9,20 +9,16 @@
 @media(max-width:700px){.event-notice{justify-content:center;width:44px;padding:0}.event-notice span{display:none}}
 @media(max-height:550px) and (orientation:landscape){.event-notice{top:max(6px,var(--safe-top,0px));right:max(6px,var(--safe-right,0px))}}
 
-.event-guide{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:none;border-radius:16px;background:#fffdf3;color:#25354a;text-align:left;font-size:15px;line-height:1.45;overflow:hidden}
-.event-guide[open]{display:flex}
-.event-guide::backdrop{background:#142d2c99}
-.event-guide-body{flex:1;min-height:0;max-height:calc(100dvh - 24px);padding:0 20px 18px;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
-.event-guide form{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;margin:0 -20px;padding:8px 10px 8px 20px;background:#fffdf3;border-bottom:1px solid #d9e2d2}
-.event-guide form button{display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
-.event-guide form button:focus-visible{outline:3px solid #a44132}
-.event-guide h2{margin:14px 0 0;font-size:21px}
+.event-guide{color:#25354a;font-size:15px;line-height:1.45}
+.event-guide h3{margin:0;font-size:21px}
+.parent-guide-content .scenery-guide{max-width:none;margin:22px 0 0}
+.event-guide section+section{margin-top:22px}
 .event-guide p{margin:6px 0;color:inherit;font-size:inherit;font-weight:400}
 .event-guide .event-dates{color:#526a62;font-size:13px}
-.event-guide ul{display:grid;gap:8px;margin:10px 0 16px;padding:0;list-style:none}
-.event-guide li{display:flex;align-items:center;gap:14px}
-.event-guide li>span:last-child{display:grid}
-.event-guide small{color:#526a62;font-size:13px}
+:is(.event-guide,.scenery-guide) ul{display:grid;gap:8px;margin:10px 0 16px;padding:0;list-style:none}
+:is(.event-guide,.scenery-guide) li{display:flex;align-items:center;gap:14px}
+:is(.event-guide,.scenery-guide) li>span:last-child{display:grid}
+:is(.event-guide,.scenery-guide) small{color:#526a62;font-size:13px}
 .event-thumb{flex:none;width:80px;height:70px;padding:5px;border-radius:12px;background:#d5e6da}
 
 .scene .event-object{position:absolute;padding:0;border:0;background:none;z-index:44;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}

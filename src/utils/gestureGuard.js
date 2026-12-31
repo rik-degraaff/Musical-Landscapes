@@ -17,8 +17,19 @@ function caregiverZoom(event) {
     .some(surface => surface.getClientRects().length > 0 && getComputedStyle(surface).visibility !== 'hidden');
 }
 
+// Any panel that scrolls takes one finger, without having to be listed here.
+// Playing surfaces opt out with touch-action:none, even inside a scrolling panel.
 function inScrollableArea(event) {
-  return Boolean(elementTarget(event)?.closest('.mixer,.parent-guide-content,.child-menu,.event-guide'));
+  const target = elementTarget(event);
+  if (target?.closest('.mixer,.parent-guide-content,.child-menu')) return true;
+  // A finger sliding over an instrument is playing it.
+  if (target?.closest('.performance-surface')) return false;
+  for (let element = target; element && element !== element.ownerDocument.body; element = element.parentElement) {
+    const {touchAction, overflowY} = getComputedStyle(element);
+    if (touchAction === 'none' && event.type === 'touchmove') return false;
+    if (['auto', 'scroll'].includes(overflowY) && element.scrollHeight > element.clientHeight) return true;
+  }
+  return false;
 }
 
 function block(event) {

@@ -36,6 +36,7 @@
   inset-inline:max(102px,calc(var(--safe-left,0px) + 96px)) max(8px,var(--safe-right,0px));
   display:flex;
   justify-content:center;
+  gap:8px;
 }
 .app-shell .start-overlay.has-practice-reminder { justify-content:safe center; padding-block-start:calc(max(8px,var(--safe-top,0px)) + 58px); }
 .practice-visit-trigger {

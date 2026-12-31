@@ -1,5 +1,7 @@
 import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
-import {PartyPopper,X} from 'lucide-react';
+import {createPortal} from 'react-dom';
+import {PartyPopper} from 'lucide-react';
+import {CaregiverDialog} from './CaregiverDialog';
 import {TRIAL_SCENES} from '../utils/editions';
 import {activeEvents,EVENT_TOYS} from '../data/events';
 import {ENVIRONMENTS,sceneEnvironment} from '../data/environments';
@@ -32,18 +34,18 @@ function useEvents(){
 const dateLabel=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',timeZone:'UTC'});
 export function EventNotice({trial}){
   const events=useEvents();
-  const guide=useRef(null);
+  const [open,setOpen]=useState(false);
   if(!events.length)return null;
   const names=events.map(event=>event.name).join(' + ');
   return <>
-    <button type="button" className="event-notice" aria-haspopup="dialog" aria-label={`Celebration guide: ${names}`} title={names} onClick={()=>guide.current.showModal()}>
+    <button type="button" className="event-notice" aria-haspopup="dialog" aria-label={`Celebration guide: ${names}`} title={names} onClick={()=>setOpen(true)}>
       <PartyPopper size={18} aria-hidden="true"/><span>{names}</span>
     </button>
-    <dialog className="event-guide" ref={guide} aria-label="Current celebrations" onClick={event=>{if(event.target===event.currentTarget)event.currentTarget.close();}}>
-      <div className="event-guide-body">
-        <form method="dialog"><strong>Celebrations</strong><button aria-label="Close"><X size={20}/></button></form>
+    {/* Outside the start menu: a dialog nested in that scroller can lose one-finger scrolling. */}
+    {open&&createPortal(<CaregiverDialog title="Current celebrations" onClose={()=>setOpen(false)} footer={<button onClick={()=>setOpen(false)}>Back to main menu</button>}>
+      <div className="event-guide">
         {events.map(({id,name,about,start,end,objects})=><section key={id}>
-          <h2>{name}</h2>
+          <h3>{name}</h3>
           <p className="event-dates">In FarmJam {dateLabel.format(start)} – {dateLabel.format(end)}</p>
           <p>{about}</p>
           <p>Find these in the landscapes and tap them:</p>
@@ -55,7 +57,7 @@ export function EventNotice({trial}){
         {trial&&<p>The trial includes Sunny Farm and Sleepy Night.</p>}
         <p className="event-dates">Dates can vary by community.</p>
       </div>
-    </dialog>
+    </CaregiverDialog>,document.body)}
   </>;
 }
 

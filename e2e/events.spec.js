@@ -20,7 +20,7 @@ test('the celebration guide opens from a small corner button and scrolls',async(
   const guide=page.getByRole('dialog',{name:'Current celebrations'});
   await expect(guide).toContainText('Firework rockets');
   await expect(guide.locator('[data-event-art]')).toHaveCount(9);
-  const body=page.locator('.event-guide-body');
+  const body=guide.locator('.parent-guide-content');
   const area=await body.boundingBox(),x=area.x+area.width/2,y=area.y+area.height*.75;
   if(testInfo.project.use.hasTouch){
     const touch=await page.context().newCDPSession(page);
@@ -32,7 +32,7 @@ test('the celebration guide opens from a small corner button and scrolls',async(
     await page.mouse.wheel(0,120);
   }
   await expect.poll(()=>body.evaluate(node=>node.scrollTop)).toBeGreaterThan(40);
-  await guide.getByRole('button',{name:'Close',exact:true}).click();
+  await guide.getByRole('button',{name:'Close caregiver dialog',exact:true}).click();
   await expect(guide).toHaveCount(0);
 });
 
