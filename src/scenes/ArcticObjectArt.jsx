@@ -183,8 +183,8 @@ function Hoofed({moose=false}) {
         <path d="M40 82Q46 86 49 97Q54 107 66 108Q58 98 55 84Z" fill={ART.cream} stroke="none"/><path d="M60 56Q68 68 86 73M39 82Q46 88 49 98Q52 106 58 109"/>
       </>}
       {moose?
-        <path d="M37 36Q20 31 14 18L12 8L21 13L27 5L37 16L45 10L52 21L59 10L67 12L63 29L51 37L48 47L38 46Z" fill={ART.wood}/>:
-        <g stroke={ART.woodShade} strokeWidth="5"><path d="M39 46L29 24L27 7M29 24L15 15M29 18L40 7M50 45L59 25L58 7M59 25L73 16M59 17L69 5"/></g>}
+        [undefined,'translate(92 0) scale(-1 1)'].map(side=><path key={side??'far'} transform={side} d="M35 56L32 43Q13 41 4 27L0 11L9 19L12 5L20 16L27 3L31 18Q40 27 42 41L44 56Z" fill={ART.wood}/>):
+        [[ART.ink,8.5],[ART.woodShade,4.5]].map(([stroke,width])=><path key={width} stroke={stroke} strokeWidth={width} d="M42 57L29 24L27 7M29 24L15 15M29 18L40 7M49 57L59 25L58 7M59 25L73 16M59 17L69 5"/>)}
       <path data-part="ears" d="M43 43L24 38L22 50L39 61M53 43L70 38L71 49L57 58" fill={ear}/>
       <path d={moose?'M25 52Q47 42 64 57L60 85Q44 102 18 94Q7 83 12 66Z':'M25 52Q43 44 62 56L60 78Q50 92 20 87Q8 78 12 67Z'} fill={coat}/>
       <path d={moose?'M12 69Q36 64 40 86Q32 100 18 94Q8 88 12 69Z':'M12 69Q33 64 38 78Q32 90 20 87Q8 81 12 69Z'} fill={ART.cream} stroke="none"/>

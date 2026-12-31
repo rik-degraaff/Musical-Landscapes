@@ -80,7 +80,9 @@
 .is-on .ev-yolk { animation:evYolk 2.8s ease-in-out both; }
 .is-on .ev-part-l { animation:evPartL 2.8s ease-in-out; }
 .is-on .ev-part-r { animation:evPartR 2.8s ease-in-out; }
-.ev-pound { transform:rotate(-48deg); }
+.ev-arm { transform:rotate(-30deg); }
+.is-on .ev-arm { animation:evArm .56s .24s ease-in-out 3; }
+.ev-pound { transform:rotate(-24deg); }
 .is-on .ev-pound { animation:evPound .56s .24s ease-in-out 3; }
 .is-on .ev-dough { animation:evDough .56s .24s ease-in-out 3; }
 .is-on .ev-ripple { animation:evRipple 1.1s var(--d,0s) ease-in-out 2; }
@@ -194,9 +196,10 @@
 @keyframes evRoll { 0%,100% { transform:none; } 30% { transform:translateX(-24px); } 70% { transform:translateX(20px); } }
 @keyframes evWheelRoll { 0%,100% { transform:none; } 30% { transform:rotate(-125deg); } 70% { transform:rotate(104deg); } }
 @keyframes evYolk { 0%,12% { opacity:0; transform:scale(.6); } 26%,78% { opacity:1; transform:none; } 50% { opacity:1; transform:translateY(-5px) scale(1.06); } 90%,100% { opacity:0; transform:scale(.6); } }
-@keyframes evPartL { 0%,100% { transform:none; } 24%,80% { transform:translateX(-24px) rotate(-4deg); } }
-@keyframes evPartR { 0%,100% { transform:none; } 24%,80% { transform:translateX(24px) rotate(4deg); } }
-@keyframes evPound { 0%,100% { transform:rotate(-48deg); } 34% { transform:rotate(-62deg); animation-timing-function:cubic-bezier(.6,0,1,.7); } 62%,68% { transform:none; } }
+@keyframes evPartL { 0%,100% { transform:none; } 24%,80% { transform:translateX(-19px) rotate(-3deg); } }
+@keyframes evPartR { 0%,100% { transform:none; } 24%,80% { transform:translateX(19px) rotate(3deg); } }
+@keyframes evArm { 0%,100% { transform:rotate(-30deg); } 34% { transform:rotate(-44deg); animation-timing-function:cubic-bezier(.6,0,1,.7); } 62%,68% { transform:none; } }
+@keyframes evPound { 0%,100% { transform:rotate(-24deg); } 34% { transform:rotate(-34deg); animation-timing-function:cubic-bezier(.6,0,1,.7); } 62%,68% { transform:none; } }
 @keyframes evDough { 0%,50%,100% { transform:none; } 65% { transform:scale(1.18,.6); } }
 @keyframes evRipple { 0%,100% { transform:none; } 30% { transform:skewX(9deg) scaleY(.9); } 65% { transform:skewX(-8deg) scaleY(1.04); } }
 @keyframes evButterfly { 0%,100% { transform:none; } 30% { transform:translate(calc(var(--dir) * 16px),-26px) rotate(14deg); } 65% { transform:translate(calc(var(--dir) * -12px),-36px) rotate(-12deg); } }
@@ -235,7 +238,7 @@
 
 /* Reduced motion keeps the story: things appear and light up, but stay put. */
 @media (prefers-reduced-motion:reduce) {
-  .ev-flicker, .ev-hover, .is-on :is(.ev-stream,.ev-lid,.ev-flap,.ev-swing,.ev-jingle,.ev-shake,.ev-kick,.ev-bounce,.ev-pulse,.ev-whirl,.ev-swoop,.ev-boo,.ev-shadow-pulse,.ev-hathop,.ev-ears,.ev-bunnyhop,.ev-crack-top,.ev-crack-bottom,.ev-drumskin,.ev-stick-l,.ev-stick-r,.ev-turn,.ev-bloom,.ev-turnabout,.ev-squish,.ev-coinflip,.ev-top,.ev-plunge,.ev-roll,.ev-wheelroll,.ev-side,.ev-side-point,.ev-top-spin,.ev-top-rest,.ev-candle,.ev-liftoff,.ev-part-l,.ev-part-r,.ev-pound,.ev-dough,.ev-ripple,.ev-butterfly,.ev-flutter,.ev-balloon,.ev-blink,.ev-flicker-soft) { animation:none; }
+  .ev-flicker, .ev-hover, .is-on :is(.ev-stream,.ev-lid,.ev-flap,.ev-swing,.ev-jingle,.ev-shake,.ev-kick,.ev-bounce,.ev-pulse,.ev-whirl,.ev-swoop,.ev-boo,.ev-shadow-pulse,.ev-hathop,.ev-ears,.ev-bunnyhop,.ev-crack-top,.ev-crack-bottom,.ev-drumskin,.ev-stick-l,.ev-stick-r,.ev-turn,.ev-bloom,.ev-turnabout,.ev-squish,.ev-coinflip,.ev-top,.ev-plunge,.ev-roll,.ev-wheelroll,.ev-side,.ev-side-point,.ev-top-spin,.ev-top-rest,.ev-candle,.ev-liftoff,.ev-part-l,.ev-part-r,.ev-arm,.ev-pound,.ev-dough,.ev-ripple,.ev-butterfly,.ev-flutter,.ev-balloon,.ev-blink,.ev-flicker-soft) { animation:none; }
   .is-on :is(.ev-yolk,.ev-twinkle,.ev-rise,.ev-rise-stay,.ev-hatch,.ev-ring,.ev-snow,.ev-swirl,.ev-splat) { animation:evStill 2.4s ease-in-out both; }
   .is-on :is(.ev-draw,.ev-spray) { stroke-dashoffset:0; animation:evStill 2.4s ease-in-out both; }
   .is-on .ev-fly { transform:translate(calc(var(--x) * .8),var(--y)); animation:evStill 2.4s ease-in-out both; }
