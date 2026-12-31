@@ -4,7 +4,7 @@ test.beforeEach(async({page})=>{
   await page.addInitScript(()=>{
     const key='farmjam-settings-v1';
     const saved=JSON.parse(localStorage.getItem(key)??'{}');
-    localStorage.setItem(key,JSON.stringify({...saved,selected:['piano','drums','guitar','melody','marimba','flute']}));
+    localStorage.setItem(key,JSON.stringify({...saved,selected:['piano','drums','guitar','melody','marimba','panflute']}));
   });
 });
 
@@ -83,7 +83,7 @@ test('per-instrument Simple Standard and Advanced configuration stays independen
   await expect(page.getByRole('tab')).toHaveText(['Sound','Instruments','Caregiver',/Guides/]);
   await expect(page.getByRole('slider')).toHaveCount(0);
   const initial=await stored(page);
-  expect(initial.selected).toEqual(['piano','drums','guitar','melody','marimba','flute']);
+  expect(initial.selected).toEqual(['piano','drums','guitar','melody','marimba','panflute']);
   expect(Object.values(initial.instruments).every(value=>value.complexity===1.5)).toBe(true);
   expect(initial).not.toHaveProperty('preset');
   await configure(page,'piano');await page.getByRole('radio',{name:'Simple',exact:true}).check();
@@ -135,13 +135,13 @@ test('settings modal keeps sound controls, traps focus, and hides advanced infor
 test('legacy settings migrate to per-instrument radios and preserve six slots and display options',async({page})=>{
   await page.goto('/');
   await page.evaluate(()=>{
-    localStorage.setItem('farmjam-settings-v1',JSON.stringify({preset:'Custom',selected:['piano','drums','guitar','melody','marimba','flute'],instruments:{guitar:{complexity:.45,fingeringCharts:true},piano:{complexity:.8,noteLabels:true},flute:{complexity:1.25}}}));
+    localStorage.setItem('farmjam-settings-v1',JSON.stringify({preset:'Custom',selected:['piano','drums','guitar','melody','marimba','panflute'],instruments:{guitar:{complexity:.45,fingeringCharts:true},piano:{complexity:.8,noteLabels:true},panflute:{complexity:1.25}}}));
   });
   await start(page);await settings(page,'Instruments');
   const migrated=await stored(page);
-  expect(migrated.selected).toEqual(['piano','drums','guitar','melody','marimba','flute']);
+  expect(migrated.selected).toEqual(['piano','drums','guitar','melody','marimba','panflute']);
   expect(migrated).not.toHaveProperty('preset');
-  for(const [name,label] of [['guitar','Simple'],['piano','Standard'],['flute','Advanced']]){
+  for(const [name,label] of [['guitar','Simple'],['piano','Standard'],['panflute','Advanced']]){
     await configure(page,name);await expect(page.getByRole('radio',{name:label,exact:true})).toBeChecked();
   }
   await configure(page,'guitar');await page.locator('.settings-display-details summary').click();

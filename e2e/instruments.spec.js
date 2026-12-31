@@ -1,12 +1,13 @@
 import { test, expect, waitForInstrumentSettling } from './fixtures.js';
 
-test.beforeEach(async({page})=>{
-  await page.addInitScript(()=>{
+async function selectSlots(page,sixth) {
+  await page.addInitScript(sixth=>{
     const key='farmjam-settings-v1';
     const saved=JSON.parse(localStorage.getItem(key)??'{}');
-    localStorage.setItem(key,JSON.stringify({...saved,selected:['piano','drums','guitar','melody','marimba','flute']}));
-  });
-});
+    localStorage.setItem(key,JSON.stringify({...saved,selected:['piano','drums','guitar','melody','marimba',sixth]}));
+  },sixth);
+}
+test.beforeEach(async({page})=>selectSlots(page,'panflute'));
 
 async function start(page) {
   const viewport=page.viewportSize();
@@ -56,7 +57,7 @@ async function equipByKey(page,name) {
 test('manual bar buffers the bottom edge and keyboards use longer playable surfaces',async({page},testInfo)=>{
   await start(page);
   const lengths={};
-  for(const name of ['piano','marimba','guitar','flute','melody','drums']) {
+  for(const name of ['piano','marimba','guitar','panflute','melody','drums']) {
     await equipByKey(page,name);
     const panel=await page.locator('.performance-panel').boundingBox();
     const bar=await page.locator('.performance-panel header').boundingBox();
@@ -83,35 +84,6 @@ test('manual bar buffers the bottom edge and keyboards use longer playable surfa
     await page.getByRole('button',{name:'Put instrument down'}).click();
   }
   expect(lengths.marimba).toBeGreaterThanOrEqual(lengths.piano);
-});
-
-test('physical flute keys sound standard G4 and middle D5 without a breath control',async({page},testInfo)=>{
-  await start(page);await equipByKey(page,'flute');
-  expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBe(0);
-  const session=await page.context().newCDPSession(page);
-  const touches=async labels=>Promise.all(labels.map(async(label,index)=>{
-    const bounds=await page.getByRole('button',{name:`Flute key ${label}`,exact:true}).boundingBox();
-    return {id:index+1,x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2};
-  }));
-  const g4=await touches(['B thumb','Left index','Left middle','Left ring','D-sharp pinky']);
-  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:g4});
-  expect(await page.evaluate(()=>({size:window.audioEngine.manualVoices.size,note:window.audioEngine.manualVoices.get('flute-keys')?.note}))).toEqual({size:1,note:'G4'});
-  await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(5);
-  await expect(page.getByLabel('Flute pitch',{exact:true})).toHaveText('G4');
-  await page.screenshot({path:`test-results/${testInfo.project.name}-physical-flute.png`});
-  const headjoint=await page.getByRole('slider',{name:'Flute pitch register'}).boundingBox();
-  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[...g4,{id:10,x:headjoint.x+headjoint.width/2,y:headjoint.y+headjoint.height/2}]});
-  expect(await page.evaluate(()=>window.audioEngine.manualVoices.get('flute-keys')?.note)).toBe('G5');
-  await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBe(0);
-  await expect(page.getByRole('slider',{name:'Flute pitch register'})).toHaveAttribute('aria-valuetext','Middle');
-  const d5=await touches(['B thumb','Left middle','Left ring','Right index','Right middle','Right ring']);
-  await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:d5});
-  expect(await page.evaluate(()=>({size:window.audioEngine.manualVoices.size,note:window.audioEngine.manualVoices.get('flute-keys')?.note}))).toEqual({size:1,note:'D5'});
-  await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(6);
-  await session.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
-  expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBe(0);
-  await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(0);
 });
 
 test('trumpet lip slurs G4 to C5 on one held pointer and valves retune before cancel',async({page},testInfo)=>{
@@ -266,7 +238,7 @@ test('guitar fretboard diagrams, full neck and chord and autoplay dots fit compa
 
 test('all phrase notes are visible before activation and ranges do not resize with playback',async({page})=>{
   await start(page);
-  for(const [name,count,label] of [['piano',19,'Piano key'],['marimba',22,'Marimba bar'],['flute',17,'Flute key']]){
+  for(const [name,count,label] of [['piano',19,'Piano key'],['marimba',22,'Marimba bar'],['panflute',22,'Pan flute pipe']]){
     await equipByKey(page,name);
     await expect(page.getByRole('button',{name:new RegExp(`^${label} `)})).toHaveCount(count);
     await page.locator(`#instrument-${name}`).click();
@@ -307,9 +279,11 @@ test('wind autoplay depresses physical keys and shows a vibrating lip-position i
   await start(page);await equipByKey(page,'melody');
   await page.evaluate(()=>window.audioEngine.onManualAutoplayEvent({note:'A#4',duration:2}));
   const valve=page.getByRole('button',{name:'Trumpet valve 1',exact:true});
-  await expect(valve).toHaveAttribute('aria-pressed','true');
+  // A demonstration looks pressed, but aria-pressed only reports the player's own touch.
   await expect(valve).toHaveClass(/pressed/);
-  await expect(page.getByRole('button',{name:'Trumpet valve 2',exact:true})).toHaveAttribute('aria-pressed','false');
+  await expect(valve).toHaveAttribute('data-practice-cue','true');
+  await expect(valve).toHaveAttribute('aria-pressed','false');
+  await expect(page.getByRole('button',{name:'Trumpet valve 2',exact:true})).not.toHaveClass(/pressed/);
   const marker=page.locator('.lip-indicator.is-demo');
   await expect(marker).toBeVisible();
   await expect(marker).toHaveCSS('animation-name','lipQuiver');
@@ -318,19 +292,57 @@ test('wind autoplay depresses physical keys and shows a vibrating lip-position i
   expect(await marker.evaluate(element=>parseFloat(element.style.left))).toBeCloseTo(2.5/6*100);
   await page.screenshot({path:`test-results/${testInfo.project.name}-autoplay-lips.png`});
   await page.evaluate(()=>window.audioEngine.onManualAutoplayEvent(null));
-  await expect(marker).toHaveCount(0);await expect(valve).toHaveAttribute('aria-pressed','false');
-  await page.getByRole('button',{name:'Put instrument down'}).click();await equipByKey(page,'flute');
-  await page.evaluate(()=>window.audioEngine.onManualAutoplayEvent({note:'G4',duration:2}));
-  await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(5);
-  for(const label of ['B thumb','Left index','Left middle','Left ring','D-sharp pinky'])await expect(page.getByRole('button',{name:`Flute key ${label}`,exact:true})).toHaveAttribute('aria-pressed','true');
-  await expect(page.getByRole('button',{name:'Blow flute'})).toHaveCount(0);
-  await expect(page.getByRole('slider',{name:'Flute breath strength'})).toHaveCount(0);
-  await page.screenshot({path:`test-results/${testInfo.project.name}-autoplay-flute-keys.png`});
-  await page.evaluate(()=>window.audioEngine.onManualAutoplayEvent({note:'D5',duration:.1}));
-  await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(6);
-  await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(0);
+  await expect(marker).toHaveCount(0);await expect(valve).not.toHaveClass(/pressed/);
   await page.getByRole('button',{name:'Put instrument down'}).click();await equipByKey(page,'melody');
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.evaluate(()=>window.audioEngine.onManualAutoplayEvent({note:'G4',duration:1}));
   await expect(page.locator('.lip-indicator.is-demo')).toHaveCSS('animation-name','none');
+});
+
+test.describe('with the retained flute enabled',()=>{
+  test.use({fluteEnabled:true});
+  test.beforeEach(async({page})=>selectSlots(page,'flute'));
+
+  test('physical flute keys sound standard G4 and middle D5 without a breath control',async({page},testInfo)=>{
+    await start(page);await equipByKey(page,'flute');
+    expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBe(0);
+    const session=await page.context().newCDPSession(page);
+    const touches=async labels=>Promise.all(labels.map(async(label,index)=>{
+      const bounds=await page.getByRole('button',{name:`Flute key ${label}`,exact:true}).boundingBox();
+      return {id:index+1,x:bounds.x+bounds.width/2,y:bounds.y+bounds.height/2};
+    }));
+    const g4=await touches(['B thumb','Left index','Left middle','Left ring','D-sharp pinky']);
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:g4});
+    expect(await page.evaluate(()=>({size:window.audioEngine.manualVoices.size,note:window.audioEngine.manualVoices.get('flute-keys')?.note}))).toEqual({size:1,note:'G4'});
+    await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(5);
+    await expect(page.getByLabel('Flute pitch',{exact:true})).toHaveText('G4');
+    await page.screenshot({path:`test-results/${testInfo.project.name}-physical-flute.png`});
+    const headjoint=await page.getByRole('slider',{name:'Flute pitch register'}).boundingBox();
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[...g4,{id:10,x:headjoint.x+headjoint.width/2,y:headjoint.y+headjoint.height/2}]});
+    expect(await page.evaluate(()=>window.audioEngine.manualVoices.get('flute-keys')?.note)).toBe('G5');
+    await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBe(0);
+    await expect(page.getByRole('slider',{name:'Flute pitch register'})).toHaveAttribute('aria-valuetext','Middle');
+    const d5=await touches(['B thumb','Left middle','Left ring','Right index','Right middle','Right ring']);
+    await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:d5});
+    expect(await page.evaluate(()=>({size:window.audioEngine.manualVoices.size,note:window.audioEngine.manualVoices.get('flute-keys')?.note}))).toEqual({size:1,note:'D5'});
+    await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(6);
+    await session.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});
+    expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBe(0);
+    await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(0);
+  });
+
+  test('flute autoplay shows the fingering of each note until its release',async({page},testInfo)=>{
+    await start(page);await equipByKey(page,'flute');
+    await expect(page.getByRole('button',{name:/^Flute key /})).toHaveCount(17);
+    await page.evaluate(()=>window.audioEngine.onManualAutoplayEvent({note:'G4',duration:2}));
+    await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(5);
+    for(const label of ['B thumb','Left index','Left middle','Left ring','D-sharp pinky'])await expect(page.getByRole('button',{name:`Flute key ${label}`,exact:true})).toHaveClass(/pressed/);
+    await expect(page.getByRole('button',{name:'Blow flute'})).toHaveCount(0);
+    await expect(page.getByRole('slider',{name:'Flute breath strength'})).toHaveCount(0);
+    await page.screenshot({path:`test-results/${testInfo.project.name}-autoplay-flute-keys.png`});
+    await page.evaluate(()=>window.audioEngine.onManualAutoplayEvent({note:'D5',duration:.1}));
+    await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(6);
+    await expect(page.locator('.flute-physical-key.pressed')).toHaveCount(0);
+  });
 });

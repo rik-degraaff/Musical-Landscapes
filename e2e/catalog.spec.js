@@ -31,13 +31,13 @@ test('defaults include ukulele and pan flute and six selectable slots persist wi
   expect(await page.evaluate(()=>window.audioEngine.active.ukulele)).toBe(true);
   await slots(page);await page.getByRole('combobox',{name:'Instrument slot 3',exact:true}).selectOption('guitar');
   expect(await page.evaluate(()=>({active:window.audioEngine.active.ukulele,manual:window.audioEngine.manualInstrument}))).toEqual({active:false,manual:null});
-  await page.getByRole('combobox',{name:'Instrument slot 6',exact:true}).selectOption('flute');
+  await page.getByRole('combobox',{name:'Instrument slot 6',exact:true}).selectOption('accordion');
   await page.getByRole('combobox',{name:'Instrument slot 1',exact:true}).selectOption('drums');
   await expect(page.getByRole('combobox',{name:'Instrument slot 2',exact:true})).toHaveValue('piano');
   await page.screenshot({path:`test-results/${testInfo.project.name}-instrument-selection.png`});await page.keyboard.press('Escape');
-  await expect(page.locator('.instrument')).toHaveCount(6);await expect(page.locator('#instrument-guitar')).toBeVisible();await expect(page.locator('#instrument-flute')).toBeVisible();
+  await expect(page.locator('.instrument')).toHaveCount(6);await expect(page.locator('#instrument-guitar')).toBeVisible();await expect(page.locator('#instrument-accordion')).toBeVisible();
   await page.reload();await page.getByRole('button',{name:'Tap to play'}).click();await expect(page.locator('.start-overlay')).toHaveCount(0,{timeout:30000});
-  await expect(page.locator('#instrument-guitar')).toBeVisible();await expect(page.locator('#instrument-flute')).toBeVisible();await expect(page.locator('.instrument')).toHaveCount(6);expect(errors).toEqual([]);
+  await expect(page.locator('#instrument-guitar')).toBeVisible();await expect(page.locator('#instrument-accordion')).toBeVisible();await expect(page.locator('.instrument')).toHaveCount(6);expect(errors).toEqual([]);
 });
 
 test('ukulele plays every string of every chord with visible orange fret positions',async({page},testInfo)=>{

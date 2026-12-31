@@ -1,4 +1,7 @@
-import {test,expect} from '@playwright/test';
+import {test,expect} from './fixtures.js';
+
+// The gallery includes the retained flute, which the shipped game hides.
+test.use({fluteEnabled:true});
 
 test('gesture family shares artwork and maintains contact throughout dragging',async({page},testInfo)=>{
   await page.goto('/');

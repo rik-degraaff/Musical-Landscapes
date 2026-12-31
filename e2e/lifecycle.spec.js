@@ -142,7 +142,8 @@ test('sound help stays available with running audio and retries blocked audio th
   await page.evaluate(()=>{
     const context=window.testTone.getContext().rawContext;
     context.resume=window.nativeResume;
-    const analyser=context.createAnalyser();analyser.fftSize=1024;
+    // The test note lasts about 50 ms; a long window keeps slow frames from missing it.
+    const analyser=context.createAnalyser();analyser.fftSize=16384;
     window.audioEngine.limiter.connect(analyser);
     const samples=new Float32Array(analyser.fftSize);window.testNotePeak=0;
     window.observeTestNote=new Promise(resolve=>{

@@ -1,5 +1,8 @@
 import {test,expect} from './fixtures.js';
 
+// These layouts belong to the retained flute, which the shipped game hides.
+test.use({fluteEnabled:true});
+
 test.beforeEach(async({page})=>{
   await page.addInitScript(()=>{
     const key='farmjam-settings-v1';

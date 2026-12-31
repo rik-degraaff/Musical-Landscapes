@@ -83,7 +83,7 @@ test('harmony preferences default to subtle notes, persist per instrument, and g
 test('harmony marks actual available controls without pressing them across instrument surfaces',async({page},testInfo)=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await start(page);
-  const selected=['piano','guitar','ukulele','marimba','panflute','flute'];
+  const selected=['piano','guitar','ukulele','marimba','panflute','accordion'];
   await page.getByRole('button',{name:'Open settings',exact:true}).dblclick();
   await page.getByRole('tab',{name:'Instruments',exact:true}).click();
   for(const [index,name] of selected.entries())await page.getByRole('combobox',{name:`Instrument slot ${index+1}`,exact:true}).selectOption(name);

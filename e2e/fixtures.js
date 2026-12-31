@@ -2,6 +2,17 @@ import {test as base,expect} from '@playwright/test';
 
 export const test=base.extend({
   sceneVisitorRoll:[.9,{option:true}],
+  // The shipped game hides the flute. Its retained implementation is tested with the flag on.
+  fluteEnabled:[false,{option:true}],
+  featureFlags:[async({page,fluteEnabled},use)=>{
+    if(fluteEnabled)await page.route('**/src/utils/featureFlags.js*',async route=>{
+      const response=await route.fetch();const source=await response.text();
+      const body=source.replace(/flute:\s*false/,'flute: true');
+      if(body===source)throw new Error('Flute feature flag mock did not match');
+      await route.fulfill({response,body});
+    });
+    await use();
+  },{auto:true}],
   savedChild:[async({page,sceneVisitorRoll},use)=>{
     await page.addInitScript(roll=>{window.__testVisitorRoll=roll;},sceneVisitorRoll);
     await page.route('**/src/utils/sceneVisitors.js*',async route=>{

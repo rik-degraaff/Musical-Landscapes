@@ -1,4 +1,4 @@
-import {test,expect,doubleActivate} from './fixtures.js';
+import {test,expect,doubleActivate,openFullPractice} from './fixtures.js';
 
 test('disabled flute is absent from runtime, selectors, guides, practice and editor',async({page},testInfo)=>{
   const errors=[],recordings=[];
@@ -30,6 +30,7 @@ test('disabled flute is absent from runtime, selectors, guides, practice and edi
   await expect(page.locator('select option[value="flute"]')).toHaveCount(0);
   await page.keyboard.press('Escape');await page.keyboard.press('Escape');
   await page.locator('#young-musician').focus();await page.keyboard.press('Enter');
+  await openFullPractice(page);
   await expect(page.getByRole('combobox',{name:'Practice instrument',exact:true})).toBeVisible();
   await expect(page.locator('select option[value="flute"]')).toHaveCount(0);
   await page.getByRole('combobox',{name:'Practice instrument',exact:true}).selectOption('panflute');

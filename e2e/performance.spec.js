@@ -5,7 +5,7 @@ test.beforeEach(async({page})=>{
   await page.addInitScript(()=>{
     const key='farmjam-settings-v1';
     const saved=JSON.parse(localStorage.getItem(key)??'{}');
-    localStorage.setItem(key,JSON.stringify({...saved,selected:['piano','drums','guitar','melody','marimba','flute']}));
+    localStorage.setItem(key,JSON.stringify({...saved,selected:['piano','drums','guitar','melody','marimba','panflute']}));
   });
 });
 
@@ -43,7 +43,7 @@ async function equip(page,name) {
 }
 test('dragging onto the child equips every play surface and dragging away ends it',async({page},testInfo)=>{
   const errors=await start(page);
-  for(const name of ['piano','melody','guitar','flute','drums','marimba']) {
+  for(const name of ['piano','melody','guitar','panflute','drums','marimba']) {
     await equip(page,name);
     expect(await page.evaluate(()=>window.audioEngine.manualInstrument)).toBe(name);
     const world=await page.locator('.landscape-world').boundingBox();
@@ -79,10 +79,10 @@ test('piano chords release and wind notes sustain while the world continues',asy
   await expect(page.locator('.scene-garden')).toHaveCount(1);
   await expect.poll(()=>page.evaluate(()=>window.audioEngine.playbackRoot)).toBe('E');
   await page.getByRole('button',{name:'Put instrument down'}).click();
-  await equip(page,'flute');
-  const note=page.getByRole('button',{name:'Flute key D-sharp pinky',exact:true});
+  await equip(page,'melody');
+  const note=page.getByRole('slider',{name:'Trumpet embouchure',exact:true});
   await note.focus();await page.keyboard.down('Space');await page.waitForTimeout(3400);
-  expect(await page.evaluate(()=>({note:window.audioEngine.manualVoices.get('flute-keys')?.note,loop:window.audioEngine.manualVoices.get('flute-keys')?.source.loop}))).toEqual({note:'C#5',loop:true});
+  expect(await page.evaluate(()=>window.audioEngine.manualVoices.get('trumpet-lips')?.source.loop)).toBe(true);
   await page.keyboard.up('Space');
   expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBe(0);
   expect(errors).toEqual([]);
@@ -158,7 +158,7 @@ test('recorded wind loops have continuous seams and piano note-off retains a sof
   const errors=await start(page);
   const loops=await page.evaluate(async()=>{
     const results=[];
-    for(const name of ['flute','melody']){
+    for(const name of ['panflute','melody']){
       for(const [note,loop] of Object.entries(window.audioEngine.nodes[name].sustainLoops)){
         const context=new OfflineAudioContext(1,48000*5,48000);
         const source=context.createBufferSource();source.buffer=loop.buffer;source.loop=true;source.loopStart=loop.loopStart;source.loopEnd=loop.loopEnd;source.connect(context.destination);source.start();
@@ -403,7 +403,8 @@ test('sun travels along the arc before settling at midday and supports rapid sce
   await page.waitForTimeout(1100);
   const settled = await control.boundingBox();
   expect(settled.x+settled.width/2).toBeCloseTo(page.viewportSize().width/2,0);
-  for(let index=0;index<6;index++) await tapCelestial();
+  // The sun keeps moving between these taps, so a measured position can already be out of date.
+  for(let index=0;index<6;index++) await control.evaluate(element=>element.click());
   await expect(page.locator('.scene-farm')).toBeVisible();
   await page.waitForTimeout(1100);
   await expect(control).toHaveClass(/is-sun/);
@@ -662,7 +663,7 @@ function expectAutoplay(records) {
 test('equipped autoplay uses compatible selected phrases and manual input takes over for every instrument', async ({page},testInfo) => {
   const errors=await start(page);
   await recordAutoplay(page,'autoEvents');
-  const targets={piano:'Piano key C4',flute:'Flute key D-sharp pinky',marimba:'Marimba bar C5',melody:'Trumpet embouchure',guitar:null,drums:'Snare'};
+  const targets={piano:'Piano key C4',panflute:'Pan flute pipe C5',marimba:'Marimba bar C5',melody:'Trumpet embouchure',guitar:null,drums:'Snare'};
   for(const name of Object.keys(targets)){
     await equip(page,name);
     await page.evaluate(()=>window.autoEvents=[]);
@@ -686,19 +687,11 @@ test('equipped autoplay uses compatible selected phrases and manual input takes 
       expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBe(0);
     }
     await page.screenshot({path:`test-results/${testInfo.project.name}-autoplay-${name}.png`});
-    if(name==='flute'){
-      // Autoplay follows the demonstrated register. A lone D-sharp pinky is
-      // playable in the low register, but has no fingering in the high one.
-      const register=page.getByRole('slider',{name:'Flute pitch register',exact:true});
-      await register.focus();await page.keyboard.press('Home');
-      await expect(register).toHaveAttribute('aria-valuenow','0');
-      await expect(toggle).toHaveAttribute('aria-pressed','false');
-    }
     const target=name==='guitar'?page.locator('.playable-string').first():page.getByRole(name==='melody'?'slider':'button',{name:targets[name],exact:true});
     await target.focus();await page.keyboard.down('Space');
     await expect(toggle).toHaveAttribute('aria-pressed','false');
     expect(await page.evaluate(()=>window.audioEngine.manualAutoplay)).toBe(false);
-    if(['piano','flute','melody'].includes(name))expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBeGreaterThan(0);
+    if(['piano','panflute','melody'].includes(name))expect(await page.evaluate(()=>window.audioEngine.manualVoices.size)).toBeGreaterThan(0);
     if(name==='melody')await expect(page.locator('.lip-indicator.is-demo')).toHaveCount(0);
     await page.keyboard.up('Space');
     await page.waitForTimeout(500);

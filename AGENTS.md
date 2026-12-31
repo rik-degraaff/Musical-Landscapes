@@ -6,6 +6,7 @@ Start with [README.md](README.md) for setup and [docs/architecture.md](docs/arch
 - Persistence, schemas, offline behavior, or app updates: [docs/storage-and-updates.md](docs/storage-and-updates.md).
 - Musical patterns, instruments, or audio behavior: [docs/musical-reference.md](docs/musical-reference.md).
 - Artwork/layout: [docs/visual-standards.md](docs/visual-standards.md) and [docs/visual-editor.md](docs/visual-editor.md).
+- Any text a user can see or hear, in any subsystem: the translation check below.
 - Test selection and contribution invariants: [docs/contributing.md](docs/contributing.md).
 - Release evidence: [docs/release-validation.md](docs/release-validation.md).
 
@@ -19,6 +20,14 @@ Start with [README.md](README.md) for setup and [docs/architecture.md](docs/arch
 - Keep genre tone and articulation in composition style data and movement plans. Bound within-genre colour below genre differences, blend at existing transitions, and route manual and sampled voices through the same owned tone path. Keep accents gentle for young children; do not add distortion or unbounded gain.
 - Pass every visible or spoken text through `src/i18n` and keep all dictionaries complete. Keep the Language setting itself in English and visible on every Settings tab.
 - Select the smallest relevant checks from `docs/contributing.md`. Do not report historical gate results as current verification.
+
+## Translation check
+
+The game ships in English and every language in `src/i18n/languages.js`. Before finishing any change that adds, edits or removes user-facing English text (labels, guides, instrument, scene and holiday names, facts, accessible names):
+
+1. Run `npm run i18n:missing`. It must report `0 missing, 0 unused` for every language; it exits with an error otherwise, and `npm test` fails too.
+2. Translate each missing message in every `src/i18n/locales/*.json` and delete the unused ones. Keep `{placeholders}` and `<b>` tags intact. Never fill a gap with the English text.
+3. The check only sees text that goes through `src/i18n`. Confirm that new text does, because a hardcoded string is not reported.
 
 ## Efficient validation
 

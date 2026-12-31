@@ -133,6 +133,8 @@ for(const [label,userAgent,title,expected] of [
   }
   const search=page.getByRole('link',{name:`Find instructions for ${title.toLowerCase()}`,exact:true});
   await expect(search).toHaveAttribute('href',/^https:\/\/www.google.com\/search\?q=/);
+  // Opening a page focuses its heading; wait so that this cannot take focus back from the link.
+  await expect(content.locator('h3').first()).toBeFocused();
   await search.focus();await expect(search).toBeFocused();await page.keyboard.press('Tab');
   await expect(page.getByRole('button',{name:'All guides',exact:true})).toBeFocused();
   await search.scrollIntoViewIfNeeded();
