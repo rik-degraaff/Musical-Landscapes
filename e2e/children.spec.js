@@ -1,4 +1,5 @@
 import {test,expect} from '@playwright/test';
+import {openFullPractice} from './fixtures.js';
 
 const CHILDREN_KEY='farmjam-children-v1';
 const SETTINGS_KEY='farmjam-settings-v1';
@@ -9,8 +10,8 @@ async function settings(page){return page.evaluate(key=>JSON.parse(localStorage.
 async function next(page){await page.getByRole('button',{name:'Next step',exact:true}).click();}
 async function openNameStep(page){await page.getByRole('button',{name:'Add child',exact:true}).click();if(await page.getByRole('heading',{name:'How familiar are you with music?',exact:true}).isVisible())await next(page);}
 async function avatarMarkup(svg){return svg.evaluate(element=>({viewBox:element.getAttribute('viewBox'),art:element.innerHTML}));}
-async function expectAvatar(svg,child,preview){
-  await expect(svg).toBeVisible();await expect(svg).toHaveAttribute('data-age',child.age);
+async function expectAvatar(svg,child,preview,visible=true){
+  if(visible)await expect(svg).toBeVisible();await expect(svg).toHaveAttribute('data-age',child.age);
   for(const [field,value] of Object.entries(child.avatar)){
     const attribute=`data-avatar-${field.replace(/[A-Z]/g,letter=>`-${letter.toLowerCase()}`)}`;
     await expect(svg).toHaveAttribute(attribute,value);
@@ -39,7 +40,9 @@ async function expectMusician(page,child,preview){
   await expectAvatar(page.locator('#young-musician svg.child-avatar'),child,preview);
   await page.locator('#young-musician').focus();await page.keyboard.press('Enter');
   await expect(page.getByRole('dialog',{name:'Farm practice room'})).toBeVisible();
-  await expectAvatar(page.locator('.practice-musician svg.child-avatar'),child,preview);
+  await openFullPractice(page);
+  // Short landscape screens leave the avatar out of the header to make room for the controls.
+  await expectAvatar(page.locator('.practice-musician svg.child-avatar'),child,preview,page.viewportSize().height>420);
   await page.getByRole('button',{name:'Leave practice through the open door'}).click();
 }
 
@@ -76,8 +79,8 @@ test('cancelling another child preserves the selected saved child and all its se
   await start(page);
   const savedSettings=await page.evaluate(async()=>{
     const {defaultSettings}=await import('/src/utils/settings.js');const saved=defaultSettings();
-    saved.selected=['piano','drums','guitar','melody','marimba','flute'];
-    saved.instruments.piano.complexity=1;saved.instruments.guitar.fingeringCharts=true;saved.instruments.flute.noteLabels=true;
+    saved.selected=['piano','drums','guitar','melody','marimba','panflute'];
+    saved.instruments.piano.complexity=1;saved.instruments.guitar.fingeringCharts=true;saved.instruments.panflute.noteLabels=true;
     localStorage.setItem('farmjam-settings-v1',JSON.stringify(saved));
     localStorage.setItem('farmjam-children-v1',JSON.stringify({children:[{id:'player',name:'Player',age:'5to7',settings:saved}],selectedId:'player'}));
     return saved;
