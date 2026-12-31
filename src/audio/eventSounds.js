@@ -1,4 +1,4 @@
-import {call,rustle,splash,strike,renderFoley} from './jungleSounds.js';
+import {call,rustle,splash,strike,renderFoley} from './eventFoley.js';
 
 const glass=[[1,1,5],[2.01,.2,11],[3.02,.08,22]];
 const sleigh=[[1,1,13],[1.51,.5,17],[2.27,.3,25]];

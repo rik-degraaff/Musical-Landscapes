@@ -7,8 +7,9 @@ import { createHash } from 'node:crypto';
 import ffmpeg from 'ffmpeg-static';
 import { createSceneSample, SCENE_SOUNDS, FIELD_RECORDINGS, WATER_DROP_TIMES, WATER_DURATION } from '../src/audio/sceneSounds.js';
 import { VISITOR_RECORDINGS } from '../src/audio/visitorSounds.js';
+import { SCENERY_RECORDINGS } from '../scripts/scenery-recordings.mjs';
 
-const recordedSounds = ['rooster', 'water', ...Object.keys(FIELD_RECORDINGS)];
+const recordedSounds = ['rooster', 'water', ...Object.keys(FIELD_RECORDINGS), ...Object.keys(SCENERY_RECORDINGS)];
 
 test('field recording WAVs reproduce the CC0 excerpts, not synthetic replacements', () => {
   const rate = 48000;
@@ -41,20 +42,11 @@ test('field recording WAVs reproduce the CC0 excerpts, not synthetic replacement
   }
 });
 
-test('late night adds two distinct foley IDs at both supported sample rates', () => {
+test('scenery sound IDs are unique', () => {
   assert.equal(new Set(SCENE_SOUNDS).size, SCENE_SOUNDS.length);
-  for (const rate of [44100, 48000]) {
-    const bat = createSceneSample('bat', rate);
-    const hedgehog = createSceneSample('hedgehog', rate);
-    assert.equal(bat.length, Math.ceil(rate * 1.8));
-    assert.equal(hedgehog.length, rate * 2);
-    assert.deepEqual(bat, createSceneSample('bat', rate));
-    assert.deepEqual(hedgehog, createSceneSample('hedgehog', rate));
-    assert.notDeepEqual(bat.slice(500, 510), hedgehog.slice(500, 510));
-  }
 });
 
-test('each landscape object has a distinct, audible, bounded, click-free sample', () => {
+test('each synthesised landscape sound has a distinct, audible, bounded, click-free sample', () => {
   const signatures = new Set();
   for (const type of SCENE_SOUNDS) {
     if (recordedSounds.includes(type)) continue;
@@ -74,10 +66,10 @@ test('each landscape object has a distinct, audible, bounded, click-free sample'
 });
 
 test('samples are deterministic and work at the device sample rate', () => {
-  assert.deepEqual(createSceneSample('frog', 48000), createSceneSample('frog', 48000));
+  assert.deepEqual(createSceneSample('polarBear', 48000), createSceneSample('polarBear', 48000));
   assert.throws(() => createSceneSample('water'), /Unknown landscape sound/);
   assert.throws(() => createSceneSample('unknown'), /Unknown landscape sound/);
-  for (const type of Object.keys(FIELD_RECORDINGS)) assert.throws(() => createSceneSample(type), /Unknown landscape sound/);
+  for (const type of [...Object.keys(FIELD_RECORDINGS), ...Object.keys(SCENERY_RECORDINGS)]) assert.throws(() => createSceneSample(type), /Unknown landscape sound/);
 });
 
 test('faucet has three gentle impacts and silence between drops', () => {

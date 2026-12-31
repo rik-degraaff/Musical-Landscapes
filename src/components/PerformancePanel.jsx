@@ -14,7 +14,7 @@ import {useInputReset} from './useInputReset';
 import {equippedProfile} from '../utils/difficulty';
 import {HarmonyHints} from './HarmonyHints';
 
-export function PressControl({ label, className='', onPress, onRelease=()=>{}, onActivate, children, style, swipeNote, demoPressed=false }) {
+export function PressControl({ label, className='', onPress, onRelease=()=>{}, onActivate, children, style, swipeNote, demoPressed=false, held=false }) {
   const owners=useRef(new Set());
   const [pressed,setPressed]=useState(false);
   const buttonRef=useRef(null);
@@ -30,7 +30,7 @@ export function PressControl({ label, className='', onPress, onRelease=()=>{}, o
     return ()=>{window.clearTimeout(activationTimer.current);for(const token of [...owners.current])releaseRef.current(token);window.removeEventListener('pointerup',end,true);window.removeEventListener('pointercancel',end,true);window.removeEventListener('pointermove',lostMouse,true);};
   },[]);
   useInputReset(()=>{window.clearTimeout(activationTimer.current);const held=[...owners.current];owners.current.clear();setPressed(false);held.forEach(onRelease);});
-  return <button ref={buttonRef} type="button" aria-label={label} aria-pressed={pressed} data-practice-cue={demoPressed||undefined} data-swipe-note={swipeNote} className={`${className} ${pressed||demoPressed?'pressed':''}`} style={style}
+  return <button ref={buttonRef} type="button" aria-label={label} aria-pressed={pressed||held} data-practice-cue={demoPressed||undefined} data-swipe-note={swipeNote} className={`${className} ${pressed||demoPressed?'pressed':''}`} style={style}
     onClick={event=>{
       // Pointer/swipe and held-key paths already played. Accessibility activation
       // sends a click without either path, so give it one bounded owned pulse.

@@ -988,6 +988,9 @@ export class AudioEngine {
       }
     }
     if (player.state === 'started') player.stop(when);
+    // Chrome can lose a fade on a silent channel and keep the old level. The channel
+    // wakes with this sound, so state the level again.
+    if (when > (this.sceneFadeEnds ?? 0)) this.sceneGain.volume.setValueAtTime(this.sceneVolume, when);
     player.start(when);
     const context = Tone.getContext().rawContext;
     const timestamp = context.getOutputTimestamp?.();
@@ -999,7 +1002,10 @@ export class AudioEngine {
 
   setSceneVolume(value) {
     this.sceneVolume = Math.max(-60, Math.min(0, Number(value)));
-    this.sceneGain?.volume.rampTo(this.sceneVolume, FADE_SECONDS);
+    if (!this.sceneGain) return;
+    const { volume } = this.sceneGain;
+    volume.rampTo(this.sceneVolume, FADE_SECONDS);
+    this.sceneFadeEnds = volume.now() + FADE_SECONDS;
   }
 
   effectiveVolume(name) {

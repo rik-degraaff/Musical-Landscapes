@@ -6,6 +6,8 @@ import ffmpeg from 'ffmpeg-static';
 import { SAMPLE_LIBRARY, DRUM_SAMPLES, sampleUrls } from '../src/audio/sampleLibrary.js';
 import { EVENT_SOUNDS, createEventSample } from '../src/audio/eventSounds.js';
 import { SCENE_SOUNDS, FIELD_RECORDINGS, createSceneSample, WATER_DROP_TIMES, WATER_DURATION } from '../src/audio/sceneSounds.js';
+import { SCENERY_RECORDINGS } from './scenery-recordings.mjs';
+import { editRecording } from './edit-recording.mjs';
 
 const root = new URL('../', import.meta.url);
 const rate = 48000;
@@ -60,8 +62,9 @@ for (const [type, recording] of Object.entries(FIELD_RECORDINGS)) {
   });
   wav(samples, path(`public/audio/scenery/${type}.wav`));
 }
+for (const type of Object.keys(SCENERY_RECORDINGS)) if (shouldRender(type)) wav(editRecording(type, rate), path(`public/audio/scenery/${type}.wav`));
 for (const type of SCENE_SOUNDS) {
-  if (!shouldRender(type) || type === 'water' || type === 'rooster' || Object.hasOwn(FIELD_RECORDINGS, type)) continue;
+  if (!shouldRender(type) || Object.hasOwn(SCENERY_RECORDINGS, type) || type === 'water' || type === 'rooster' || Object.hasOwn(FIELD_RECORDINGS, type)) continue;
   wav(createSceneSample(type, rate), path(`public/audio/scenery/${type}.wav`));
 }
 

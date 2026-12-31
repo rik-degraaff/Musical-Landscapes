@@ -10,6 +10,8 @@ import { DuskScene } from './DuskScene';
 import { CelestialControl, useCelestialPhase } from './CelestialControl';
 import { LandscapeArt } from './LandscapeArt';
 import { ObjectArt } from './ObjectArt';
+import { ReactionEffects } from './ReactionEffects';
+import { REACTIONS, reactionCss } from './reactions';
 import './scene-art.css';
 import './object-placement.css';
 import { WATER_DROP_TIMES, WATER_DROP_FALL, WATER_DURATION } from '../audio/sceneSounds';
@@ -54,15 +56,15 @@ export function InteractiveObject({ sound, audio, label, className='', onActivat
     setPulse(true);
   };
   const delay = Math.max(-0.1, (startsAt - performance.now()) / 1000);
-  return <button ref={controlRef} type="button" aria-label={label} aria-haspopup={onActivate?'dialog':undefined} title={label} data-sound={sound} data-habitat={OBJECT_PLACEMENT[sound]?.habitat} style={size?sceneObjectStyle(sound,size):undefined} className={`interactive-object ${className} ${pulse?'is-tapped':''}`} onClick={tap}>
+  return <>{REACTIONS[sound] && <style href={`reaction-${sound}`} precedence="reactions">{reactionCss(sound)}</style>}<button ref={controlRef} type="button" aria-label={label} aria-haspopup={onActivate?'dialog':undefined} title={label} data-sound={sound} data-habitat={OBJECT_PLACEMENT[sound]?.habitat} style={size?sceneObjectStyle(sound,size):undefined} className={`interactive-object ${className} ${pulse?'is-tapped':''}`} onClick={tap}>
     <span key={taps} className={`object-reaction ${pulse ? 'reacting' : ''}`} style={sound === 'water' ? { animationDuration: `${WATER_DURATION}s`, animationDelay: `${delay}s` } : undefined} onAnimationEnd={event => { if(event.target === event.currentTarget) setPulse(false); }}><ObjectArt type={sound} /></span>
     {pulse && (sound === 'water' ? <svg key={`effect-${taps}`} className="object-effect water-drops" viewBox="0 0 160 140" aria-hidden="true">
       {WATER_DROP_TIMES.map(impact => <g key={impact}>
         <path className="falling-drop" d="M106 73q-7 10 0 10q7 0 0-10Z" style={{ animationDuration: `${WATER_DROP_FALL}s`, animationDelay: `${delay + impact - WATER_DROP_FALL}s` }} />
         <ellipse className="drop-ripple" cx="106" cy="128" rx="12" ry="3" style={{ animationDelay: `${delay + impact}s` }} />
       </g>)}
-    </svg> : <span key={`effect-${taps}`} className={`object-effect effect-${sound}`} aria-hidden="true"><i/><i/><i/></span>)}
-  </button>;
+    </svg> : <ReactionEffects key={`effect-${taps}`} type={sound}/>)}
+  </button></>;
 }
 
 export function Scene({ worldSize, sceneIndex, playing, audio, onRotate, onGenreChange, genre='folk', genreTransition, onCelestialSettled, showBike, onOpenMap, bikeRef }) {

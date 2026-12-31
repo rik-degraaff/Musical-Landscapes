@@ -70,7 +70,7 @@ export function Guitar({audio,cue,root,profile,PressControl,options={},name='gui
   const playedHere=played?.root===root&&played?.instrument===name&&played?.practice===practice?played:null;
   useSwipeNotes(surface,value=>pluck(Number(value)));
   const chordControls=focusEvent?null:<div className={`guitar-chords neck-chord-controls ${options.fingeringCharts?'with-charts':''}`} role="group" aria-label="Chords in the current key">
-    {buttons.map(value=><PressControl key={value.name} demoPressed={selected===value.name||(practice&&demo?.chord===value.name)} label={`Hold ${name} chord ${value.name}`} className={`chord-control ${shown===value.name?'playing-chord':''}`} onActivate={()=>choose('activation',owners.current.get('activation')===value.name?null:value.name)} onPress={token=>choose(token,value.name)} onRelease={token=>choose(token,null)}><span className="chord-name">{value.name}</span>{options.fingeringCharts&&<ChordDiagram chord={value}/>}</PressControl>)}
+    {buttons.map(value=><PressControl key={value.name} held={selected===value.name} demoPressed={selected===value.name||(practice&&demo?.chord===value.name)} label={`Hold ${name} chord ${value.name}`} className={`chord-control ${shown===value.name?'playing-chord':''}`} onActivate={()=>choose('activation',owners.current.get('activation')===value.name?null:value.name)} onPress={token=>choose(token,value.name)} onRelease={token=>choose(token,null)}><span className="chord-name">{value.name}</span>{options.fingeringCharts&&<ChordDiagram chord={value}/>}</PressControl>)}
   </div>;
   function scrollStrings(direction) {
     surface.current?.scrollBy({top:direction*88});

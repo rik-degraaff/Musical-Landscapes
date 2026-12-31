@@ -40,6 +40,11 @@ for (const [variant,roll] of [['regular',.9],['frequent',.1],['rare',.27]]) {
             });
             expect(point,'object retains a reachable touch area').not.toBeNull();
             await object.click({position:point});
+            // The bicycle opens the travel map; close it before trying the next object.
+            if(await object.getAttribute('aria-haspopup')==='dialog'){
+              await page.getByRole('button',{name:'Close travel map'}).click();
+              await expect(page.getByRole('dialog')).toHaveCount(0);
+            }
           }
           // Probe actual painted overlap, including rotating sails. Temporarily
           // enable tree hit testing; production scenery stays pointer-transparent.

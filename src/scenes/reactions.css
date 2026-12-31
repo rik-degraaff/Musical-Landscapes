@@ -1,0 +1,51 @@
+/* Shared pieces of the tap reactions. The choreography itself is generated per
+   object from reactions.js and only added for objects that are in the scene. */
+:where(.object-art) [data-part] { transform-box:view-box; transform-origin:50% 85%; }
+.object-art [data-part="mouth"] { transform-box:fill-box; transform-origin:50% 0; }
+.object-art .art-eye { transform-box:fill-box; transform-origin:50% 50%; }
+.object-effect { position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.object-effect :is(.fx-fly,.fx-call,.fx-ripple,.fx-ring,.fx-spark,.fx-wind,.fx-feather) { opacity:0; }
+
+@keyframes reaction-length { from,to { opacity:1; } }
+
+/* Life between taps: a blink now and then, a breath, a flick of the tail. */
+.interactive-object .art-eye { animation:art-blink 5.3s linear infinite; }
+.interactive-object:nth-of-type(even) .art-eye { animation-delay:-2.1s; }
+.interactive-object .object-reaction:not(.reacting) [data-part="body"] { animation:art-breathe 4.2s ease-in-out infinite; }
+.interactive-object .object-reaction:not(.reacting) :is([data-part="tail"],[data-part="ears"]) { animation:art-flick 6.4s ease-in-out infinite; }
+.interactive-object:is([data-sound="bee"],[data-sound="moth"],[data-sound="morpho"],[data-sound="firefly"],[data-sound="hummingbird"],[data-sound="dragonfly"],[data-sound="balloon"],[data-sound="bat"],[data-sound="narwhal"],[data-sound="beluga"],[data-sound="orca"],[data-sound="airplane"],[data-sound="shootingStar"]) .object-reaction:not(.reacting) [data-part="all"] { animation:art-hover 3.4s ease-in-out infinite; }
+.interactive-object:is([data-sound="sloth"],[data-sound="vineSwing"],[data-sound="fruitBat"],[data-sound="lantern"]) .object-reaction:not(.reacting) [data-part="all"] { animation:art-sway 5s ease-in-out infinite; }
+.interactive-object:is([data-sound="bee"],[data-sound="hummingbird"],[data-sound="dragonfly"],[data-sound="firefly"]) .object-reaction:not(.reacting) :is([data-part="wingL"],[data-part="wingR"],[data-part="wingN"],[data-part="wingF"]) { animation:art-wingbeat .24s ease-in-out infinite; }
+.interactive-object:is([data-sound="moth"],[data-sound="morpho"],[data-sound="bat"]) .object-reaction:not(.reacting) :is([data-part="wing"],[data-part="hindWing"],[data-part="wingL"],[data-part="wingR"]) { animation:art-wingbeat 1.5s ease-in-out infinite; }
+@keyframes art-blink { 0%,94%,100% { transform:scaleY(1); } 97% { transform:scaleY(.08); } }
+@keyframes art-breathe { 50% { transform:scale(1.008,1.02); } }
+@keyframes art-flick { 0%,70%,100% { transform:rotate(0); } 78% { transform:rotate(-6deg); } 85% { transform:rotate(5deg); } 92% { transform:rotate(-3deg); } }
+@keyframes art-hover { 50% { transform:translateY(-4px); } }
+@keyframes art-wingbeat { 50% { transform:scale(.9,.84); } }
+@keyframes art-sway { 0%,100% { transform:rotate(-1.4deg); } 50% { transform:rotate(1.4deg); } }
+
+.fx-fly { animation:fx-fly .8s linear both; }
+.fx-call { animation:fx-call .42s ease-out both; }
+.fx-ripple { animation:fx-ripple .85s ease-out both; }
+.fx-ring { animation:fx-ring .9s ease-out both; }
+.fx-spark { animation:fx-spark .7s ease-in-out both; }
+.fx-wind { stroke-dasharray:46 100; animation:fx-wind .75s ease-in-out both; }
+.fx-feather { animation:fx-feather 1.1s ease-in-out both; }
+@keyframes fx-fly {
+  0% { opacity:0; transform:translate(0,0) scale(.35); animation-timing-function:cubic-bezier(.15,.7,.5,1); }
+  8% { opacity:1; animation-timing-function:cubic-bezier(.15,.7,.5,1); }
+  55% { opacity:.95; transform:translate(var(--x),var(--y)) rotate(calc(var(--turn)*.6)) scale(1); animation-timing-function:ease-in; }
+  100% { opacity:0; transform:translate(calc(var(--x)*1.2),calc(var(--y) + var(--drop))) rotate(var(--turn)) scale(1.05); }
+}
+@keyframes fx-call { 0% { opacity:0; transform:translateX(-4px); } 30% { opacity:.95; } 100% { opacity:0; transform:translateX(7px); } }
+@keyframes fx-ripple { 0% { opacity:0; transform:scale(.3); } 10% { opacity:.95; } 100% { opacity:0; transform:scale(1.35); } }
+@keyframes fx-ring { 0% { opacity:0; transform:scale(.75); } 15% { opacity:.8; } 100% { opacity:0; transform:scale(1.75); } }
+@keyframes fx-spark { 0%,100% { opacity:0; transform:scale(.1) rotate(-30deg); } 40% { opacity:1; transform:scale(1) rotate(0); } 65% { opacity:1; transform:scale(.8) rotate(12deg); } }
+@keyframes fx-wind { 0% { opacity:0; stroke-dashoffset:46; } 25%,70% { opacity:.85; } 100% { opacity:0; stroke-dashoffset:-100; } }
+@keyframes fx-feather { 0% { opacity:0; transform:translate(0,0) rotate(-20deg); } 12% { opacity:1; } 35% { transform:translate(-14px,12px) rotate(24deg); } 65% { opacity:1; transform:translate(6px,27px) rotate(-22deg); } 100% { opacity:0; transform:translate(-10px,46px) rotate(16deg); } }
+
+/* The sound still answers a tap; drawings keep their resting pose. */
+@media (prefers-reduced-motion:reduce) {
+  .scene .object-art, .scene .object-art * { animation:none !important; }
+  .scene .object-effect { display:none; }
+}

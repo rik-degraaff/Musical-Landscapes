@@ -27,11 +27,11 @@ test('SVG paths and colors update live, undo, and stay isolated until explicit s
   const game=await context.newPage();
   await game.addInitScript(()=>{Math.random=()=>.9;});
   await game.goto('/');
-  const original=await game.locator('.art-moo > path[fill]').first().getAttribute('fill');
+  const original=await game.locator('.art-moo [data-part="body"] > path[fill]').first().getAttribute('fill');
   await page.getByRole('button',{name:'Objects',exact:true}).click();
   await expect(preview.locator('.art-moo')).toBeVisible();
   await page.getByRole('button',{name:'Select SVG parts',exact:true}).click();
-  const path=preview.locator('.art-moo > path[fill]').first();
+  const path=preview.locator('.art-moo [data-part="body"] > path[fill]').first();
   await path.click();
   await expect(page.getByLabel('attributes d',{exact:true})).toBeVisible();
   const originalPath=await path.getAttribute('d');
@@ -39,7 +39,7 @@ test('SVG paths and colors update live, undo, and stay isolated until explicit s
   await expect(path).toHaveAttribute('d','M20 30H100V90H20Z');
   await page.getByLabel('attributes fill',{exact:true}).fill('#123456');
   await expect(path).toHaveAttribute('fill','#123456');
-  await expect(game.locator('.art-moo > path[fill]').first()).toHaveAttribute('fill',original);
+  await expect(game.locator('.art-moo [data-part="body"] > path[fill]').first()).toHaveAttribute('fill',original);
   await page.getByRole('button',{name:'Undo',exact:true}).click();
   await expect(path).not.toHaveAttribute('fill','#123456');
   await page.getByRole('button',{name:'Undo',exact:true}).click();
@@ -51,7 +51,7 @@ test('SVG paths and colors update live, undo, and stay isolated until explicit s
   expect((await request).postDataJSON().document.rules[0].attributes.d).toBe('M20 30H100V90H20Z');
   await expect(page.getByRole('status')).toContainText('Saved to');
   await game.reload();
-  await expect(game.locator('.art-moo > path[fill]').first()).toHaveAttribute('d','M20 30H100V90H20Z');
+  await expect(game.locator('.art-moo [data-part="body"] > path[fill]').first()).toHaveAttribute('d','M20 30H100V90H20Z');
   await game.close();
 });
 
