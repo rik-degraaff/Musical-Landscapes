@@ -97,6 +97,8 @@ export function LandscapeArt({ scene, phase, worldSize, genre='folk', genreTrans
     <g className={`scenery-cloud${cloudPulse?' is-tapped':''}`} {...(onGenreChange?{role:'button',tabIndex:0,'aria-label':'Change music weather',onClick:changeWeather,onKeyDown:event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();changeWeather(event);}}}:{'aria-hidden':true})} onAnimationEnd={()=>setCloudPulse(false)} fill={cloudColor}>
       {cloudLayouts(size,scene).map(({x,y,scale},index)=><CloudShape key={index} index={index} x={x/size.width*1440} y={y/size.height*900} stretch={stretch} scale={cloudScale[index]*scale*900/size.height} opacity={cloudOpacity[index]}/>)}
     </g>
+    {/* Wishing lanterns rise here, behind the hills. */}
+    <svg data-sky-slot="" width="1440" height="900" viewBox={`0 0 ${size.width} ${size.height}`} preserveAspectRatio="none" aria-hidden="true"/>
     {jungleSky ? <JungleTerrain scene={scene} stretch={stretch} /> : arcticSky ? <ArcticTerrain scene={scene} stretch={stretch} landmark={landmark} size={size}/> : <>
     <path data-name="Distant hills" d="M0 403 Q180 269 370 376 T750 378 T1120 349 T1440 366 V900H0Z" fill={palette[2]} />
     <path data-name="Near hills" d="M0 482 Q220 332 474 463 Q699 521 923 417 T1440 481 V900H0Z" fill={palette[3]} />

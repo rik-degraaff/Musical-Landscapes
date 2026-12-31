@@ -64,6 +64,9 @@ test('a firework rocket plays its sound and bursts in the night sky, then clears
   await rockets.click();
   const show=page.locator('[data-sky-show="rocket"]');
   await expect(show).toHaveCount(1);
+  // One rocket leaves its box, and its burst lights the land without blocking taps.
+  await expect(rockets.locator('.ev-launched')).toHaveCount(1);
+  await expect(page.locator('.event-light')).toHaveCSS('pointer-events','none');
   await expect.poll(()=>show.evaluate(node=>{
     const sky=node.ownerSVGElement.getBoundingClientRect();
     return [...node.querySelectorAll('.sky-dot')].some(dot=>getComputedStyle(dot).opacity>.5&&dot.getBoundingClientRect().y<sky.y+sky.height*.5);
@@ -71,4 +74,28 @@ test('a firework rocket plays its sound and bursts in the night sky, then clears
   // The show belongs to this landscape only.
   await turn.press('Enter');
   await expect(page.locator('.event-sky')).toHaveCount(0);
+});
+
+test('wishing lanterns rise from behind the hills across the whole sky',async({page})=>{
+  await start(page,new Date(2026,11,31,12));
+  await play(page);
+  await page.getByRole('button',{name:'Open travel map with the bicycle'}).click();
+  await page.getByRole('dialog',{name:'Travel map'}).getByRole('button',{name:'Jungle',exact:true}).click();
+  await expect(page.locator('.scene-jungle-clearing')).toBeVisible();
+  const turn=page.getByRole('button',{name:'Change landscape'}),moonlit=page.locator('.scene-jungle-moonlit');
+  for(let step=0;step<8&&!await moonlit.count();step++){
+    await turn.press('Enter');
+    await page.waitForTimeout(150);
+  }
+  await expect(moonlit).toBeVisible();
+  const lantern=page.getByRole('button',{name:'Wishing lantern'});
+  await lantern.click();
+  const behind=page.locator('.landscape-background [data-sky-slot]');
+  await expect(behind.locator('.sky-lantern')).toHaveCount(36);
+  expect(await behind.evaluate(node=>Boolean(node.compareDocumentPosition(node.parentNode.querySelector('[data-name="Jungle ridge"]'))&Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
+  // Tapping on and on never fills the sky with more than two waves.
+  for(let tap=0;tap<3;tap++)await lantern.click();
+  await expect(page.locator('[data-sky-show="lantern"]')).toHaveCount(2);
+  await turn.press('Enter');
+  await expect(page.locator('.sky-lantern')).toHaveCount(0);
 });

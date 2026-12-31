@@ -172,11 +172,11 @@ function Seagull() {
 function Hoofed({moose=false}) {
   const coat=moose?ART.brownShade:ART.wood, ear=moose?ART.brown:ART.cream;
   return <>
-    <path d="M49 86L46 126H59L68 86M111 88L117 126H130L129 84" fill={ART.brownShade}/>
+    <path d="M68 90L70 126H83L84 88M111 88L117 126H130L129 84" fill={ART.brownShade}/>
     <path d="M43 61Q66 42 122 55Q145 69 130 98Q88 113 52 93Z" fill={coat}/>
     <path data-part="tail" d="M130 64Q150 53 149 74L135 84Z" fill={coat}/>
     <path d="M119 95L126 126H109L102 95" fill={coat}/><path d="M108 118H124L126 126H109Z" fill={dark}/>
-    <Part name="legF"><path d="M61 93L61 126H45L43 91" fill={coat}/><path d="M45 118H61V126H45Z" fill={dark}/></Part>
+    <Part name="legF"><path d="M74 88Q74 98 69 106L68 126H52L52 108Q48 98 50 86" fill={coat}/><path d="M52 118H68.3V126H52Z" fill={dark}/></Part>
     <g data-part="head"><g transform={moose?undefined:'translate(-5 -17)'}>
       {moose?<path d="M52 56Q37 53 25 36L22 63L30 86Q50 101 66 78Z" fill={coat}/>:<>
         <path d="M34 60L61 52Q70 68 98 74L92 104Q70 112 56 106Q47 96 44 82Z" fill={coat} stroke="none"/>

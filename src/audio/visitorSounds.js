@@ -16,8 +16,8 @@ export const VISITOR_FOLEY = {
     [.5,.68,.86,1.04].map((at,index) => [strike(at, 830 + index % 2 * 60, WOOD, { gain: .85, click: .4 }), drop(at + .03, 700, { gain: .2 })]),
     splash(.4, { size: .6, gain: .5 }), splash(1.3, { size: .9, gain: .85 }), [1.74,1.82].map(at => drop(at, 620, { gain: .3 })),
   ] },
-  moth: { duration: 1.8, space: .08, description: 'Soft, papery wingbeats, one for every flap.', sounds: [
-    [.04,.17,.3,.43,.56,.76,.89,1.02,1.15,1.34,1.47].map((at,index) => wingbeat(at, .12, 620, { gain: .7 + index % 3 * .15 })),
+  moth: { duration: 1.8, space: .08, description: 'Soft, airy wingbeats, one for every flap.', sounds: [
+    [.04,.17,.3,.43,.56,.76,.89,1.02,1.15,1.34,1.47].map((at,index) => wingbeat(at, .13, 2300, { gain: .7 + index % 3 * .15 })),
   ] },
   shootingStar: { duration: 2.6, space: .55, description: 'A breath of wind, a falling whistle and a trail of glass notes.', sounds: [
     whistle(.04, 1.05, [[0,2300],[.5,1350],[1,620]], { overtone: .06, breath: .25, vibrato: [8,.012], level: [0,1,.7,0], attack: .1, release: .3, gain: .4 }),

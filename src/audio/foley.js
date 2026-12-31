@@ -95,10 +95,10 @@ export const air=(at,duration,band,{q=.8,level=1,beat=[0,0],sharp=1,attack=.03,r
   });
 };
 
-// One soft wing stroke: a push of air with a faint papery edge.
+// One soft wing stroke: a breath of air that opens and closes, with no thump below it.
 export const wingbeat=(at,duration,frequency,{gain=1}={})=>context=>{
-  air(at,duration,[frequency*.7,frequency,frequency*.45],{q:.7,level:[[0,0],[.4,1],[1,0]],attack:duration*.3,release:duration*.5,gain})(context);
-  air(at+duration*.2,duration*.6,frequency*4.5,{q:.9,level:[0,1,0],attack:duration*.2,release:duration*.3,gain:gain*.12})(context);
+  air(at,duration,[frequency*.75,frequency,frequency*.6],{q:1.1,level:[[0,0],[.45,1],[1,0]],attack:duration*.45,release:duration*.55,gain:gain*.6})(context);
+  air(at+duration*.1,duration*.8,[frequency*2,frequency*2.8,frequency*1.8],{q:.8,level:[0,1,0],attack:duration*.35,release:duration*.45,gain:gain*.4})(context);
 };
 
 // Struck wood, glass, metal: [ratio, level, seconds to fade]. Each mode is a

@@ -14,8 +14,8 @@ const foley={
     air(.82,.78,900,{beat:[24,.8],gain:.18}),
   ]},
   morpho:{duration:1.8,space:.12,sounds:[
-    // Broad, slow wings: deeper and further apart than the moth.
-    [.06,.27,.48,.69,.95,1.21,1.45].map((at,index)=>wingbeat(at,.2,360,{gain:.8+index%2*.2})),
+    // Broad, slow wings: a lower breath, further apart than the moth.
+    [.06,.27,.48,.69,.95,1.21,1.45].map((at,index)=>wingbeat(at,.23,1150,{gain:.8+index%2*.2})),
   ]},
   sloth:{duration:2.2,sounds:[
     // A long, sleepy yawn that starts as a drowsy, breathy rasp.

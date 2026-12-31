@@ -99,7 +99,7 @@ export const SCENERY_RECORDINGS = {
   chimes: { files: ['chimes-437336'], duration: 2.9, low: 300, high: 8000, fade: [.01, .8], clips: [[1.12, 3.95, .03]] },
   airplane: { files: ['airplane-251971'], duration: 3, low: 60, high: 5000, clean: 0, fade: [.7, 1], clips: [[12, 14.95, .03]] },
   bat: { files: ['bat-546823'], duration: 1.8, low: 160, high: 5500, fade: [.03, .25], clips: [[6.7, 8.45, .03]] },
-  hedgehog: { files: ['leaves-722981', 'hedgehog-528183'], duration: 2, low: 300, high: 7500, clean: 8, fade: [.05, .25], clips: [[2.05, 2.8, .04], [.12, .55, .8, .5], [.8, 1.35, 1.35, .45], [.9, 1.9, .9, .3, 1, 'hedgehog-528183']] },
+  hedgehog: { files: ['leaves-722981', 'hedgehog-528183'], duration: 2, low: 300, high: 7500, clean: 8, fade: [.05, .25], clips: [[2.05, 2.8, .04], [.12, .55, .8, .5], [.8, 1.35, 1.35, .45], [.9, 1.9, .9, .1, 1, 'hedgehog-528183']] },
   // Farm visitors
   bee: { files: ['bee-466795'], duration: 2.2, low: 110, high: 4500, clean: 8, fade: [.15, .35], clips: [[1.22, 3.36, .03]] },
   woodpecker: { files: ['woodpecker-428146'], duration: 1.6, low: 450, high: 4500, clean: 16, clips: [[2.45, 3.15, .02], [17.5, 18.2, .82, .9]] },
@@ -130,8 +130,8 @@ export const SCENERY_RECORDINGS = {
   peacock: { files: ['peacock-688203'], duration: 2.25, low: 350, high: 6000, clips: [[.32, 1.1, .04], [1.34, 2.05, .81]] },
   waterwheel: { files: ['waterwheel-885975', 'creak-618084'], duration: 4.8, low: 180, high: 6500, clean: 0, fade: [.3, .7], clips: [[2, 6.7, .03, .55], [.3, .9, .5, .3, .62, 'creak-618084'], [1, 1.5, 1.75, .26, .55, 'creak-618084'], [.3, .9, 2.8, .28, .58, 'creak-618084']],
     foley: [.6, [.35, .95, 1.55, 2.15, 2.75, 3.35, 3.95].map((at, index) => splash(at, { size: .75 + index % 3 * .15, gain: .55, bubbles: 10 }))] },
-  vineSwing: { files: ['creak-618084', 'leaves-722981'], duration: 2.3, low: 200, high: 6500, clean: 8, fade: [.08, .22], clips: [[.25, .9, .08, .5, .7], [1, 1.5, 1.2, .45, .66], [1.95, 2.8, .1, .5, 1, 'leaves-722981'], [.75, 1.6, 1.1, .5, 1, 'leaves-722981']],
-    foley: [.5, [creak(.1, .8, [150, 190, 140], { gain: .5 }), creak(1.2, .75, [165, 205, 145], { gain: .45 }), air(.1, .95, [320, 720, 300], { level: [0, 1, 0], gain: .8 }), air(1.05, 1, [320, 680, 300], { level: [0, 1, 0], gain: .8 })]] },
+  vineSwing: { files: ['creak-618084', 'leaves-722981'], duration: 2.3, low: 200, high: 6500, clean: 8, fade: [.08, .22], clips: [[.25, .9, .08, .22, .7], [1, 1.5, 1.2, .2, .66], [1.95, 2.8, .1, .5, 1, 'leaves-722981'], [.75, 1.6, 1.1, .5, 1, 'leaves-722981']],
+    foley: [.2, [creak(.1, .8, [150, 190, 140], { gain: .5 }), creak(1.2, .75, [165, 205, 145], { gain: .45 }), air(.1, .95, [320, 720, 300], { level: [0, 1, 0], gain: .8 }), air(1.05, 1, [320, 680, 300], { level: [0, 1, 0], gain: .8 })]] },
   bambooChimes: { files: ['bambooChimes-587294'], duration: 2.25, firm: 9, low: 250, clean: 14, fade: [.01, .5], clips: [[3.88, 6.05, .03]] },
   // Arctic
   sled: { files: ['sled-450847', 'sled-369506'], duration: 2.15, low: 120, high: 8000, fade: [.06, .3], clips: [[2.4, 4.5, .02, .8], ...[.08, .5, .9, 1.36].map((at, index) => [0, .75, at, .5 - index * .06, 1, 'sled-369506'])] },
@@ -143,7 +143,7 @@ export const SCENERY_RECORDINGS = {
   snowGoose: { files: ['snowGoose-551469'], duration: 1.9, low: 450, high: 5000, clean: 8, fade: [.1, .4], clips: [[7.05, 8.9, .03]] },
   reindeer: { files: ['reindeer-758377'], duration: 2.05, low: 260, high: 4500, clean: 16, fade: [.03, .25], clips: [[4.62, 5.7, .04], [4.7, 5.25, 1.42, .5]] },
   snowman: { files: ['snowman-543385'], duration: 2.9, low: 70, high: 5500, fade: [.02, .1], clips: [[.03, .4, .05, .8, .85], [1.18, 1.55, .5, .8, .85], [2.58, 3.1, .92, .5, .85], [3.88, 4.55, 2.02, .9, .85]] },
-  muskOx: { files: ['muskOx-873888'], duration: 2.2, firm: 9, low: 120, high: 4500, clips: [[.72, 1.95, .05], [.1, .6, 1.4, .8]] },
+  muskOx: { files: ['muskOx-873888'], duration: 2.2, firm: 9, low: 170, high: 4500, clips: [[.72, 1.95, .05], [.1, .6, 1.4, .8]] },
   moose: { files: ['moose-486554'], duration: 2.15, low: 120, high: 4500, clean: 14, clips: [[.83, 2.1, .05], [13.32, 13.8, 1.58, .5]] },
   arcticFox: { files: ['visitor-fox'], duration: 1.9, low: 300, high: 5500, clean: 14, fade: [.02, .15], clips: [[15.08, 15.68, .03, 1, 1.25], [17.2, 17.9, .55, 1, 1.3]] },
   icicles: { files: ['icicles-677718'], duration: 2.45, firm: 9, low: 200, high: 8500, fade: [.01, .5], clips: [[5.05, 7.45, .03]] },
@@ -171,6 +171,6 @@ export const SCENERY_RECORDINGS = {
 
 // Louder or softer than the shared level, in dB, for sounds that carry too well or too little.
 export const LEVEL_CHANGES = {
-  bat: -7, hedgehog: -9, snowman: -4, snowballs: -7, muskOx: 3, moth: -5, morpho: -4,
+  bat: -11, hedgehog: -9.5, vineSwing: -4.5, snowman: -4, snowballs: -7, muskOx: 7.5, moth: -12, morpho: -11,
   eventPowder: -8, eventSugar: -9, eventPaper: -2, eventSpooky: -2,
 };

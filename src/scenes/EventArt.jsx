@@ -7,7 +7,7 @@ import './event-art.css';
 // marked ev-*; every animation returns to rest, except lamps, which stay lit.
 const RED='#c4604f',RED_SHADE='#9c463e',GLOW='#ffe2a0',FLAME='#f2a75c';
 const CONFETTI=[ART.coral,ART.gold,ART.teal,ART.violet,ART.pink,ART.leaf];
-const SPARKS=[['#ffe2a0','#fff8e8'],['#ffb3a0','#ffe2a0'],['#a9e3dc','#fff8e8'],['#c9c2f4','#ffd0dc'],['#c3e6a4','#ffe2a0']];
+export const SPARKS=[['#ffe2a0','#fff8e8'],['#ffb3a0','#ffe2a0'],['#a9e3dc','#fff8e8'],['#c9c2f4','#ffd0dc'],['#c3e6a4','#ffe2a0']];
 
 const Detail=({children,...props})=><g strokeWidth={ART_STROKE.detail} {...props}>{children}</g>;
 const Eye=({x,y,r=3})=><g stroke="none"><circle cx={x} cy={y} r={r} fill={ART.ink}/><circle cx={x+r*.3} cy={y-r*.35} r={r*.3} fill={ART.paper}/></g>;
@@ -125,10 +125,10 @@ const LETTERS=['נ','ג','ה','ש'];
 // `turn` counts taps, so repeat taps can change a colour, face or letter.
 const DRAW={
   // ── New Year ─────────────────────────────────────────────────────────
-  rockets:({turn})=><><Shadow w={50}/>
-    <Rocket x={48} color={ART.teal} shade={ART.tealShade} tilt={-9}/><Rocket x={112} color={ART.violet} shade={ART.violetShade} tilt={9}/>
-    <g className="ev-launched" key={turn}><Rocket x={80} color={ART.coral} shade={ART.coralShade} y={-8}/></g>
-    {[0,1,2,3,4,5,6].map(i=><Fly key={i} x={80} y={98} dx={(i-3)*13} up={10+i%3*7} fall={-8} t={1.4} d={i*.04}><circle r={7-i%3} fill={ART.cream} stroke="none" opacity=".75"/></Fly>)}
+  // `flights` holds the seconds since each rocket left: 0 for the one leaving now.
+  rockets:({turn,flights=turn?[undefined,0]:[]})=><><Shadow w={50}/>
+    {[[0,48,ART.teal,ART.tealShade,-9,0],[2,112,ART.violet,ART.violetShade,9,0],[1,80,ART.coral,ART.coralShade,0,-8]].map(([i,x,color,shade,tilt,y])=><g key={i} className={flights[i]<3.6?'ev-launched':undefined} style={flights[i]<3.6?{animationDelay:`${-flights[i]}s`}:undefined}><Rocket x={x} color={color} shade={shade} tilt={tilt} y={y}/></g>)}
+    {[0,1,2,3,4,5,6].map(i=><Fly key={i} x={48+Math.max(0,flights.indexOf(0))*32} y={98} dx={(i-3)*13} up={10+i%3*7} fall={-8} t={1.4} d={i*.04}><circle r={7-i%3} fill={ART.cream} stroke="none" opacity=".75"/></Fly>)}
     <path d="M32 96H128V126H32Z" fill={ART.wood}/><Detail stroke={ART.woodShade}><path d="M34 111H126M58 98v11m44-11v11M80 113v11"/></Detail>
     <Star x={80} y={111} r={9} fill={ART.gold}/><path d="M28 96H132" strokeWidth="6"/><path d="M29 96H131" stroke={ART.wood} strokeWidth="2.5"/>
   </>,
@@ -314,16 +314,19 @@ const DRAW={
     <ellipse cx="88" cy="84" rx="37" ry="28" fill={ART.paper}/><circle cx="56" cy="66" r="25" fill={ART.paper}/><g className="ev-light" stroke="none"><ellipse cx="90" cy="86" rx="26" ry="19" fill={GLOW}/><circle cx="58" cy="68" r="14" fill={GLOW} opacity=".7"/></g><Detail stroke={ART.goldShade}><path d="M78 60Q64 84 78 109M96 57Q108 84 98 111M56 41Q42 66 54 91"/></Detail><Eye x={45} y={63} r={3.5}/><circle cx="51" cy="75" r="4" fill={ART.pink} stroke="none"/><path d="M31 68l5 4-3 3" strokeWidth="2"/>
     {[62,110].map(x=><g key={x} className="ev-wheelroll" style={at(x,116)}><circle cx={x} cy="116" r="11" fill={RED}/><path d={`M${x-7} 116h14m-7-7v14`} stroke={ART.gold} strokeWidth="2.5"/></g>)}<path d="M30 74Q14 80 8 104" stroke={RED} strokeWidth="2.5"/></g></>,
   mooncake:()=><><Shadow w={58}/><path d="M22 116H138Q126 128 80 128T22 116Z" fill={ART.teal}/><path d="M18 111H142V118H18Z" fill={ART.cream}/><Halo x={80} y={90} r={40}/>
+    {/* Both cut faces lie behind both halves, so the closed cake shows neither. */}
+    {[[-1,'l'],[1,'r']].map(([side,name])=><g key={name} className={`ev-part-${name}`} style={at(80+side*24,113)}><ellipse cx="80" cy="91" rx="7" ry="19" fill={ART.woodShade}/></g>)}
     {[[-1,'l'],[1,'r']].map(([side,name])=><g key={name} className={`ev-part-${name}`} style={at(80+side*24,113)}><g transform={side>0?'translate(160 0) scale(-1 1)':undefined}>
-      <ellipse cx="80" cy="92" rx="7" ry="20" fill={ART.woodShade}/>
       <path d="M32 72V96Q36 113 80 113V72Z" fill={ART.wood}/><path d="M80 55Q32 56 32 72T80 89Z" fill={ART.gold}/>
       <Detail stroke={ART.woodShade} strokeWidth="2.5"><path d="M40 86v15m12-10v17m14-15v17"/></Detail><Detail stroke={ART.goldShade} strokeWidth="2.5"><path d="M80 60Q42 61 42 72T80 84M80 72H58M80 72Q66 63 62 65M80 72Q66 81 62 79"/></Detail>
     </g></g>)}
     <g className="ev-yolk" style={at(80,104)}><circle cx="80" cy="95" r="12" fill={GLOW}/><g fill={ART.gold} stroke="none" opacity=".7"><circle cx="76" cy="92" r="2.4"/><circle cx="84" cy="98" r="3"/><circle cx="85" cy="90" r="1.6"/></g></g></>,
   moonRabbit:()=><><Shadow w={56}/><Halo x={62} y={66} r={58} fill={GLOW}/><g transform="translate(-28 0)"><path d="M58 126Q52 92 80 88T104 126Z" fill={ART.paper}/><Bunny/><ellipse cx="68" cy="125" rx="13" ry="5" fill={ART.paper}/><ellipse cx="94" cy="125" rx="13" ry="5" fill={ART.paper}/></g>
-    <path d="M90 92H138L130 126H98Z" fill={ART.woodShade}/><path d="M90 92Q114 82 138 92 114 102 90 92Z" fill={ART.wood}/><g className="ev-dough" style={at(114,94)}><ellipse cx="114" cy="90" rx="17" ry="8" fill={ART.paper}/></g>
-    {/* Drawn at the moment it lands: the block sits square on the dough. The raised pose is in the CSS. */}
-    <g className="ev-pound" style={at(72,94)}><path d="M64 97L114 79" strokeWidth="8"/><path d="M64 97L114 79" stroke={ART.wood} strokeWidth="4"/><path d="M104 62H124V87H104Z" fill={ART.wood}/><Detail stroke={ART.woodShade}><path d="M104 68H124M104 81H124"/></Detail></g><path d="M58 104Q64 100 73 94" strokeWidth="12"/><path d="M58 104Q64 100 73 94" stroke={ART.paper} strokeWidth="7.5"/>{[[132,68],[90,74],[142,84]].map(([x,y],i)=><Sparkle key={x} x={x} y={y} r={8} d={.3+i*.42} fill={GLOW}/>)}</>,
+    <path d="M89 100H139L132 126H96Z" fill={ART.woodShade}/><path d="M89 100Q114 90 139 100 114 110 89 100Z" fill={ART.wood}/><g className="ev-dough" style={at(114,102)}><ellipse cx="114" cy="98" rx="18" ry="7.5" fill={ART.paper}/></g>
+    {/* A long-headed rice mallet, drawn as it lands: level handle, head upright on the dough. The raised pose is in the CSS. */}
+    <g className="ev-pound" style={at(73,89)}><path d="M63 89H112" strokeWidth="8.5"/><path d="M63 89H112" stroke={ART.gold} strokeWidth="4.5"/>
+      <path d="M104 72Q114 68 124 72V98Q114 102 104 98Z" fill={ART.wood}/><path d="M104 72Q114 76 124 72" strokeWidth="1.5"/><Detail stroke={ART.woodShade} strokeWidth="2.5"><path d="M105 80Q114 84 123 80M105 93Q114 97 123 93"/></Detail></g>
+    <path d="M56 107Q65 102 73 92" strokeWidth="12.5"/><path d="M56 107Q65 102 73 92" stroke={ART.paper} strokeWidth="8"/>{[[132,68],[90,74],[142,84]].map(([x,y],i)=><Sparkle key={x} x={x} y={y} r={8} d={.3+i*.42} fill={GLOW}/>)}</>,
   // ── Día de los Muertos ───────────────────────────────────────────────
   papel:()=><><Shadow x={14} w={11}/><Shadow x={146} w={11}/><Post x={14} top={16}/><Post x={146} top={16}/><path d="M14 24Q80 42 146 24" strokeWidth="3"/>
     {[ART.coral,ART.gold,ART.teal,ART.violet].map((color,i)=>{const x=21+i*30,y=[28,33,33,28][i];return <g key={color} className="ev-ripple" style={{...at(x+14,y),...later(i*.12)}}><path d={`M${x} ${y}H${x+28}V${y+44}l-4.67 6-4.67-6-4.66 6-4.67-6-4.66 6-4.67-6Z`} fill={color} strokeWidth="2"/>
@@ -354,10 +357,10 @@ export function PaperLantern() {
 }
 
 export const EVENT_ART=Object.keys(DRAW);
-export function EventArt({type,turn=0,floe=false}) {
+export function EventArt({type,turn=0,flights,floe=false}) {
   const Drawing=DRAW[type];
   return <svg viewBox="0 0 160 140" className={`event-art${turn?' is-on':''}`} data-event-art={type} aria-hidden="true" fill="none" stroke={ART.ink} strokeWidth={ART_STROKE.outline} strokeLinecap="round" strokeLinejoin="round">
     {floe&&<g stroke="none"><path d="M-8 124L14 111H146L170 125 146 140H10Z" fill="#a9cdd3"/><path d="M-8 122L14 110H146L170 123 146 133H12Z" fill={ART.paper}/></g>}
-    <g key={turn}><Drawing turn={turn}/></g>
+    <g key={turn}><Drawing turn={turn} flights={flights}/></g>
   </svg>;
 }

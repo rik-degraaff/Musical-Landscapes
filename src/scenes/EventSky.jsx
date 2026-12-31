@@ -1,7 +1,8 @@
 import React,{useId} from 'react';
+import {createPortal} from 'react-dom';
 import {ART} from '../data/artStyle';
 import {burstPoint} from '../utils/eventComposition';
-import {PaperLantern} from './EventArt';
+import {PaperLantern,SPARKS} from './EventArt';
 
 const COLORS=[['#ffd98f','#fff8e8'],['#ff9f8c','#ffe2a0'],['#9be6dc','#fff8e8'],['#c4bcff','#ffc9da'],['#bdeb9a','#ffe9ad'],['#ffb3cf','#fff8e8']];
 const TAU=Math.PI*2;
@@ -42,15 +43,31 @@ function Shot({from,to,d,climb,color,size=3}) {
     <circle className="sky-climb" r={size*1.1} fill="#fff8e8" style={at(d,climb,{'--x0':`${from.x}px`,'--y0':`${from.y}px`,'--x1':`${to.x}px`,'--y1':`${to.y}px`})}/></>;
 }
 
+const flight=(d,t,x0,y0,x1,y1)=>({'--d':`${d}s`,'--t':`${t}s`,'--x0':`${x0}px`,'--y0':`${y0}px`,'--x1':`${x1}px`,'--y1':`${y1}px`});
+// Four small lanterns slip out from behind the big one while it lifts off.
+function NearLanterns({from,size}) {
+  return [[2.4,-31,.27,.12],[3.1,-41,.7,.17],[3.8,-53,.44,.07],[4.5,-68,.84,.1]].map(([d,rise,x,y],i)=><g key={i} className="sky-lantern" style={flight(d,14+i,from.x,from.y+rise*from.unit,size.width*x,size.height*y)}>
+    <g style={{animationDelay:`${-i*.7}s`}}><g transform={`scale(${from.unit*(.44-i*.03)}) translate(-80 -72)`} stroke={ART.ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="80" cy="76" r="54" fill="#ffe2a0" opacity=".2" stroke="none"/><PaperLantern/></g></g>
+  </g>);
+}
+// Everyone else's lanterns: plain little lights rising from behind the hills, all across the sky.
+const FAR_LANTERNS=36;
+export function FarLanterns({turn,size}) {
+  const pick=(i,salt)=>((i+1)*.618034+salt*.377+turn*.271+i*i*.013*salt)%1;
+  return Array.from({length:FAR_LANTERNS},(_,i)=>{
+    const x=size.width*(.02+.96*((i*.618034+turn*.37)%1)),near=pick(i,3);
+    const scale=Math.max(.32,Math.min(.8,size.height/1100))*(.24+near*.38);
+    return <g key={i} className="sky-lantern" style={flight(.6+i*.2+pick(i,1)*.8,13+(1-near)*5,x+(pick(i,2)-.5)*size.width*.14,size.height*.57,x,size.height*(.04+pick(i,5)*.34))}>
+      <g style={{animationDelay:`${-pick(i,4)*5}s`}}><g transform={`scale(${scale}) translate(-80 -72)`} opacity={.7+near*.3}><circle cx="80" cy="76" r="60" fill="#ffe2a0" opacity=".22"/><path d="M52 40Q52 24 80 24T108 40L102 112Q80 122 58 112Z" fill="#f3cf96" stroke="#a9825a" strokeWidth="4"/><ellipse cx="80" cy="96" rx="15" ry="20" fill="#fff0b8"/></g></g>
+    </g>;
+  });
+}
+
 function Show({kind,turn,from,size}) {
   const aim=burstPoint(size,turn),colors=COLORS[turn%COLORS.length],wide=Math.min(size.width*.075,aim.radius*.9);
   if(kind==='rocket')return <><Shot from={from} to={aim} d={0} climb={.94} color={colors[0]} size={Math.max(2.5,aim.radius*.035)}/><g transform={`translate(${aim.x} ${aim.y})`}><Burst shell={SHELLS[turn%SHELLS.length]} r={aim.radius} colors={colors} d={.92}/></g></>;
-  if(kind==='lantern')return [0,1,2].map(i=>{
-    const scale=Math.max(.32,Math.min(.8,size.height/1100))*(1-i*.16);
-    return <g key={i} className="sky-lantern" style={{'--d':`${4.4+i*1.3}s`,'--x0':`${from.x}px`,'--y0':`${from.y-size.height*.13}px`,'--x1':`${size.width*[.36,.58,.47][(i+turn)%3]}px`,'--y1':`${size.height*[.13,.2,.08][i]}px`}}>
-      <g><g transform={`scale(${scale}) translate(-80 -72)`} stroke={ART.ink} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="80" cy="76" r="62" fill="#ffe2a0" opacity=".2" stroke="none"/><PaperLantern/></g></g>
-    </g>;
-  });
+  if(kind==='lantern')return <NearLanterns from={from} size={size}/>;
+  if(kind!=='candles'&&kind!=='box')return null;
   const candles=kind==='candles',count=candles?5:7,step=candles?.45:.3,climb=candles?.72:.68;
   return Array.from({length:count},(_,i)=>{
     const fan=candles?[0,-.7,.7,-.25,.35][i]:[-1,-.6,-.2,.2,.6,1,0][i];
@@ -61,8 +78,22 @@ function Show({kind,turn,from,size}) {
   });
 }
 
-export function EventSky({shows,size}) {
-  return <svg className="event-sky" viewBox={`0 0 ${size.width} ${size.height}`} preserveAspectRatio="none" aria-hidden="true" fill="none" strokeLinecap="round">
+// How a show lights up the land around it.
+export function EventLight({kind,turn,from,size}) {
+  if(kind==='lantern')return null;
+  const rocket=kind==='rocket',ground=kind==='fountain'||kind==='wheel';
+  const {x,y}=rocket?burstPoint(size,turn):ground?from:{x:size.width*.5,y:size.height*.24};
+  const color=rocket?COLORS[turn%COLORS.length][0]:kind==='fountain'?SPARKS[turn%SPARKS.length][0]:kind==='wheel'?SPARKS[(turn+2)%SPARKS.length][0]:'#ffd9a8';
+  const [d,t,light]=rocket?[.9,2,.25]:ground?[.05,3,.18]:[.55,3.7,.23];
+  return <div className={`event-light${rocket?'':' is-volley'}`} aria-hidden="true" style={{'--d':`${d}s`,'--t':`${t}s`,'--light':light,background:`radial-gradient(circle farthest-corner at ${x}px ${y}px,${color},${color}8c 30%,${color}38)`}}/>;
+}
+
+/** `behind` is the place in the landscape drawing between its sky and its hills. */
+export function EventSky({shows,size,behind}) {
+  return <><svg className="event-sky" viewBox={`0 0 ${size.width} ${size.height}`} preserveAspectRatio="none" aria-hidden="true" fill="none" strokeLinecap="round">
     {shows.map(({key,...show})=><g key={key} data-sky-show={show.kind}><Show {...show} size={size}/></g>)}
-  </svg>;
+  </svg>
+    {shows.map(({key,...show})=><EventLight key={key} {...show} size={size}/>)}
+    {behind&&createPortal(shows.map(({key,kind,turn})=>kind==='lantern'&&<g key={key}><FarLanterns turn={turn} size={size}/></g>),behind)}
+  </>;
 }

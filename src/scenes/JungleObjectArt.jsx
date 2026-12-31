@@ -181,15 +181,6 @@ function Chameleon() {
 function Snake() {
   const Spots = ({ y, xs }) => <g fill={ART.leafShade} stroke="none">{xs.map(x => <path key={x} d={`M${x - 9} ${y}Q${x} ${y - 7} ${x + 9} ${y}Q${x} ${y + 8} ${x - 9} ${y}Z`} />)}</g>;
   return <>
-    <Part name="coil">
-      <path data-part="tailTip" d="M128 104Q149 104 150 88Q151 80 155 78Q160 94 151 111Q143 124 126 124Z" fill={ART.leaf} />
-      <path d="M34 100H126Q143 101 143 114Q143 127 126 127H34Q17 127 17 114Q17 101 34 100Z" fill={ART.leaf} />
-      <path d="M22 119Q28 124 38 124H124Q134 124 139 118Q132 119 124 119H38Q28 119 22 119Z" fill={ART.cream} stroke="none" />
-      <Spots y={109} xs={[38, 64, 96, 122]} />
-      <path d="M47 81H113Q128 82 128 93Q128 105 113 105H47Q32 105 32 93Q32 82 47 81Z" fill={ART.leaf} />
-      <path d="M37 98Q42 102 50 102H111Q119 102 124 97Q118 98 111 98H50Q42 98 37 98Z" fill={ART.cream} stroke="none" />
-      <Spots y={89} xs={[52, 81, 109]} />
-    </Part>
     <Part name="neck">
       <path d="M52 92Q36 66 52 47Q62 35 80 36L88 55Q72 53 69 63Q67 73 84 84Q94 92 84 95Q66 98 52 92Z" fill={ART.leaf} />
       <path d="M80 52Q66 52 65 63Q64 76 80 87Q84 91 80 93Q90 93 87 88Q70 75 71 64Q73 55 85 56Z" fill={ART.cream} stroke="none" />
@@ -202,6 +193,15 @@ function Snake() {
         <Detail><path d="M129 43Q104 51 84 47Q80 45 80 42" /></Detail>
         <Eye x={99} y={32} r={6} /><circle cx="121" cy="35" r="1.8" fill={ART.ink} stroke="none" />
       </g>
+    </Part>
+    <Part name="coil">
+      <path data-part="tailTip" d="M128 104Q149 104 150 88Q151 80 155 78Q160 94 151 111Q143 124 126 124Z" fill={ART.leaf} />
+      <path d="M34 100H126Q143 101 143 114Q143 127 126 127H34Q17 127 17 114Q17 101 34 100Z" fill={ART.leaf} />
+      <path d="M22 119Q28 124 38 124H124Q134 124 139 118Q132 119 124 119H38Q28 119 22 119Z" fill={ART.cream} stroke="none" />
+      <Spots y={109} xs={[38, 64, 96, 122]} />
+      <path d="M47 81H113Q128 82 128 93Q128 105 113 105H47Q32 105 32 93Q32 82 47 81Z" fill={ART.leaf} />
+      <path d="M37 98Q42 102 50 102H111Q119 102 124 97Q118 98 111 98H50Q42 98 37 98Z" fill={ART.cream} stroke="none" />
+      <Spots y={89} xs={[52, 81, 109]} />
     </Part>
   </>;
 }

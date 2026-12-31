@@ -9,7 +9,7 @@ import {EventArt} from '../scenes/EventArt';
 import {EventSky} from '../scenes/EventSky';
 import './events.css';
 
-const SHOW_LIFE=19500,SHOW_LIMIT=4;
+const SHOW_LIFE={lantern:29000},FIREWORK_LIFE=7000,SHOW_LIMIT=4,ROCKET_AWAY=3600;
 
 function useEvents(){
   const [events,setEvents]=useState(()=>activeEvents());
@@ -60,18 +60,29 @@ export function EventNotice({trial}){
 }
 
 function EventToy({object:{type,label},geometry,audio,onShow}) {
-  const [turn,setTurn]=useState(0);
+  const [{turn,flights},setTapped]=useState({turn:0});
+  const fired=useRef([]);
   const {x,y,width,height,floe}=geometry;
   function tap(event) {
     event.stopPropagation();
     const {sound,sky,launch}=EVENT_TOYS[type];
     audio.playSceneSound(sound);
-    if(sky)onShow({kind:sky,turn,from:{x:x+(launch[0]/160-.5)*width,y:y+(launch[1]/140-.5)*height}});
-    setTurn(value=>value+1);
+    let from=launch,flights;
+    if(type==='rockets'){
+      // Any rocket still in its box may go next.
+      const now=performance.now(),all=launch.map((_,index)=>index);
+      const waiting=all.filter(index=>!(now-fired.current[index]<ROCKET_AWAY));
+      const choices=waiting.length?waiting:all,next=choices[Math.floor(Math.random()*choices.length)];
+      fired.current[next]=now;
+      flights=all.map(index=>(now-fired.current[index])/1000);
+      from=launch[next];
+    }
+    if(sky)onShow({kind:sky,turn,from:{x:x+(from[0]/160-.5)*width,y:y+(from[1]/140-.5)*height,unit:width/160}},event.currentTarget);
+    setTapped({turn:turn+1,flights});
   }
   return <button type="button" className="event-object" data-event-object={type} aria-label={label} title={label} onClick={tap}
     style={{left:`${x-width/2}px`,top:`${y-height/2}px`,width:`${width}px`,height:`${height}px`}}>
-    <EventArt type={type} turn={turn} floe={floe}/>
+    <EventArt type={type} turn={turn} flights={flights} floe={floe}/>
   </button>;
 }
 
@@ -80,6 +91,7 @@ export function EventObjects({scene,audio,size,onPlaced}){
   const [shows,setShows]=useState([]);
   const timers=useRef(new Set());
   const nextKey=useRef(0);
+  const [behind,setBehind]=useState(null);
   useEffect(()=>()=>timers.current.forEach(clearTimeout),[]);
   const objects=useEvents().flatMap(event=>event.objects.filter(object=>object.scene===scene).map(object=>({...object,event:event.id}))).slice(0,EVENT_SLOTS);
   const placed=objects.map(object=>object.type).join();
@@ -91,14 +103,17 @@ export function EventObjects({scene,audio,size,onPlaced}){
     onPlaced?.();
   },[placed]);
   if(!objects.length)return null;
-  function launch(show) {
+  function launch(show,toy) {
+    // Two waves already fill the sky; more would only slow a small tablet down.
+    if(show.kind==='lantern'&&shows.filter(({kind})=>kind==='lantern').length>1)return;
+    setBehind(toy.closest('.scene')?.querySelector('[data-sky-slot]')??null);
     const key=nextKey.current++;
     setShows(current=>[...current.slice(1-SHOW_LIMIT),{...show,key}]);
-    const timer=setTimeout(()=>{timers.current.delete(timer);setShows(current=>current.filter(value=>value.key!==key));},SHOW_LIFE);
+    const timer=setTimeout(()=>{timers.current.delete(timer);setShows(current=>current.filter(value=>value.key!==key));},SHOW_LIFE[show.kind]??FIREWORK_LIFE);
     timers.current.add(timer);
   }
   return <>
-    {shows.length>0&&<EventSky shows={shows} size={size}/>}
+    {shows.length>0&&<EventSky shows={shows} size={size} behind={behind}/>}
     {objects.map((object,slot)=><EventToy key={object.event} object={object} geometry={eventObjectGeometry(scene,slot,size)} audio={audio} onShow={launch}/>)}
   </>;
 }
