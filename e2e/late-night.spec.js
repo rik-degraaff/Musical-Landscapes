@@ -17,6 +17,8 @@ test('moonlit meadow has its own art and two audible, repeatable nocturnal objec
   await page.getByRole('button', { name: 'Tap to play' }).click();
   await expect(page.locator('.start-overlay')).toHaveCount(0, { timeout: 20000 });
   for (const scene of ['garden', 'pond', 'dusk', 'night', 'late-night']) {
+    // A forced click misses the sun while it is still crossing the sky.
+    await expect(page.locator('.celestial-control')).toHaveAttribute('data-settled', 'true');
     await page.getByRole('button', { name: 'Change landscape' }).click({ force: true });
     await expect(page.locator(`.scene-${scene}`)).toHaveCount(1);
   }

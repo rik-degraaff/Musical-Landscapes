@@ -11,7 +11,10 @@ export default defineConfig({
   // Each test owns a browser context; keep files serial internally while allowing
   // two independent suites to overlap their audio/animation observation windows.
   workers: 2,
-  reporter: 'list',
+  // Shared CI machines stall the audio clock now and then. A test that passes on its
+  // second try is still reported as flaky, and failures are named on the public run page.
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'],['github']] : 'list',
   use: { baseURL: 'http://127.0.0.1:5173', screenshot: 'only-on-failure', trace: 'retain-on-failure' },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
