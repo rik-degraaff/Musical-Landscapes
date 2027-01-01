@@ -1,0 +1,10 @@
+.start-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:12px; }
+.start-overlay .start-actions .learning-action { min-height:44px; margin:0; font:inherit; font-size:15px; font-weight:700; line-height:1.15; }
+.start-overlay .start-actions .start-install { border-color:#245d52; background:#245d52; color:#fff; }
+.start-actions .learning-action:focus-visible { outline:3px solid #a44132; outline-offset:2px; }
+.trial-menu .start-actions,.has-practice-reminder .start-actions { margin-top:3px; }
+@media(max-height:360px) { .start-actions { margin-top:3px; } }
+
+.caregiver-dialog.share-dialog { width:min(460px,calc(100vw - 24px)); height:fit-content; }
+.share-dialog .parent-guide-content { flex:0 1 auto; }
+.share-link { width:100%; min-height:44px; padding:6px 10px; border:1px solid #578676; border-radius:6px; background:#fff; color:#245d52; font:inherit; user-select:text; }

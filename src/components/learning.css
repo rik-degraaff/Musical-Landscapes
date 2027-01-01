@@ -48,7 +48,6 @@
 .guide-index-button { margin-top: 14px; }
 @media (max-height: 550px) { .gesture-stage { height: 105px; } .learning-beacon { top: calc(max(6px,var(--safe-top)) + 42px); left: max(6px,var(--safe-left)); } }
 .start-empty { max-width: 32em; text-align: center; }
-.start-settings { margin-top: 12px; }
 .settings-tabs { overflow-x: auto; }
 .settings-tabs button { flex-shrink: 0; }
 .settings-tabs .guide-status { margin-left: 0; }

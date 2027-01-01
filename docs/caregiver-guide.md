@@ -96,6 +96,8 @@ Profiles and preferences stay in the app or browser where they were saved. If a 
 
 Connect to the internet for parent sign-in, checkout, or invitation redemption. A browser or installed web app can use its last verified full access offline after an online sign-in. Sign in online when you open FarmJam for the first time in a different browser or installation.
 
+The start screen has **Share**, which opens the device's share menu or copies the link to the game. In a browser it also has **Install as an app**. This opens the browser's own installation prompt when there is one, and otherwise the steps for that device. The button disappears once FarmJam runs as an installed app.
+
 The installable web app caches its shell and bundled audio after a successful online load. Updates wait until play, setup, guide/help dialogs, and unsaved changes are clear, then reload at a safe menu. Offline readiness and storage retention depend on the browser and device; see [storage and updates](storage-and-updates.md).
 
 ## Holiday discoveries
