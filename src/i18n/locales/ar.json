@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "شغّل صوتًا أو اعزفه بنفسك",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "اضغط على آلة في المنظر لبدء جزئها المتكرر أو إيقافه. اسحبها إلى الصورة الرمزية لطفلك لفتح أدوات العزف عليها.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "اضغط على الشمس أو القمر للانتقال إلى المشهد التالي، أو اركب الدراجة في الصباح لفتح خريطة الرحلات. اضغط على غيمة لتغيير الأسلوب الموسيقي. افتح المترونوم في أسفل اليسار لتغيير النبض.",
-  "Below, read about the animals and objects you can see right now.": "اقرأ أدناه عن الحيوانات والأشياء التي تراها الآن.",
   "Adjust this child’s setup": "تعديل إعدادات هذا الطفل",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "استخدم «الآلات» لآلات هذا الطفل الست ومستوى التعقيد والأسماء. أثناء اللعب، يضبط «الصوت» مستويات هذه الجلسة. ويضم «مقدّم الرعاية» معرفة الموسيقى المشتركة وخيارات التلميحات لهذا الطفل.",
   "Hear one sound, then take a turn": "استمع إلى صوت، ثم خذ دورك",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "بالون القلب",
   "The balloon bobs up on its ribbon": "يتمايل البالون مع شريطه",
   "Snow heart": "قلب الثلج",
-  "The heart beats and little hearts drift up": "ينبض القلب وتطفو قلوب صغيرة إلى الأعلى"
+  "The heart beats and little hearts drift up": "ينبض القلب وتطفو قلوب صغيرة إلى الأعلى",
+  "{name}: learn more": "{name}: اعرف المزيد",
+  "Learn more: {site}": "اعرف المزيد: {site}",
+  "in English": "بالإنجليزية",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "أو اضغط مرتين على حيوان أو شيء لترى اسمه في فقاعة كلام. اضغط على الفقاعة لتقرأ عنه وتجد موقعًا للأطفال تتعلمان فيه المزيد معًا.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "اضغط مرتين على حيوان أو شيء لترى اسمه، ثم اضغط على الاسم لتقرأ عنه. في الأسفل كل ما تراه الآن."
 }

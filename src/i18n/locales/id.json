@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Mulai suara atau mainkan sendiri",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Ketuk alat musik di pemandangan untuk memulai atau menghentikan bagiannya yang berulang. Seret ke avatar anak Anda untuk membuka kontrol mainnya.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Ketuk matahari atau bulan untuk ke suasana berikutnya, atau naik sepeda di pagi hari untuk membuka peta perjalanan. Ketuk awan untuk mengganti gaya musik. Buka metronom di kiri bawah untuk mengubah ketukan.",
-  "Below, read about the animals and objects you can see right now.": "Di bawah ini, baca tentang hewan dan benda yang bisa Anda lihat sekarang.",
   "Adjust this child’s setup": "Sesuaikan pengaturan anak ini",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "Gunakan Alat musik untuk enam alat musik anak ini, tingkat kerumitan, dan label. Saat bermain, Suara mengatur volume sesi ini. Pendamping berisi pengalaman musik bersama dan pilihan petunjuk anak ini.",
   "Hear one sound, then take a turn": "Dengar satu bunyi, lalu ambil giliran",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Balon hati",
   "The balloon bobs up on its ribbon": "Balonnya naik turun di ujung pitanya",
   "Snow heart": "Hati salju",
-  "The heart beats and little hearts drift up": "Hatinya berdetak dan hati-hati kecil melayang naik"
+  "The heart beats and little hearts drift up": "Hatinya berdetak dan hati-hati kecil melayang naik",
+  "{name}: learn more": "{name}: pelajari lebih lanjut",
+  "Learn more: {site}": "Pelajari lebih lanjut: {site}",
+  "in English": "dalam bahasa Inggris",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "Atau ketuk dua kali hewan atau benda untuk melihat namanya dalam balon kata. Ketuk balonnya untuk membaca tentangnya dan menemukan situs web anak untuk belajar lebih banyak bersama.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Ketuk dua kali hewan atau benda untuk melihat namanya, lalu ketuk namanya untuk membaca tentangnya. Di bawah ini ada semua yang bisa Anda lihat sekarang."
 }

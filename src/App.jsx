@@ -3,7 +3,7 @@ import { AVAILABLE_INSTRUMENTS as INSTRUMENTS,INSTRUMENT_SLOTS } from './utils/m
 import { Instrument } from './components/Instrument';
 import { Mixer } from './components/Mixer';
 import { StartScreen } from './components/StartScreen';
-import { Scene, SCENES } from './scenes/Scene';
+import { Scene, SCENES, DOUBLE_TAP } from './scenes/Scene';
 import { AudioEngine } from './audio/AudioEngine';
 import {ENVIRONMENTS,HOME_ENVIRONMENT,sceneEnvironment} from './data/environments';
 import {TravelMap} from './scenes/TravelMap';
@@ -29,7 +29,8 @@ import savedVisuals from './data/visual-overrides.json';
 import {instrumentHome} from './utils/responsiveVisuals.js';
 import {GuideReader} from './components/Guides';
 import {WhatsNew} from './components/WhatsNew';
-import {visibleScenery} from './components/SceneryGuide';
+import {describeObject,visibleScenery,SCENERY_OBJECTS} from './components/SceneryGuide';
+import {ObjectBubble,ObjectDialog} from './components/ObjectName';
 import {useLearning} from './components/useLearning';
 import {GUIDES,childLearning,guideStatus,hasPracticeReminder,hasUnreadNews,readNews,hasReadPracticeIntro,isPracticeEnabled,nextHint,notePracticeVisit,setPracticeEnabled,updateHint} from './utils/learning';
 import {useLearningClock} from './components/useLearningClock';
@@ -88,6 +89,9 @@ export default function App({developmentPreview}={}) {
   const [deferredPracticeNotices,setDeferredPracticeNotices]=useState(()=>new Set());
   const [newsOpen,setNewsOpen]=useState(false);
   const [newsDeferred,setNewsDeferred]=useState(false);
+  const [naming,setNaming]=useState(null);
+  const [objectView,setObjectView]=useState(null);
+  const lastObjectTap=useRef(null);
   const [hintView,setHintView]=useState(null);
   const learning=useLearning(Boolean(developmentPreview),trial);
   const installation=useInstallation();
@@ -113,7 +117,7 @@ export default function App({developmentPreview}={}) {
   const [nearChild,setNearChild] = useState(false);
   const startupState=useRef({settings,sceneIndex});
   const mounted=useRef(false);
-  const activeLandscape=started&&!loading&&!mixer&&!metronomeOpen&&!practice&&!parentGuide&&!editingId&&!help&&!soundHelp&&!guideView&&!practiceNoticeId&&!membershipOpen&&!developmentPreview&&!mapOpen;
+  const activeLandscape=started&&!loading&&!mixer&&!metronomeOpen&&!practice&&!parentGuide&&!editingId&&!help&&!soundHelp&&!guideView&&!practiceNoticeId&&!membershipOpen&&!developmentPreview&&!mapOpen&&!objectView;
   const showBike=started&&editionAllowsTravel(trial)&&scene.id===environment.scenes[0];
   const soundMuted=started&&sceneVolume<=-60&&settings.selected.every(name=>instruments[name].volume<=-60);
   const learningActive=activeLandscape&&!hintView;
@@ -137,7 +141,8 @@ export default function App({developmentPreview}={}) {
       learning.change(state=>updateHint(state,selectedChild.id,suggestion.id,{suggested:true}));
     }
   },[learningActive,suggestion,learning.state,selectedChild,learning.change]);
-  useAppUpdates({started,loading,parentGuide:parentGuide||mixer||membershipOpen||soundHelp||Boolean(guideView)||Boolean(hintView)||Boolean(editingId)||Boolean(help)||Boolean(practiceNoticeChild)||newsOpen||saveWarning});
+  useEffect(()=>{if(!activeLandscape)setNaming(null);},[activeLandscape,scene.id]);
+  useAppUpdates({started,loading,parentGuide:parentGuide||mixer||membershipOpen||soundHelp||Boolean(guideView)||Boolean(hintView)||Boolean(editingId)||Boolean(help)||Boolean(practiceNoticeChild)||newsOpen||Boolean(objectView)||saveWarning});
 
   function discovered(id,coached=false) {
     if(!started||!selectedChild||developmentPreview)return;
@@ -418,6 +423,14 @@ export default function App({developmentPreview}={}) {
     audioRef.current?.setSceneKey(SCENES[next].root);
   }
 
+  /** Each tap still plays the object. Two quick taps on the same one also show its name. */
+  function nameObject(event) {
+    const element=event.target.closest?.(SCENERY_OBJECTS),previous=lastObjectTap.current,now=performance.now();
+    lastObjectTap.current=element?{element,time:now}:null;
+    if(!element||!activeLandscape||previous?.element!==element||now-previous.time>DOUBLE_TAP)return;
+    setNaming({element,scene:scene.id,object:describeObject(element,scene.id),focus:event.detail===0});
+  }
+
   function openMap() {
     if(!activeLandscape||!showBike)return;
     const held=drag.current;
@@ -495,7 +508,7 @@ export default function App({developmentPreview}={}) {
   }
 
   return <main className={`app-shell ${equipped?'manual-open':''}`} data-edition={trial?'trial':'full'}>
-    <div className="landscape-world" ref={worldRef} style={{'--world-width':`${worldSize.width}px`,'--world-height':`${worldSize.height}px`}} inert={mixer||Boolean(practice)||mapOpen}>
+    <div className="landscape-world" ref={worldRef} onClickCapture={nameObject} style={{'--world-width':`${worldSize.width}px`,'--world-height':`${worldSize.height}px`}} inert={mixer||Boolean(practice)||mapOpen}>
     <Scene key={environmentId} worldSize={worldSize} sceneIndex={sceneIndex} playing={started} audio={audioRef.current} genre={audibleGenre} genreTransition={weatherTransition}
       onGenreChange={trial?undefined:()=>changeGenre(environment.genres[(environment.genres.indexOf(genre)+1)%environment.genres.length])}
       onRotate={rotateScene} onCelestialSettled={()=>{if(started)for(const name of Object.keys(catalog))settle(name);}}
@@ -530,6 +543,8 @@ export default function App({developmentPreview}={}) {
       onClose={()=>setPracticeNoticeId(null)} onDisable={disablePracticeFromIntro}
       onLater={()=>{setDeferredPracticeNotices(previous=>new Set([...previous,practiceNoticeId]));setPracticeNoticeId(null);}}
       onAcknowledge={()=>{learning.change(state=>notePracticeVisit(state,practiceNoticeId,true));setPracticeNoticeId(null);}}/>}
+    {naming&&activeLandscape&&naming.scene===scene.id&&<ObjectBubble key={naming.object.sound??naming.object.type} {...naming} onClose={()=>setNaming(null)} onOpen={()=>{window.dispatchEvent(new Event('farmjam-input-reset'));setObjectView(naming);setNaming(null);}}/>}
+    {objectView&&<ObjectDialog {...objectView} onClose={()=>setObjectView(null)}/>}
     {newsOpen&&<WhatsNew onClose={()=>setNewsOpen(false)} onLater={()=>{setNewsDeferred(true);setNewsOpen(false);}}
       onRead={()=>{learning.change(readNews);setNewsOpen(false);}} onGuide={()=>{setNewsOpen(false);setGuideView('landscape');}}/>}
     {help&&<CaregiverHelp {...help} child={musician} instruments={started&&!practice?settings.selected:null}

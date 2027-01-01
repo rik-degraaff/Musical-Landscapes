@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "कोई आवाज़ शुरू करें या खुद बजाएँ",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "नज़ारे के किसी वाद्य का दोहराता हिस्सा शुरू या बंद करने के लिए उस पर टैप करें। उसके बजाने वाले कंट्रोल खोलने के लिए उसे अपने बच्चे के अवतार पर खींचें।",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "अगले दृश्य के लिए सूरज या चाँद पर टैप करें, या सुबह साइकिल से यात्रा का नक्शा खोलें। संगीत की शैली बदलने के लिए किसी बादल पर टैप करें। ताल बदलने के लिए नीचे बाईं ओर मेट्रोनोम खोलें।",
-  "Below, read about the animals and objects you can see right now.": "नीचे उन जानवरों और चीज़ों के बारे में पढ़ें जो अभी आपको दिख रही हैं।",
   "Adjust this child’s setup": "इस बच्चे का सेटअप बदलें",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "इस बच्चे के छह वाद्य, कठिनाई और नाम तय करने के लिए ‘वाद्य’ इस्तेमाल करें। खेलते समय ‘आवाज़’ इस सत्र के स्तर बदलता है। ‘देखभालकर्ता’ में साझा संगीत जान-पहचान और इस बच्चे के संकेतों की पसंद है।",
   "Hear one sound, then take a turn": "एक आवाज़ सुनें, फिर अपनी बारी लें",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "दिल वाला गुब्बारा",
   "The balloon bobs up on its ribbon": "गुब्बारा अपने रिबन पर ऊपर-नीचे झूमता है",
   "Snow heart": "बर्फ़ का दिल",
-  "The heart beats and little hearts drift up": "दिल धड़कता है और छोटे-छोटे दिल ऊपर तैरते हैं"
+  "The heart beats and little hearts drift up": "दिल धड़कता है और छोटे-छोटे दिल ऊपर तैरते हैं",
+  "{name}: learn more": "{name}: और जानें",
+  "Learn more: {site}": "और जानें: {site}",
+  "in English": "अंग्रेज़ी में",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "या किसी जानवर या चीज़ पर डबल-टैप करें, तो उसका नाम बोलने वाले बुलबुले में दिखेगा। उसके बारे में पढ़ने और बच्चों की ऐसी वेबसाइट पाने के लिए बुलबुले पर टैप करें, जहाँ आप साथ मिलकर और सीख सकें।",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "किसी जानवर या चीज़ का नाम देखने के लिए उस पर डबल-टैप करें, फिर उसके बारे में पढ़ने के लिए नाम पर टैप करें। अभी जो कुछ दिख रहा है, वह सब नीचे है।"
 }

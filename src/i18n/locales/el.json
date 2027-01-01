@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Ξεκίνα έναν ήχο ή παίξε εσύ",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Πάτα ένα όργανο στο τοπίο για να ξεκινήσει ή να σταματήσει το επαναλαμβανόμενο μέρος του. Σύρε το πάνω στο άβαταρ του παιδιού σου για να ανοίξουν τα χειριστήρια παιξίματος.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Πάτα τον ήλιο ή το φεγγάρι για την επόμενη σκηνή ή πάρε το ποδήλατο το πρωί για να ανοίξει ο ταξιδιωτικός χάρτης. Πάτα ένα σύννεφο για αλλαγή μουσικού στιλ. Άνοιξε τον μετρονόμο κάτω αριστερά για αλλαγή ρυθμού.",
-  "Below, read about the animals and objects you can see right now.": "Παρακάτω, διάβασε για τα ζώα και τα αντικείμενα που βλέπεις αυτή τη στιγμή.",
   "Adjust this child’s setup": "Προσαρμογή των ρυθμίσεων του παιδιού",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "Στα «Όργανα» ορίζεις τα έξι όργανα, την πολυπλοκότητα και τις ετικέτες του παιδιού. Όσο παίζετε, ο «Ήχος» ρυθμίζει την ένταση για αυτή τη φορά. Ο «Φροντιστής» περιέχει την κοινή εξοικείωση με τη μουσική και τις υποδείξεις του παιδιού.",
   "Hear one sound, then take a turn": "Ακούστε έναν ήχο και μετά παίξτε με τη σειρά",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Μπαλόνι-καρδιά",
   "The balloon bobs up on its ribbon": "Το μπαλόνι ανεβοκατεβαίνει στην κορδέλα του",
   "Snow heart": "Καρδιά από χιόνι",
-  "The heart beats and little hearts drift up": "Η καρδιά χτυπά και μικρές καρδούλες ανεβαίνουν"
+  "The heart beats and little hearts drift up": "Η καρδιά χτυπά και μικρές καρδούλες ανεβαίνουν",
+  "{name}: learn more": "{name}: μάθε περισσότερα",
+  "Learn more: {site}": "Μάθε περισσότερα: {site}",
+  "in English": "στα αγγλικά",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "Ή πάτα δύο φορές ένα ζώο ή αντικείμενο για να δεις το όνομά του σε ένα συννεφάκι. Πάτα το συννεφάκι για να διαβάσεις γι’ αυτό και να βρεις μια παιδική ιστοσελίδα όπου μπορείτε να μάθετε περισσότερα μαζί.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Πάτα δύο φορές ένα ζώο ή αντικείμενο για να δεις το όνομά του και μετά πάτα το όνομα για να διαβάσεις γι’ αυτό. Παρακάτω είναι όλα όσα βλέπεις αυτή τη στιγμή."
 }

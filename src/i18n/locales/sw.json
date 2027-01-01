@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Anzisha sauti au icheze mwenyewe",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Gusa ala kwenye mandhari ili kuanzisha au kusimamisha sehemu yake inayojirudia. Iburute hadi kwenye avata ya mtoto wako ili kufungua vidhibiti vyake.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Gusa jua au mwezi kwenda mandhari inayofuata, au chukua baiskeli asubuhi kufungua ramani ya safari. Gusa wingu kubadili mtindo wa muziki. Fungua metronomu chini kushoto kubadili mpigo.",
-  "Below, read about the animals and objects you can see right now.": "Hapa chini, soma kuhusu wanyama na vitu unavyoweza kuona sasa hivi.",
   "Adjust this child’s setup": "Rekebisha usanidi wa mtoto huyu",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "Tumia Ala kwa ala sita za mtoto huyu, ugumu na lebo. Wakati wa kucheza, Sauti hurekebisha viwango vya kipindi hiki. Mlezi ina uzoefu wa muziki wa pamoja na chaguo za vidokezo za mtoto huyu.",
   "Hear one sound, then take a turn": "Sikia sauti moja, kisha chukua zamu",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Puto la moyo",
   "The balloon bobs up on its ribbon": "Puto linachezacheza juu kwenye utepe wake",
   "Snow heart": "Moyo wa theluji",
-  "The heart beats and little hearts drift up": "Moyo unadunda na mioyo midogo inapaa"
+  "The heart beats and little hearts drift up": "Moyo unadunda na mioyo midogo inapaa",
+  "{name}: learn more": "{name}: jifunze zaidi",
+  "Learn more: {site}": "Jifunze zaidi: {site}",
+  "in English": "kwa Kiingereza",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "Au gusa mnyama au kitu mara mbili ili uone jina lake kwenye kiputo cha maneno. Gusa kiputo ili usome kumhusu au kukihusu na upate tovuti ya watoto ambapo mnaweza kujifunza zaidi pamoja.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Gusa mnyama au kitu mara mbili ili uone jina lake, kisha gusa jina ili usome zaidi. Hapa chini kuna kila kitu unachoweza kuona sasa hivi."
 }

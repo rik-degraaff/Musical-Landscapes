@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Włączcie dźwięk lub zagrajcie sami",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Dotknij instrumentu w krajobrazie, aby włączyć lub wyłączyć jego partię. Przeciągnij go na awatar dziecka, aby otworzyć sterowanie.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Dotknij słońca lub księżyca, aby przejść do następnej sceny, albo rano wsiądź na rower, aby otworzyć mapę podróży. Dotknij chmurki, aby zmienić styl muzyczny. Otwórz metronom w lewym dolnym rogu, aby zmienić rytm.",
-  "Below, read about the animals and objects you can see right now.": "Niżej przeczytasz o zwierzętach i przedmiotach, które teraz widać.",
   "Adjust this child’s setup": "Ustawienia tego dziecka",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "W Instrumentach wybierzesz sześć instrumentów dziecka, poziom i podpisy. Podczas zabawy Dźwięk zmienia głośność w tej sesji. W karcie Opiekun jest wspólna znajomość muzyki i podpowiedzi tego dziecka.",
   "Hear one sound, then take a turn": "Posłuchajcie dźwięku i zagrajcie",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Balonik serce",
   "The balloon bobs up on its ribbon": "Balonik podskakuje na wstążce",
   "Snow heart": "Śnieżne serce",
-  "The heart beats and little hearts drift up": "Serce bije, a małe serduszka lecą w górę"
+  "The heart beats and little hearts drift up": "Serce bije, a małe serduszka lecą w górę",
+  "{name}: learn more": "{name}: dowiedz się więcej",
+  "Learn more: {site}": "Dowiedz się więcej: {site}",
+  "in English": "po angielsku",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "Możesz też dotknąć dwukrotnie zwierzęcia lub przedmiotu, aby zobaczyć jego nazwę w dymku. Dotknij dymka, aby o nim przeczytać i znaleźć stronę dla dzieci, na której razem dowiecie się więcej.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Dotknij dwukrotnie zwierzęcia lub przedmiotu, aby zobaczyć jego nazwę, a potem dotknij nazwy, aby o nim przeczytać. Niżej jest wszystko, co teraz widać."
 }

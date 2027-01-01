@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Einen Klang starten oder selbst spielen",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Tippe auf ein Instrument in der Landschaft, um seine Wiederholungsstimme zu starten oder zu stoppen. Zieh es auf den Avatar deines Kindes, um die Spielflächen zu öffnen.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Tippe auf Sonne oder Mond für die nächste Szene oder nimm morgens das Fahrrad, um die Reisekarte zu öffnen. Tippe auf eine Wolke für einen anderen Musikstil. Öffne unten links das Metronom, um den Takt zu ändern.",
-  "Below, read about the animals and objects you can see right now.": "Unten kannst du über die Tiere und Gegenstände lesen, die gerade zu sehen sind.",
   "Adjust this child’s setup": "Die Einrichtung dieses Kindes anpassen",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "Unter „Instrumente“ stellst du sechs Instrumente, Stufe und Beschriftungen für dieses Kind ein. Beim Spielen regelt „Ton“ die Lautstärken dieser Runde. „Betreuung“ enthält die Musikkenntnisse und die Tippwahl dieses Kindes.",
   "Hear one sound, then take a turn": "Einen Klang hören, dann selbst spielen",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Herzballon",
   "The balloon bobs up on its ribbon": "Der Ballon wippt an seinem Band",
   "Snow heart": "Schneeherz",
-  "The heart beats and little hearts drift up": "Das Herz schlägt und kleine Herzen schweben nach oben"
+  "The heart beats and little hearts drift up": "Das Herz schlägt und kleine Herzen schweben nach oben",
+  "{name}: learn more": "{name}: mehr erfahren",
+  "Learn more: {site}": "Mehr erfahren: {site}",
+  "in English": "auf Englisch",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "Oder tippe doppelt auf ein Tier oder einen Gegenstand, dann erscheint der Name in einer Sprechblase. Tippe auf die Sprechblase, um mehr darüber zu lesen und eine Kinder-Website zu finden, auf der ihr gemeinsam weiterlernen könnt.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Tippe doppelt auf ein Tier oder einen Gegenstand, um den Namen zu sehen, und dann auf den Namen, um mehr darüber zu lesen. Unten steht alles, was gerade zu sehen ist."
 }

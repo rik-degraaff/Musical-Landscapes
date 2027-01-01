@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Spusťte zvuk, nebo si zahrajte sami",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Klepnutím na nástroj v krajince spustíš nebo zastavíš jeho part. Přetažením na avatara dítěte otevřeš jeho ovladače.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Klepnutím na slunce nebo měsíc přejdeš do další scény, nebo ráno nasedni na kolo a otevři cestovní mapu. Klepnutím na obláček změníš hudební styl. Metronomem vlevo dole změníš rytmus.",
-  "Below, read about the animals and objects you can see right now.": "Níže si přečti o zvířatech a předmětech, které teď vidíš.",
   "Adjust this child’s setup": "Uprav nastavení tohoto dítěte",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "V Nástrojích nastavíš šest nástrojů dítěte, obtížnost a popisky. Během hry upravíš ve Zvuku hlasitost pro tuto hru. V kartě Dospělý jsou společné hudební zkušenosti a tipy pro toto dítě.",
   "Hear one sound, then take a turn": "Poslechněte si zvuk a zkuste to",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Balonek srdce",
   "The balloon bobs up on its ribbon": "Balonek se pohupuje na stužce",
   "Snow heart": "Sněhové srdce",
-  "The heart beats and little hearts drift up": "Srdce tluče a vzhůru stoupají srdíčka"
+  "The heart beats and little hearts drift up": "Srdce tluče a vzhůru stoupají srdíčka",
+  "{name}: learn more": "{name}: zjistit víc",
+  "Learn more: {site}": "Zjistit víc: {site}",
+  "in English": "v angličtině",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "Nebo na zvíře či předmět klepni dvakrát a jeho jméno se ukáže v bublině. Klepnutím na bublinu si o něm přečteš a najdeš dětský web, kde se společně dozvíte víc.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Dvojitým klepnutím na zvíře nebo předmět uvidíš jeho jméno. Klepni na jméno a přečti si o něm. Níže je všechno, co teď vidíš."
 }

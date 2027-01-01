@@ -36,6 +36,8 @@ export const SCENES = [
 
 export const ScenePreviewContext = createContext(null);
 const SceneLayoutContext = createContext(null);
+/** The longest pause, in milliseconds, between the two taps that ask for an object's name. */
+export const DOUBLE_TAP = 400;
 
 export function SceneObjects({scene,objects,audio}) {
   const preview = useContext(ScenePreviewContext);
@@ -48,9 +50,21 @@ export function InteractiveObject({ sound, audio, label, className='', onActivat
   const [taps, setTaps] = useState(0);
   const [pulse, setPulse] = useState(false);
   const [startsAt, setStartsAt] = useState(0);
+  const activate = useRef(onActivate);
+  activate.current = onActivate;
+  const activation = useRef(null);
+  useEffect(() => () => clearTimeout(activation.current), []);
   const tap = (e) => {
     e.stopPropagation();
-    if(onActivate){onActivate();return;}
+    if(onActivate){
+      // Wait for a possible second tap, which asks for the object's name instead.
+      const second = activation.current !== null;
+      clearTimeout(activation.current);
+      activation.current = null;
+      if(e.detail === 0) onActivate();
+      else if(!second) activation.current = setTimeout(() => { activation.current = null; activate.current?.(); }, DOUBLE_TAP);
+      return;
+    }
     const playback = audio?.playSceneSound(sound);
     setStartsAt(playback?.startsAt ?? performance.now());
     setTaps(value => value + 1);

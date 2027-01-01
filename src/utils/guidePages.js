@@ -31,6 +31,7 @@ export const GUIDE_PAGES={
     ],{kind:'sun',gesture:'tap'},{new:'A key is a group of notes that gives the music its home sound.',some:'Changing key shifts the notes and can change the mood.',confident:'The scenes change both the tonic and mode at the next downbeat.'}),
     page('objects','Talk about what you see',[
       'Tap the ? button at the top left while you play. Under “In the landscape now” you’ll find a picture and a short explanation of every animal and object on the screen.',
+      'Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.',
       'Tell your child about one of them, then tap it together and copy its sound. Sometimes a rare visitor takes the place of a regular, and holidays bring extra finds, so look again in each new scene.'
     ],{kind:'objects',gesture:'tap'}),
     page('weather','Change the musical style',[

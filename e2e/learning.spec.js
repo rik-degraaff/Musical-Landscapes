@@ -204,7 +204,7 @@ test('returning caregivers get a quiet note about the object explanations until 
   await page.reload();await note.click();
   await dialog.getByRole('button',{name:'Got it',exact:true}).click();
   await expect(note).toHaveCount(0);
-  await expect.poll(async()=>(await state(page)).news).toBe(1);
+  await expect.poll(async()=>(await state(page)).news).toBe(2);
   expect((await state(page)).guides.landscape).toBe(guideVersions.landscape-1);
   await page.reload();await expect(page.getByRole('button',{name:'Tap to play',exact:true})).toBeEnabled();
   await expect(note).toHaveCount(0);

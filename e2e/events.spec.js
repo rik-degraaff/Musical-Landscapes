@@ -88,7 +88,7 @@ test('wishing lanterns rise from behind the hills across the whole sky',async({p
     await page.waitForTimeout(150);
   }
   await expect(moonlit).toBeVisible();
-  const lantern=page.getByRole('button',{name:'Wishing lantern'});
+  const lantern=page.getByRole('button',{name:'Wishing lantern',exact:true});
   await lantern.click();
   const behind=page.locator('.landscape-background [data-sky-slot]');
   await expect(behind.locator('.sky-lantern')).toHaveCount(36);

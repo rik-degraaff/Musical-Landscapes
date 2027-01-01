@@ -166,7 +166,7 @@ test('a new trial family sees no news; a returning one can read it and find both
   await page.goto('/');
   await page.getByRole('combobox',{name:'Child age range'}).selectOption('3to4');
   await expect(note).toHaveCount(0);
-  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('farmjam-trial-guides-v1'))?.news)).toBe(1);
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(localStorage.getItem('farmjam-trial-guides-v1'))?.news)).toBe(2);
   await page.reload();await expect(page.getByRole('button',{name:'Tap to play'})).toBeEnabled();
   await expect(note).toHaveCount(0);
   await page.evaluate(()=>localStorage.setItem('farmjam-trial-guides-v1',JSON.stringify({guides:{landscape:5},children:{}})));

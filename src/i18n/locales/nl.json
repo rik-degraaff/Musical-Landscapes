@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Start een geluid of speel het zelf",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Tik op een instrument in het landschap om zijn herhalende partij te starten of te stoppen. Sleep het naar de avatar van je kind om de speelknoppen te openen.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Tik op de zon of maan voor het volgende tafereel, of pak in de ochtend de fiets om de reiskaart te openen. Tik op een wolk voor een andere muziekstijl. Open linksonder de metronoom om de tel te veranderen.",
-  "Below, read about the animals and objects you can see right now.": "Lees hieronder over de dieren en dingen die je nu kunt zien.",
   "Adjust this child’s setup": "De instellingen van dit kind aanpassen",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "Regel bij Instrumenten de zes instrumenten, het niveau en de namen van dit kind. Tijdens het spelen past Geluid de volumes voor deze sessie aan. Bij Verzorger staan de gedeelde muziekkennis en de hintkeuzes van dit kind.",
   "Hear one sound, then take a turn": "Hoor een geluid en speel dan zelf",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Hartjesballon",
   "The balloon bobs up on its ribbon": "De ballon dobbert aan zijn lintje",
   "Snow heart": "Sneeuwhart",
-  "The heart beats and little hearts drift up": "Het hart klopt en kleine hartjes zweven omhoog"
+  "The heart beats and little hearts drift up": "Het hart klopt en kleine hartjes zweven omhoog",
+  "{name}: learn more": "{name}: meer weten",
+  "Learn more: {site}": "Meer weten: {site}",
+  "in English": "in het Engels",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "Of tik dubbel op een dier of ding om de naam in een tekstballon te zien. Tik op de tekstballon om erover te lezen en een kinderwebsite te vinden waar jullie samen meer kunnen leren.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Tik dubbel op een dier of ding om de naam te zien en tik dan op de naam om erover te lezen. Hieronder staat alles wat je nu kunt zien."
 }

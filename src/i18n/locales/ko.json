@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "소리 켜기 또는 직접 연주하기",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "풍경의 악기를 탭하면 반복 파트가 시작되거나 멈춰요. 아이의 아바타로 끌어다 놓으면 연주할 수 있는 조작부가 열려요.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "해나 달을 탭하면 다음 장면으로 가고, 아침에 자전거를 타면 여행 지도가 열려요. 구름을 탭하면 음악 스타일이 바뀌어요. 왼쪽 아래의 메트로놈을 열어 박자를 바꿔요.",
-  "Below, read about the animals and objects you can see right now.": "아래에서 지금 보이는 동물과 사물에 대해 읽어 보세요.",
   "Adjust this child’s setup": "이 아이의 설정 조절하기",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "‘악기’에서 이 아이의 악기 여섯 개, 난이도, 표시를 정해요. 놀이 중에는 ‘소리’에서 이번 놀이의 음량을 조절해요. ‘보호자’에는 공통 음악 친숙도와 이 아이의 힌트 선택이 있어요.",
   "Hear one sound, then take a turn": "소리 하나 듣고 따라 해 보기",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "하트 풍선",
   "The balloon bobs up on its ribbon": "풍선이 리본 끝에서 둥실둥실 움직여요",
   "Snow heart": "눈 하트",
-  "The heart beats and little hearts drift up": "하트가 콩콩 뛰고 작은 하트들이 떠올라요"
+  "The heart beats and little hearts drift up": "하트가 콩콩 뛰고 작은 하트들이 떠올라요",
+  "{name}: learn more": "{name}: 더 알아보기",
+  "Learn more: {site}": "더 알아보기: {site}",
+  "in English": "영어",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "또는 동물이나 사물을 두 번 탭하면 말풍선에 이름이 나타나요. 말풍선을 탭하면 설명을 읽고, 함께 더 배울 수 있는 어린이 웹사이트도 찾을 수 있어요.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "동물이나 사물을 두 번 탭하면 이름이 보이고, 이름을 탭하면 설명을 읽을 수 있어요. 아래에는 지금 보이는 모든 것이 있어요."
 }

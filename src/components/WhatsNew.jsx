@@ -16,6 +16,7 @@ export function WhatsNew({onRead,onLater,onGuide,onClose}) {
       <div className="guide-task-copy">
         <h3>{t('Talk about what you see')}</h3>
         <p>{rich('While you play, tap <b>?</b> at the top left. It now explains every animal and object in the landscape at that moment, so you can tell your child about them.')}</p>
+        <p>{t('Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.')}</p>
         <p>{t('Rare visitors and holiday finds are included when they are there.')}</p>
         <button className="learning-action" onClick={onGuide}>{t('Read: Explore the landscape')}</button>
       </div>

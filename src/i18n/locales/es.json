@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Activa un sonido o tócalo tú",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Toca un instrumento del paisaje para empezar o parar su parte. Arrástralo al avatar de tu peque para abrir sus controles.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Toca el sol o la luna para ir a la siguiente escena, o la bicicleta por la mañana para abrir el mapa de viaje. Toca una nube para cambiar de estilo. Abre el metrónomo abajo a la izquierda para cambiar el ritmo.",
-  "Below, read about the animals and objects you can see right now.": "Debajo, lee sobre los animales y objetos que ves ahora mismo.",
   "Adjust this child’s setup": "Ajusta este perfil",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "Usa Instrumentos para sus seis instrumentos, la dificultad y los nombres. Mientras juegas, Sonido ajusta los niveles de la sesión. Cuidador contiene la experiencia musical común y las pistas del perfil.",
   "Hear one sound, then take a turn": "Oye un sonido y prueba tu turno",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Globo de corazón",
   "The balloon bobs up on its ribbon": "El globo sube y baja en su cinta",
   "Snow heart": "Corazón de nieve",
-  "The heart beats and little hearts drift up": "El corazón late y suben corazoncitos"
+  "The heart beats and little hearts drift up": "El corazón late y suben corazoncitos",
+  "{name}: learn more": "{name}: más información",
+  "Learn more: {site}": "Más información: {site}",
+  "in English": "en inglés",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "O toca dos veces un animal u objeto para ver su nombre en un bocadillo. Toca el bocadillo para leer sobre él y encontrar una web infantil donde podéis aprender más juntos.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Toca dos veces un animal u objeto para ver su nombre y luego toca el nombre para leer sobre él. Debajo está todo lo que ves ahora mismo."
 }

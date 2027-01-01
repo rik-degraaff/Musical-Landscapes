@@ -1,0 +1,19 @@
+.object-bubble { position:fixed; z-index:80; display:inline-flex; align-items:center; gap:8px; min-height:44px; max-width:min(300px,60vw); padding:6px 14px; border:2px solid #38534f; border-radius:22px; background:#fffdf3; color:#25354a; font:inherit; font-size:18px; font-weight:800; line-height:1.15; text-align:start; cursor:pointer; touch-action:manipulation; animation:objectBubble .18s ease-out; }
+.object-bubble svg { flex:none; color:#21785e; }
+.object-bubble:focus-visible { outline:3px solid #a44132; outline-offset:2px; }
+.object-bubble::after { content:''; position:absolute; left:var(--tail,50%); width:13px; height:13px; background:inherit; border:solid #38534f; transform:translateX(-50%) rotate(45deg); }
+.object-bubble[data-side=above]::after { bottom:-9px; border-width:0 2px 2px 0; }
+.object-bubble[data-side=below]::after { top:-9px; border-width:2px 0 0 2px; }
+.object-bubble[data-side=over]::after { display:none; }
+@keyframes objectBubble { from { opacity:0; scale:.85; } }
+@media(prefers-reduced-motion:reduce) { .object-bubble { animation:none; } }
+
+.caregiver-dialog.object-dialog { width:min(520px,calc(100vw - 24px)); height:fit-content; }
+.object-dialog .parent-guide-content { flex:0 1 auto; }
+.parent-guide-content :is(.object-entry,.object-entry ul) { margin:0; }
+.object-entry .event-thumb { width:128px; height:112px; }
+.object-entry li { font-size:17px; line-height:1.45; }
+.learn-link { display:inline-flex; align-items:center; justify-self:start; gap:6px; min-height:44px; color:#1d6658; font-weight:700; text-underline-offset:3px; }
+.learn-link svg { flex:none; }
+.learn-link:focus-visible { outline:3px solid #a44132; outline-offset:2px; border-radius:4px; }
+@media(max-width:480px) { .object-entry .event-thumb { width:96px; height:84px; } }

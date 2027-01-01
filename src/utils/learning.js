@@ -1,11 +1,11 @@
 // This catalog owns guide revisions, discovery rules and per-child practice preferences.
 const PRACTICE_INTRO_REVISION=1;
 // The latest addition announced on the start screen, and the guide revision that explains it.
-const NEWS={revision:1,guide:'landscape',version:6};
+const NEWS={revision:2,guide:'landscape',version:7};
 export const LEARNING_KEY = 'farmjam-learning-v1';
 export const GUIDES = [
   {id:'instruments',version:4,title:'Play an instrument',summary:'Start the band, then try the real playing controls.'},
-  {id:'landscape',version:6,title:'Explore the landscape',summary:'Ride between environments, talk about what you see and change the music.'},
+  {id:'landscape',version:7,title:'Explore the landscape',summary:'Ride between environments, talk about what you see and change the music.'},
   {id:'practice',version:5,title:'Use the practice room',summary:'Hear a sound, take turns, echo a rhythm or join the band.'},
   {id:'settings',version:3,title:'Choose instruments and settings',summary:'Set up instruments, sound and learning hints.'},
   {id:'installation',version:2,title:'Install and prepare your device',summary:'Separate steps for installing, offline play and device restrictions.'},

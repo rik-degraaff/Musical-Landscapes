@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "একটি আওয়াজ শুরু করুন বা নিজে বাজান",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "দৃশ্যপটের বাদ্যযন্ত্রে ট্যাপ করে তার ঘুরেফিরে বাজা অংশ চালু বা বন্ধ করুন। বাজানোর কন্ট্রোল খুলতে সেটি টেনে শিশুর অবতারে আনুন।",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "পরের দৃশ্যে যেতে সূর্য বা চাঁদে ট্যাপ করুন, বা সকালে সাইকেলে ভ্রমণ মানচিত্র খুলুন। সঙ্গীতের ধারা বদলাতে মেঘে ট্যাপ করুন। তাল বদলাতে নিচে বাঁদিকের মেট্রোনোম খুলুন।",
-  "Below, read about the animals and objects you can see right now.": "এই মুহূর্তে যেসব প্রাণী ও জিনিস দেখছেন, তাদের কথা নিচে পড়ুন।",
   "Adjust this child’s setup": "এই শিশুর সেটআপ ঠিক করুন",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "এই শিশুর ছয়টি বাদ্যযন্ত্র, কঠিনতা ও নামের জন্য ‘বাদ্যযন্ত্র’ ব্যবহার করুন। খেলার সময় ‘আওয়াজ’ এই সেশনের মাত্রা ঠিক করে। ‘অভিভাবক’-এ আছে সঙ্গীত-পরিচিতি আর এই শিশুর ইঙ্গিতের পছন্দ।",
   "Hear one sound, then take a turn": "একটি আওয়াজ শুনে নিজের পালা নিন",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "হৃদয় বেলুন",
   "The balloon bobs up on its ribbon": "বেলুনটি ফিতেয় বাঁধা থেকে ওঠানামা করে",
   "Snow heart": "বরফের হৃদয়",
-  "The heart beats and little hearts drift up": "হৃদয়টি ধুকপুক করে আর ছোট ছোট হৃদয় উপরে ভেসে যায়"
+  "The heart beats and little hearts drift up": "হৃদয়টি ধুকপুক করে আর ছোট ছোট হৃদয় উপরে ভেসে যায়",
+  "{name}: learn more": "{name}: আরও জানুন",
+  "Learn more: {site}": "আরও জানুন: {site}",
+  "in English": "ইংরেজিতে",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "অথবা কোনো প্রাণী বা জিনিসে ডাবল-ট্যাপ করলে কথার বুদ্‌বুদে তার নাম দেখা যাবে। তার কথা পড়তে এবং একসঙ্গে আরও শেখার জন্য শিশুদের একটি ওয়েবসাইট পেতে বুদ্‌বুদে ট্যাপ করুন।",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "কোনো প্রাণী বা জিনিসের নাম দেখতে ডাবল-ট্যাপ করুন, তারপর তার কথা পড়তে নামটিতে ট্যাপ করুন। এই মুহূর্তে যা যা দেখছেন, সবই নিচে আছে।"
 }

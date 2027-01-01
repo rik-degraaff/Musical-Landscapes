@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "讓聲音響起，或自己演奏",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "點風景中的樂器，開始或停止它的反覆聲部。把它拖到孩子的角色上，開啟演奏控制項。",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "點太陽或月亮到下一個場景，或在早晨點腳踏車開啟旅行地圖。點雲朵改變音樂曲風。開啟左下角的節拍器改變節拍。",
-  "Below, read about the animals and objects you can see right now.": "下面可以了解您現在看得到的動物和物品。",
   "Adjust this child’s setup": "調整這個孩子的設定",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "用「樂器」設定這個孩子的六件樂器、難度和標籤。遊玩時，「聲音」調整這次的音量。「家長」中有共用的音樂熟悉程度和這個孩子的提示選項。",
   "Hear one sound, then take a turn": "聽一個聲音，然後換你",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "愛心氣球",
   "The balloon bobs up on its ribbon": "氣球繫著緞帶上下浮動",
   "Snow heart": "雪愛心",
-  "The heart beats and little hearts drift up": "愛心怦怦跳，小愛心往上飄"
+  "The heart beats and little hearts drift up": "愛心怦怦跳，小愛心往上飄",
+  "{name}: learn more": "{name}：了解更多",
+  "Learn more: {site}": "了解更多：{site}",
+  "in English": "英文",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "也可以點兩下動物或物品，它的名字會出現在對話泡泡裡。點一下泡泡，就能讀到它的介紹，還能找到可以一起學習更多知識的兒童網站。",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "點兩下動物或物品可以看到它的名字，再點名字就能讀到介紹。下面是您現在看得到的所有東西。"
 }

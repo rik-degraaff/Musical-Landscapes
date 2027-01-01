@@ -15,7 +15,7 @@ export function caregiverHelp(topic,familiarity='some') {
 const QUICK_HELP={
   menu:{title:'Choose a child to play',paragraphs:['Select a child’s avatar to play with their saved instruments and settings. Add child creates a profile; the pencil beside a child opens their profile for editing.'],guide:'profiles',illustration:{kind:'profile'}},
   instruments:{title:'Start a sound or play it yourself',paragraphs:['Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.'],guide:'instruments',illustration:{kind:'equip',gesture:'drag'}},
-  landscape:{title:'Explore the landscape',paragraphs:['Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.','Below, read about the animals and objects you can see right now.'],guide:'landscape',illustration:{kind:'sun',gesture:'tap'}},
+  landscape:{title:'Explore the landscape',paragraphs:['Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.','Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.'],guide:'landscape',illustration:{kind:'sun',gesture:'tap'}},
   practice:{title:'Hear one sound, then take a turn',paragraphs:['Tap the headphones to hear an example. Tap My turn and help your child find the outlined control. If they aren’t reading yet, show them the headphones, hand and door.','Choose an activity for a rhythm echo, free band play or the full phrase tools. The open door returns to the farm.'],guide:'practice',illustration:{kind:'practice-guided',activity:'hear'}},
   settings:{title:'Adjust this child’s setup',paragraphs:['Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.'],guide:'settings',illustration:{kind:'settings',focus:'selectors'}}
 };
@@ -32,7 +32,7 @@ const STAGE_HELP={
 
 const TRIAL_HELP={
   menu:{title:'Start playing',paragraphs:['Choose the child’s age range, then tap to play. You can change the age range in Settings → Caregiver.'],guide:'settings'},
-  landscape:{title:'Explore morning and night',paragraphs:['Tap the sun or moon to switch between Sunny Farm and Sleepy Night. Tap the scenery and animals, or start a Folk band. Open the metronome at the bottom left to change the beat.','Below, read about the animals and objects you can see right now.'],guide:'landscape',illustration:{kind:'sun',gesture:'tap'}},
+  landscape:{title:'Explore morning and night',paragraphs:['Tap the sun or moon to switch between Sunny Farm and Sleepy Night. Tap the scenery and animals, or start a Folk band. Open the metronome at the bottom left to change the beat.','Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.'],guide:'landscape',illustration:{kind:'sun',gesture:'tap'}},
   settings:{title:'Set up the free trial',paragraphs:['Change the child’s age range in Caregiver. Use Instruments for complexity and labels, and Sound during play to balance the mix.'],guide:'settings',illustration:{kind:'settings',focus:'complexity'}},
 };
 

@@ -756,7 +756,6 @@
   "Start a sound or play it yourself": "Bật một âm hoặc tự chơi",
   "Tap a landscape instrument to start or stop its repeating part. Drag it onto your child’s avatar to open its playable controls.": "Chạm một nhạc cụ trong phong cảnh để bắt đầu hoặc dừng phần lặp lại. Kéo nó vào hình đại diện của bé để mở các nút chơi.",
   "Tap the sun or moon to go to the next scene, or take the bicycle in the morning to open the travel map. Tap a cloud to change the musical style. Open the metronome at the bottom left to change the beat.": "Chạm mặt trời hoặc mặt trăng để sang cảnh tiếp theo, hoặc đi xe đạp vào buổi sáng để mở bản đồ du lịch. Chạm đám mây để đổi phong cách nhạc. Mở máy đếm nhịp ở góc dưới bên trái để đổi nhịp.",
-  "Below, read about the animals and objects you can see right now.": "Bên dưới là phần giới thiệu các con vật và đồ vật bạn đang thấy.",
   "Adjust this child’s setup": "Điều chỉnh thiết lập cho bé này",
   "Use Instruments for this child’s six instruments, complexity and labels. During play, Sound adjusts this session’s levels. Caregiver contains shared music familiarity and this child’s hint choices.": "Dùng Nhạc cụ để chọn sáu nhạc cụ, độ phức tạp và nhãn cho bé này. Khi đang chơi, Âm thanh chỉnh mức âm của phiên này. Người chăm sóc chứa mức độ quen thuộc âm nhạc dùng chung và lựa chọn gợi ý của bé này.",
   "Hear one sound, then take a turn": "Nghe một âm, rồi đến lượt mình",
@@ -1176,5 +1175,10 @@
   "Heart balloon": "Bóng bay trái tim",
   "The balloon bobs up on its ribbon": "Quả bóng nhấp nhô trên sợi ruy băng",
   "Snow heart": "Trái tim tuyết",
-  "The heart beats and little hearts drift up": "Trái tim đập và những trái tim nhỏ bay lên"
+  "The heart beats and little hearts drift up": "Trái tim đập và những trái tim nhỏ bay lên",
+  "{name}: learn more": "{name}: tìm hiểu thêm",
+  "Learn more: {site}": "Tìm hiểu thêm: {site}",
+  "in English": "bằng tiếng Anh",
+  "Or double-tap an animal or object to see its name in a speech bubble. Tap the bubble to read about it and to find a children’s website where you can learn more together.": "Hoặc chạm hai lần vào một con vật hay đồ vật để xem tên trong bong bóng lời thoại. Chạm vào bong bóng để đọc về nó và tìm một trang web dành cho trẻ em để cùng nhau học thêm.",
+  "Double-tap an animal or object to see its name, then tap the name to read about it. Below is everything you can see right now.": "Chạm hai lần vào một con vật hay đồ vật để xem tên, rồi chạm vào tên để đọc về nó. Bên dưới là mọi thứ bạn đang thấy."
 }
