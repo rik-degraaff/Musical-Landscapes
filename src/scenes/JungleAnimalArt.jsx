@@ -81,25 +81,28 @@ function RiverTurtle() {
 
 function Crocodile() {
   return <>
-    <path d="M57 86Q42 99 29 109L42 115L58 105L68 94m26-4q14 7 14 22h17q2-16-17-26" fill={ART.leafShade} />
-    <path data-part="tail" d="M99 73Q128 86 142 66Q150 53 146 38Q160 54 151 78Q140 110 102 108Z" fill={ART.leaf} />
-    <path data-part="crest" d="M57 59L65 45L76 57L85 43L96 57L107 49L116 66L128 64L132 79" fill={ART.leafShade} />
-    <path d="M43 74Q66 51 93 58Q120 63 129 92Q114 112 82 110Q49 113 38 97Z" fill={ART.leaf} />
-    <path d="M63 90Q94 102 125 92Q116 110 82 110Q58 111 48 101Z" fill={ART.gold} stroke="none" />
-    <path data-part="legF" d="M67 93Q77 103 65 111L48 116H37l8-9" fill={ART.leafShade} /><path d="M108 95q15 5 18 17h-16l-12-9" fill={ART.leafShade} />
-    <Detail stroke={ART.leafShade}><path d="M73 69l7-3m9 6l7-2m10 8l6-1M82 82l7-2m12 8l6-2" /></Detail>
+    {/* A slightly smaller body leaves room for the long snout. */}
+    <g transform="translate(20 14) scale(.88)" strokeWidth={ART_STROKE.outline/.88}>
+      <path d="M57 86Q42 99 29 109L42 115L58 105L68 94m26-4q14 7 14 22h17q2-16-17-26" fill={ART.leafShade} />
+      <path data-part="tail" d="M99 73Q128 86 142 66Q150 53 146 38Q160 54 151 78Q140 110 102 108Z" fill={ART.leaf} />
+      <path data-part="crest" d="M57 59L65 45L76 57L85 43L96 57L107 49L116 66L128 64L132 79" fill={ART.leafShade} />
+      <path d="M43 74Q66 51 93 58Q120 63 129 92Q114 112 82 110Q49 113 38 97Z" fill={ART.leaf} />
+      <path d="M63 90Q94 102 125 92Q116 110 82 110Q58 111 48 101Z" fill={ART.gold} stroke="none" />
+      <path data-part="legF" d="M67 93Q77 103 65 111L48 116H37l8-9" fill={ART.leafShade} /><path d="M108 95q15 5 18 17h-16l-12-9" fill={ART.leafShade} />
+      <Detail stroke={ART.leafShade}><path d="M73 69l7-3m9 6l7-2m10 8l6-1M82 82l7-2m12 8l6-2" /></Detail>
+    </g>
     <g data-part="head">
-      <path data-part="gum" d="M8 84L52 80L67 90L52 99L10 91Z" fill={ART.coralShade} strokeWidth={ART_STROKE.detail} />
+      <path data-part="gum" d="M-4 85L66 80L81 90L66 99L-2 92Z" fill={ART.coralShade} strokeWidth={ART_STROKE.detail} />
       <Part name="jaw">
-        <path d="M5 86Q28 95 52 84L69 88Q65 107 30 104Q7 101 5 86Z" fill={ART.leaf} />
-        <path d="M7 88Q28 96 50 87L61 94Q52 104 34 103Q12 103 7 88Z" fill={ART.gold} stroke="none" />
-        <path d="M27 92l3-5 4 5m5-1 3-6 4 4" fill={ART.cream} strokeWidth={ART_STROKE.detail} />
+        <path d="M-7 87Q28 96 66 84L83 88Q79 107 44 104Q-5 102 -7 87Z" fill={ART.leaf} />
+        <path d="M-5 89Q28 98 64 87L75 94Q66 104 46 103Q0 102 -5 89Z" fill={ART.gold} stroke="none" />
+        <path d="M13 94l3-6 4 6m9 0l3-6 4 6m8-2l3-6 4 5" fill={ART.cream} strokeWidth={ART_STROKE.detail} />
       </Part>
-      <path d="M68 72Q66 46 52 46Q40 46 35 61L12 62Q3 62 3 73L4 85Q28 94 52 82L69 89Z" fill={ART.leaf} />
-      <path d="M14 88l5 8 5-7m7 0 5 7 5-9" fill={ART.cream} strokeWidth={ART_STROKE.detail} />
-      <ellipse cx="14" cy="72" rx="3" ry="2.5" fill={ART.ink} stroke="none" />
-      <circle cx="51" cy="61" r="10" fill={ART.gold}/>
-      <Eye x={51} y={61} r={5.5} />
+      <path d="M82 72Q80 46 66 46Q54 46 49 60Q40 67 27 67L9 62Q-9 59 -9 74L-8 86Q28 95 66 82L83 89Z" fill={ART.leaf} />
+      <path d="M1 89l4 7 5-6m10 1l4 7 5-7m10-1l4 7 5-8" fill={ART.cream} strokeWidth={ART_STROKE.detail} />
+      <ellipse cx="2" cy="71" rx="3" ry="2.5" fill={ART.ink} stroke="none" />
+      <circle cx="65" cy="61" r="10" fill={ART.gold}/>
+      <Eye x={65} y={61} r={5.5} />
     </g>
   </>;
 }
