@@ -8,7 +8,7 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,8 +18,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npx playwright install --with-deps chromium
-      - name: Development browser suites (desktop and compact touch)
-        run: npm run test:e2e:release
       - name: PWA trial and account browser suites
         run: npm run test:e2e:pwa
       - run: npm run build
@@ -31,6 +29,36 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: release-validation-evidence
+          path: |
+            test-results/
+            playwright-report/
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # The full suite takes about an hour on one shared machine, so it is split.
+  browser:
+    name: browser (${{ matrix.shard }}/3)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Development browser suites (desktop and compact touch)
+        run: npm run test:e2e:release -- --shard=${{ matrix.shard }}/3
+      - name: Upload failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence-${{ matrix.shard }}
           path: |
             test-results/
             playwright-report/
