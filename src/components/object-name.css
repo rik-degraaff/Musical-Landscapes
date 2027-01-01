@@ -4,6 +4,8 @@
 .object-bubble::after { content:''; position:absolute; left:var(--tail,50%); width:13px; height:13px; background:inherit; border:solid #38534f; transform:translateX(-50%) rotate(45deg); }
 .object-bubble[data-side=above]::after { bottom:-9px; border-width:0 2px 2px 0; }
 .object-bubble[data-side=below]::after { top:-9px; border-width:2px 0 0 2px; }
+.object-bubble[data-side=left]::after { left:auto; right:-9px; top:var(--tail); border-width:2px 2px 0 0; transform:translateY(-50%) rotate(45deg); }
+.object-bubble[data-side=right]::after { left:-9px; top:var(--tail); border-width:0 0 2px 2px; transform:translateY(-50%) rotate(45deg); }
 .object-bubble[data-side=over]::after { display:none; }
 @keyframes objectBubble { from { opacity:0; scale:.85; } }
 @media(prefers-reduced-motion:reduce) { .object-bubble { animation:none; } }
